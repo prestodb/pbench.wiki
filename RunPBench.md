@@ -1,14 +1,10 @@
 # Run PBench
 
 > **_NOTE:_**  
-This page will explain the command flags to use with PBench for 'pbench run`, starting with -s, -o, and the use of directory paths to json files. Begin by explaining everything in the command example on [QuickStart](QuickStart), then add other flags and use instructions. 
+This page will explain the command flags to use with PBench for 'pbench run`, starting with -s, -o, and the use of directory paths to json files. Make sure to explain everything in the command example on [QuickStart](QuickStart), then add other flags and their use instructions. Include examples and explanations of the examples - how are they different? 
 Delete this note before publishing.
 
-Run PBench with no options to see the online help. 
-
-`./pbench run` 
-
-displays: 
+Run `./pbench run --help` to see the online help for the PBench `run` command. 
 
 ```
 Run a benchmark that is defined by a sequence of JSON configuration files.
