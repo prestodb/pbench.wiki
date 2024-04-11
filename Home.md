@@ -2,7 +2,7 @@ PBench is a benchmark runner intended as a replacement to Benchto. PBench provid
 * support for concurrent query workloads
 * results capturing for correctness verification
 * query log collection
-* flexible definition of bookmarks. 
+* flexible definition of bookmarks 
 
 For a detailed explanation of PBench’s design and architecture, see [Comprehensive Performance Benchmarking, Monitoring, and Reporting Infrastructure for Presto and Prestissimo](). 
 
