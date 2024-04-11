@@ -197,7 +197,7 @@ Definition
 
 **Format**
 
-`formatexample`
+`"abort_on_error": Boolean`
 
 **Definition**
 
@@ -205,7 +205,7 @@ Definition
 
 **Example:** 
 
-`example`
+`"abort_on_error": true`
 
 ## SaveOutput
 
