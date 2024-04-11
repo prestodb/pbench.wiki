@@ -12,4 +12,6 @@ Follow these steps to quickly install and run PBench.
 
    `./pbench run -s http://localhost:8080 -o pbench_results pbench/benchmarks/tpc-ds/ds_power.json pbench/benchmarks/tpc-ds/sf1.json`
 
+   PBench writes the output of the run in the `pbench_results` directory. 
+
 For an explanation of the command options, see [Run PBench](RunPBench). 
