@@ -19,4 +19,4 @@ Delete this note before publishing.
 
 [Parameters](Parameters)
 
-[Run PBench](Run PBench)
+[Run PBench](RunPBench)
