@@ -11,23 +11,24 @@ Run PBench with no options to see the online help.
 displays: 
 
 ```
-Tool for running Presto benchmarks
+Run a benchmark that is defined by a sequence of JSON configuration files.
 
 Usage:
-  pbench [command]
-
-Available Commands:
-  cmp         Compare two query result directories
-  completion  Generate the autocompletion script for the specified shell
-  gen-config  Generate benchmark cluster configurations
-  help        Help about any command
-  round       Round the decimal values in the benchmark query output files for easier comparison.
-  run         Run a benchmark
+  pbench run [flags] [list of root-level benchmark stage JSON files]
 
 Flags:
-  -h, --help   help for pbench
-
-Use "pbench [command] --help" for more information about a command.
+  -c, --comment string       Add a comment to this run (optional)
+  -h, --help                 help for run
+      --influx string        InfluxDB connection config for run recorder (optional)
+      --mysql string         MySQL connection config for run recorder (optional)
+  -n, --name string          Assign a name to this run. (default: "<main stage name>-<current time>")
+  -o, --output-path string   Output directory path (default "/Users/steveburnett/Downloads")
+  -p, --password string      Presto user password (optional)
+      --pulumi string        (only works when a MySQL run recorder is specified) Pulumi API config for storing deployment details with MySQL (optional)
+  -k, --rand-skip int        Skip the first N random selections from the sequence (optional)
+  -e, --seed int             Random seed for randomized execution (default 1712866111317118)
+  -s, --server string        Presto server address (default "http://127.0.0.1:8080")
+  -u, --user string          Presto user name (default "pbench")
 ```
 
 > **_NOTE:_**  
