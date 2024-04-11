@@ -10,8 +10,11 @@ For a detailed explanation of PBench’s design and architecture, see [Comprehen
 Upload PDF of paper to a public URI and update previous sentence with link. 
 Delete this note before publishing.
 
-[Install PBench](InstallPBench)
 
 [QuickStart](QuickStart)
+
+[Install PBench](InstallPBench)
+
+[Configure PBench](ConfigurePBench)
 
 [Parameters](Parameters)
