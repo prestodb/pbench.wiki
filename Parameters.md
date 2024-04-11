@@ -2,6 +2,48 @@
 
 The JSON parameters to define Pbench stages are: 
 
+## AbortOnError
+
+**Format**
+
+`"abort_on_error": Boolean`
+
+**Definition**
+
+Definition
+
+**Example:** 
+
+`"abort_on_error": true`
+
+## Catalog
+
+**Format**
+
+`"catalog": "catalog-name"`
+
+**Definition**
+
+The name of the catalog. 
+
+**Example:** 
+
+`"catalog": "iceberg"`
+
+## ColdRuns
+
+**Format**
+
+`"cold_runs": integer`
+
+**Definition**
+
+Definition
+
+**Example:** 
+
+`"cold_runs": 1`
+
 ## Description
 
 **Format**
@@ -18,43 +60,11 @@ PBench ignores the description parameter, the description is not read, processed
 
 `"description": "Specifies the catalog and the schema for TPC-DS Iceberg scale factor 1 TB partitioned."`
 
-## Catalog
+## ExpectedRowCounts
 
 **Format**
 
-`"catalog": "catalog-name"`
-
-**Definition**
-
-The name of the catalog. 
-
-**Example:** 
-
-`"catalog": "iceberg"`
-
-## Schema
-
-**Format**
-
-`"schema": “schema-name`
-
-**Definition**
-
-The name of the schema.
-
-**Example** 
-
-`"schema": "sf1"`
-
-## SessionParams
-
-**Format**
-
-```json
-"session_params": {
-    "session-property-name": "session-property-value"
-  }
-```
+`formatexample`
 
 **Definition**
 
@@ -62,11 +72,7 @@ Definition
 
 **Example:** 
 
-```json
-"session_params": {
-    "iceberg.hive_statistics_merge_strategy": "USE_NULLS_FRACTION_AND_NDV"
-  }
-```
+`example`
 
 ## Queries
 
@@ -109,20 +115,6 @@ Definition
 ]
 ```
 
-## ExpectedRowCounts
-
-**Format**
-
-`formatexample`
-
-**Definition**
-
-Definition
-
-**Example:** 
-
-`example`
-
 ## RandomExecution
 
 **Format**
@@ -151,76 +143,6 @@ Definition
 
 `  "randomly_execute_until": "15m"`
 
-## ColdRuns
-
-**Format**
-
-`"cold_runs": integer`
-
-**Definition**
-
-Definition
-
-**Example:** 
-
-`"cold_runs": 1`
-
-## WarmRuns
-
-**Format**
-
-`"warm_runs": integer`
-
-**Definition**
-
-Definition
-
-**Example:** 
-
-`"warm_runs": 2`
-
-## StartOnNewClient
-
-**Format**
-
-`"start_on_new_client": Boolean`
-
-**Definition**
-
-Definition
-
-**Example:** 
-
-`"start_on_new_client": true`
-
-## AbortOnError
-
-**Format**
-
-`"abort_on_error": Boolean`
-
-**Definition**
-
-Definition
-
-**Example:** 
-
-`"abort_on_error": true`
-
-## SaveOutput
-
-**Format**
-
-`"save_output": Boolean`
-
-**Definition**
-
-Definition
-
-**Example:** 
-
-`"save_output": true`
-
 ## SaveColumnMetadata
 
 **Format**
@@ -248,3 +170,81 @@ Definition
 **Example:** 
 
 `example`
+
+## SaveOutput
+
+**Format**
+
+`"save_output": Boolean`
+
+**Definition**
+
+Definition
+
+**Example:** 
+
+`"save_output": true`
+
+## Schema
+
+**Format**
+
+`"schema": “schema-name`
+
+**Definition**
+
+The name of the schema.
+
+**Example** 
+
+`"schema": "sf1"`
+
+## SessionParams
+
+**Format**
+
+```json
+"session_params": {
+    "session-property-name": "session-property-value"
+  }
+```
+
+**Definition**
+
+Definition
+
+**Example:** 
+
+```json
+"session_params": {
+    "iceberg.hive_statistics_merge_strategy": "USE_NULLS_FRACTION_AND_NDV"
+  }
+```
+
+## StartOnNewClient
+
+**Format**
+
+`"start_on_new_client": Boolean`
+
+**Definition**
+
+Definition
+
+**Example:** 
+
+`"start_on_new_client": true`
+
+## WarmRuns
+
+**Format**
+
+`"warm_runs": integer`
+
+**Definition**
+
+Definition
+
+**Example:** 
+
+`"warm_runs": 2`
