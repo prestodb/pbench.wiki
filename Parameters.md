@@ -54,7 +54,7 @@ The number of cold runs to run. The default is ``1``.
 
 The description parameter allows comments in the JSON files for PBench. JSON does not support comments, so comments in JSON are formatted as data pairs. For more information see [Comments Inside JSON - Commenting in a JSON File](https://www.freecodecamp.org/news/comments-in-json/).
 
-PBench ignores the description parameter, the description is not read, processed, or output by PBench. 
+PBench ignores ``description``: it is not read, processed, or output in any way by PBench. 
 
 **Example:** 
 
