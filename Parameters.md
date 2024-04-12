@@ -237,8 +237,8 @@ Definition
 
 **Definition**
 
-Each client has its own set of client information, tags, session properties, user credentials, and other parameters. 
-Set StartOnNewClient to ``true`` for this stage will create a new client to execute itself.
+Set StartOnNewClient to ``true`` for this stage will create a new client to execute itself. Each client has its own set of client information, tags, session properties, user credentials, and other parameters. 
+
 Note: This parameter and value are not inherited by child stages. 
 
 
