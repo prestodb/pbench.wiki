@@ -38,7 +38,7 @@ The name of the catalog.
 
 **Definition**
 
-Definition
+The number of cold runs to run. The default is 1. 
 
 **Example:** 
 
@@ -68,7 +68,8 @@ PBench ignores the description parameter, the description is not read, processed
 
 **Definition**
 
-Definition
+A map from [catalog.schema] to arrays of integers as expected row counts for all the queries that are run under different schemas. This includes the queries from both Queries and QueryFiles, Queries first and QueryFiles follows.
+Use regexp as a key to match multiple [catalog.schema] pairs.
 
 **Example:** 
 
@@ -123,7 +124,9 @@ Definition
 
 **Definition**
 
-Definition
+Randomly pick queries to run until a certain number of queries or a specific duration has passed. 
+
+Note: Expected row counts are not checked in RandomExecution mode.
 
 **Example:** 
 
@@ -137,39 +140,44 @@ Definition
 
 **Definition**
 
-Definition
+Specify a duration like "1h", or an integer as the number of queries to execute before exiting.
 
 **Example:** 
 
 `  "randomly_execute_until": "15m"`
 
+`  "randomly_execute_until": "700"` 
+
 ## SaveColumnMetadata
 
 **Format**
 
-`formatexample`
+`"save_column_metadata": Boolean`
 
 **Definition**
 
-Definition
+Save a json file of the query result's column metadata in the "columns" field of Presto's query API response. This parameter and value are inherited by child stages. 
+Note: Cold runs do not save column metadata. 
 
 **Example:** 
 
-`example`
+`"save_column_metadata": true`
 
 ## SaveJson
 
 **Format**
 
-`formatexample`
+``"save_json": Boolean``
 
 **Definition**
 
-Definition
+Set SaveJson to true to save the query's JSON to files in raw form after the query is executed.
+This parameter and value are inherited by child stages. 
+Note: A failed query automatically saves the query JSON regardless of this parameter's setting. 
 
 **Example:** 
 
-`example`
+`"save_json": true`
 
 ## SaveOutput
 
@@ -229,7 +237,10 @@ Definition
 
 **Definition**
 
-Definition
+Each client has its own set of client information, tags, session properties, user credentials, and other parameters. 
+Set StartOnNewClient to true this stage will create a new client to execute itself.
+Note: This parameter and value are not inherited by child stages. 
+
 
 **Example:** 
 
@@ -243,7 +254,7 @@ Definition
 
 **Definition**
 
-Definition
+The number of query runs to perform after the specified number of cold runs. The default value is ``0``. 
 
 **Example:** 
 
