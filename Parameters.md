@@ -38,7 +38,7 @@ The name of the catalog.
 
 **Definition**
 
-The number of cold runs to run. The default is 1. 
+The number of cold runs to run. The default is ``1``. 
 
 **Example:** 
 
