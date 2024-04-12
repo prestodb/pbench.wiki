@@ -10,7 +10,7 @@ The JSON parameters to define Pbench stages are:
 
 **Definition**
 
-If AbortOnError is set to true, the context associated with this stage will be canceled if an error occurs. This may abort some or all other running stages, and all future stages. This parameter and value are inherited by child stages. 
+Set AbortOnError to ``true`` to cancel the context associated with this stage if an error occurs. This may abort some or all other running stages, and all future stages. This parameter and value are inherited by child stages. 
 
 **Example:** 
 
