@@ -118,7 +118,7 @@ Definition
 
 **Format**
 
-`"random_execution": Boolean,`
+`"random_execution": Boolean`
 
 **Definition**
 
