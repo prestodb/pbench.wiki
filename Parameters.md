@@ -83,8 +83,6 @@ Use regexp as a key to match multiple [catalog.schema] pairs.
 
 **Definition**
 
-Definition
-
 If a stage has both Queries and QueryFiles, the queries in the Queries array will be executed first then
 the QueryFiles will be read and executed.
 
