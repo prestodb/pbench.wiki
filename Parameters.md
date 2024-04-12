@@ -185,7 +185,9 @@ Note: A failed query automatically saves the query JSON regardless of this param
 
 **Definition**
 
-Definition
+Set SaveOutput to ``true`` to save the query result to files in its raw form. 
+This parameter and value are inherited by child stages. 
+Note: Cold runs do not save output. 
 
 **Example:** 
 
