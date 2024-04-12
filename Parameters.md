@@ -169,7 +169,7 @@ Note: Cold runs do not save column metadata.
 
 **Definition**
 
-Set SaveJson to true to save the query's JSON to files in raw form after the query is executed.
+Set SaveJson to ``true`` to save the query's JSON to files in raw form after the query is executed.
 This parameter and value are inherited by child stages. 
 Note: A failed query automatically saves the query JSON regardless of this parameter's setting. 
 
@@ -236,7 +236,7 @@ Definition
 **Definition**
 
 Each client has its own set of client information, tags, session properties, user credentials, and other parameters. 
-Set StartOnNewClient to true this stage will create a new client to execute itself.
+Set StartOnNewClient to ``true`` for this stage will create a new client to execute itself.
 Note: This parameter and value are not inherited by child stages. 
 
 
