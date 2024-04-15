@@ -68,8 +68,7 @@ PBench ignores ``description``: it is not read, processed, or output in any way 
 
 **Definition**
 
-A map from [catalog.schema] to arrays of integers as expected row counts for all the queries that are run under different schemas. This includes the queries from both Queries and QueryFiles, Queries first and QueryFiles follows.
-Use regexp as a key to match multiple [catalog.schema] pairs.
+A map from [catalog.schema] to arrays of integers that are expected row counts for the queries that are run under different schemas. The queries in Queries are listed first, then QueryFiles. Use regexp as a key to match multiple [catalog.schema] pairs.
 
 **Example:** 
 
@@ -83,8 +82,7 @@ Use regexp as a key to match multiple [catalog.schema] pairs.
 
 **Definition**
 
-If a stage has both Queries and QueryFiles, the queries in the Queries array will be executed first then
-the QueryFiles will be read and executed.
+If a stage has both Queries and QueryFiles, the queries in the Queries array are executed first, then the QueryFiles will be read and executed.
 
 **Example:** 
 
@@ -122,7 +120,7 @@ Definition
 
 **Definition**
 
-Randomly pick queries to run until a certain number of queries or a specific duration has passed. 
+Randomly select queries to run until a certain number of queries or a specific duration has passed. 
 
 Note: Expected row counts are not checked in RandomExecution mode.
 
@@ -154,7 +152,7 @@ Specify a duration like `"1h"`, or an integer as the number of queries to execut
 
 **Definition**
 
-Save a json file of the query result's column metadata in the "columns" field of Presto's query API response. This parameter and value are inherited by child stages. 
+Save a JSON file of the query result's column metadata in the `columns` field of Presto's query API response. This parameter and value are inherited by child stages. 
 
 Note: Cold runs do not save column metadata. 
 
