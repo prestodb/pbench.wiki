@@ -155,6 +155,7 @@ Specify a duration like `"1h"`, or an integer as the number of queries to execut
 **Definition**
 
 Save a json file of the query result's column metadata in the "columns" field of Presto's query API response. This parameter and value are inherited by child stages. 
+
 Note: Cold runs do not save column metadata. 
 
 **Example:** 
@@ -171,6 +172,7 @@ Note: Cold runs do not save column metadata.
 
 Set SaveJson to ``true`` to save the query's JSON to files in raw form after the query is executed.
 This parameter and value are inherited by child stages. 
+
 Note: A failed query automatically saves the query JSON regardless of this parameter's setting. 
 
 **Example:** 
@@ -187,6 +189,7 @@ Note: A failed query automatically saves the query JSON regardless of this param
 
 Set SaveOutput to ``true`` to save the query result to files in its raw form. 
 This parameter and value are inherited by child stages. 
+
 Note: Cold runs do not save output. 
 
 **Example:** 
