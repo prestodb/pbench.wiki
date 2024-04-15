@@ -138,7 +138,7 @@ Note: Expected row counts are not checked in RandomExecution mode.
 
 **Definition**
 
-Specify a duration like "1h", or an integer as the number of queries to execute before exiting.
+Specify a duration like `"1h"`, or an integer as the number of queries to execute before exiting.
 
 **Example:** 
 
