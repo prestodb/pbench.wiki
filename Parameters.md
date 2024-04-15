@@ -64,12 +64,14 @@ PBench ignores ``description``: it is not read, processed, or output in any way 
 
 **Format**
 
-`"expected_row_counts": {`
-`  "file": [`
-`    number,`
-`    number,`
-`    ...`
-`  ]`
+```json
+"expected_row_counts": {
+  "file": [
+    number,
+    number,
+    ...
+  ]
+```
 
 **Definition**
 
@@ -77,12 +79,14 @@ A map from [catalog.schema] to arrays of integers that are expected row counts f
 
 **Example:** 
 
-`"expected_row_counts": {`
-`  "tpcds_sf10000_": [`
-`    100,`
-`    2520,`
-`    ...`
-`  ]`
+```json
+"expected_row_counts": {
+  "tpcds_sf10000_": [
+    100,
+    2520,
+    ...
+  ]
+```
 
 ## Queries
 
