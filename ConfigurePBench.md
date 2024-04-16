@@ -5,3 +5,5 @@ This page will contain an explanation of stages and how to define stages by crea
 Delete this note before publishing.
 
 Create a JSON file for each stage of a benchmark. 
+
+Always begin with a `description`. 
