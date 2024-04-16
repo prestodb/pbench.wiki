@@ -20,7 +20,7 @@ Flags:
       --influx string        InfluxDB connection config for run recorder (optional)
       --mysql string         MySQL connection config for run recorder (optional)
   -n, --name string          Assign a name to this run. (default: "<main stage name>-<current time>")
-  -o, --output-path string   Output directory path (default "/Users/yourname/Downloads")
+  -o, --output-path string   Output directory path (default "current directory")
   -p, --password string      Presto user password (optional)
       --pulumi string        (only works when a MySQL run recorder is specified) Pulumi API config for storing deployment details with MySQL (optional)
   -k, --rand-skip int        Skip the first N random selections from the sequence (optional)
@@ -33,3 +33,12 @@ Flags:
 On OS X when PBench is first run, a message may be displayed similar to the following: 
 `“pbench_arm64” can’t be opened because Apple cannot check it for malicious software.”`
 To permit PBench to run, follow the steps in [Open a Mac app from an unidentified developer](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac).
+
+`-o, --output-path _string_`
+
+The directory to write the benchmark output files to, relative to the current directory that the `pbench run` command is run from. If `-o` is not specified, the files are written to the current directory. 
+
+`-s, --server string`
+
+The Presto server address. The default is `http://127.0.0.1:8080`. 
+
