@@ -6,7 +6,7 @@ This page will explain the command flags to use with PBench for `pbench run`, st
 Explain everything in the command example on [QuickStart](QuickStart), then add other flags and their use instructions. Include examples and explanations of the examples - how are they different? 
 Delete this note before publishing.
 
-Run `./pbench run --help` to see the online help for the PBench `run` command. 
+Run `./pbench run --help` to see the online help for `pbench run`. 
 
 ```
 Run a benchmark that is defined by a sequence of JSON configuration files.
