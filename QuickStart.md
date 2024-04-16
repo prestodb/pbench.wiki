@@ -1,6 +1,4 @@
-# QuickStart
-
-Prerequisite: A Presto server running locally. To quickly install and run Presto, see [Deploy Presto From a Docker Image](http://prestodb.io/docs/current/installation/deploy-docker.html). 
+Prerequisite: A running Presto server. To quickly install and run Presto locally, see [Deploy Presto From a Docker Image](http://prestodb.io/docs/current/installation/deploy-docker.html). 
 
 Follow these steps to quickly install and run PBench. 
 
@@ -12,6 +10,8 @@ Follow these steps to quickly install and run PBench.
 
    `./pbench run -s http://localhost:8080 -o pbench_results pbench/benchmarks/tpc-ds/ds_power.json pbench/benchmarks/tpc-ds/sf1.json`
 
-   PBench writes the output of the run to the `pbench_results` directory. 
+   If the Presto server is at a different URI, replace `http://localhost:8080` with the URI of the Presto server. 
+
+   PBench writes the output of the benchmark run to the `pbench_results` directory. 
 
 For an explanation of the command options, see [Run PBench](RunPBench). 
