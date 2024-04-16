@@ -67,9 +67,9 @@ PBench ignores ``description``: it is not read, processed, or output in any way 
 ```json
 "expected_row_counts": {
   "file": [
-    number,
-    number,
-    ...
+    1,
+    1,
+    1
   ]
 ```
 
@@ -84,7 +84,7 @@ A map from [catalog.schema] to arrays of integers that are expected row counts f
   "tpcds_sf10000_": [
     100,
     2520,
-    ...
+    10
   ]
 ```
 
