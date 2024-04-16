@@ -25,7 +25,7 @@ These steps were written using an Apple Silicon Mac running OS X.
 
 # Quick Configure PBench
 
-A simple way to provide many default configuration files for pbench is to clone the pbench repository to have the JSON files on your local system. At a command prompt run the following command: 
+A simple way to provide many default configuration files for pbench is to use git to clone the pbench repository to your local system. Run the following command: 
 
 `git clone https://github.com/yzhang1991/pbench.git`
 
