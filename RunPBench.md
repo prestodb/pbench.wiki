@@ -34,6 +34,8 @@ On OS X when PBench is first run, a message may be displayed similar to the foll
 `“pbench_arm64” can’t be opened because Apple cannot check it for malicious software.”`
 To permit PBench to run, follow the steps in [Open a Mac app from an unidentified developer](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac).
 
+## pbench run Options
+
 `-o, --output-path _string_`
 
 The directory to write the benchmark output files to, relative to the current directory that the `pbench run` command is run from. If `-o` is not specified, the files are written to the current directory. 
