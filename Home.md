@@ -1,3 +1,5 @@
+# PBench
+
 PBench is a benchmark runner intended as a replacement to [Benchto](https://github.com/prestodb/benchto). PBench provides
 * support for concurrent query workloads
 * results capturing for correctness verification
