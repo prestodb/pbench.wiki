@@ -34,9 +34,15 @@ To permit PBench to run, follow the steps in [Open a Mac app from an unidentifie
 
 ## pbench run Options
 
-`-o, --output-path _string_`
+`-o, --output-path string`
 
-The directory to write the benchmark output files to, relative to the current directory that the `pbench run` command is run from. If `-o` is not specified, the files are written to the current directory. 
+The directory to write the benchmark output files to, relative to the current directory that the `pbench run` command is run from. If `-o` is not specified, the files are written to the current directory. To save the run output to the directory `pbench_results`: 
+
+`pbench run -o pbench_results`
+
+If the directory `pbench_results` does not exist, it is created. 
+
+If the directory `pbench_results` exists and is not empty, the run fails. 
 
 `-s, --server string`
 
