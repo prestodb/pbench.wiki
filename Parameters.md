@@ -1,5 +1,3 @@
-# Parameters
-
 The JSON parameters to define Pbench stages are: 
 
 ## AbortOnError
