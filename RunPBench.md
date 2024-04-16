@@ -20,7 +20,7 @@ Flags:
       --influx string        InfluxDB connection config for run recorder (optional)
       --mysql string         MySQL connection config for run recorder (optional)
   -n, --name string          Assign a name to this run. (default: "<main stage name>-<current time>")
-  -o, --output-path string   Output directory path (default "/Users/steveburnett/Downloads")
+  -o, --output-path string   Output directory path (default "/Users/yourname/Downloads")
   -p, --password string      Presto user password (optional)
       --pulumi string        (only works when a MySQL run recorder is specified) Pulumi API config for storing deployment details with MySQL (optional)
   -k, --rand-skip int        Skip the first N random selections from the sequence (optional)
