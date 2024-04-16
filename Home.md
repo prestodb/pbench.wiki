@@ -17,6 +17,6 @@ Delete this note before publishing.
 
 [Configure PBench](ConfigurePBench)
 
-  [Parameters](Parameters)
+[Parameters](Parameters)
 
 [Run PBench](RunPBench)
