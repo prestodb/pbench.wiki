@@ -24,6 +24,11 @@ Set AbortOnError to ``true`` to cancel the context associated with this stage if
 
 The name of the catalog. 
 
+This parameter and value are inherited by child stages. 
+
+Note: New values for `catalog`, `schema`, and `session_params` assigned in a stage are not applied tn the Presto client until a stage
+	also sets `StartOnNewClient = true`.
+
 **Example:** 
 
 `"catalog": "iceberg"`
@@ -242,6 +247,11 @@ Note: Cold runs do not save output.
 
 The name of the schema.
 
+This parameter and value are inherited by child stages. 
+
+Note: New values for `catalog`, `schema`, and `session_params` assigned in a stage are not applied tn the Presto client until a stage
+	also sets `StartOnNewClient = true`.
+
 **Example** 
 
 `"schema": "sf1"`
@@ -259,6 +269,11 @@ The name of the schema.
 **Definition**
 
 Definition
+
+This parameter and value are inherited by child stages. 
+
+Note: New values for `catalog`, `schema`, and `session_params` assigned in a stage are not applied tn the Presto client until a stage
+	also sets `StartOnNewClient = true`.
 
 **Example:** 
 
