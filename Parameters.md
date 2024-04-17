@@ -107,7 +107,7 @@ A map from [catalog.schema] to arrays of integers that are expected row counts f
 
 **Definition**
 
-Specifies an array of children stages. Children stages start in parallel with each other, after the parent stage finishes. 
+Specifies one or more child stages of the current stage. Children stages start after the parent stage finishes, and in parallel with each other. 
 
 **Example:** 
 
@@ -220,7 +220,7 @@ Set SaveJson to `true` to save the query's JSON to files in raw form after the q
 
 This parameter and its value are inherited by child stages. 
 
-Note: A failed query automatically saves the query JSON regardless of this parameter's setting. 
+Note: A failed query always saves the query's JSON. 
 
 **Example:** 
 
@@ -296,7 +296,7 @@ New values for `catalog`, `schema`, and `session_params` assigned in a stage are
 
 **Definition**
 
-Set StartOnNewClient to ``true`` for this stage will create a new client to execute itself. Each client has its own set of client information, tags, session properties, user credentials, and other parameters. 
+Set StartOnNewClient to `true` for this stage will create a new client to execute itself. Each client has its own set of client information, tags, session properties, user credentials, and other parameters. 
 
 `start_on_new_client` is not inherited by child stages. 
 
