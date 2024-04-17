@@ -58,7 +58,7 @@ Cold runs do not save column metadata regardless of the setting of `save_column_
 
 **Definition**
 
-The `description` parameter allows comments in the JSON files for PBench. JSON does not support comments so comments in JSON are formatted as data pairs. For more information see [Comments Inside JSON - Commenting in a JSON File](https://www.freecodecamp.org/news/comments-in-json/).
+JSON does not support comments, so comments in PBench are formatted as data pairs. For more information see [Comments Inside JSON - Commenting in a JSON File](https://www.freecodecamp.org/news/comments-in-json/).
 
 PBench ignores `description`: it is not read, processed, or output in any way by PBench. 
 
