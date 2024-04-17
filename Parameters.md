@@ -94,6 +94,15 @@ A map from [catalog.schema] to arrays of integers that are expected row counts f
   ]
 ```
 
+```json
+"expected_row_counts": {
+  ".*\\.tpcds_sf10000": [
+    100,
+    2520,
+    10
+  ]
+```
+matches `hive.tcpdssf1000` and `iceberg.tpcdssf1000`. 
 ## Next
 
 **Format**
