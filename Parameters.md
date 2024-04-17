@@ -167,7 +167,7 @@ If a stage has both Queries and QueryFiles, the queries in the Queries array are
 
 Randomly select queries to run until a certain number of queries or a specific duration has passed. 
 
-Note: Expected row counts are not checked in RandomExecution mode.
+Note: Expected row counts are ignored in RandomExecution mode.
 
 **Example:** 
 
@@ -214,6 +214,7 @@ Note: Cold runs do not save column metadata.
 **Definition**
 
 Set SaveJson to ``true`` to save the query's JSON to files in raw form after the query is executed.
+
 This parameter and value are inherited by child stages. 
 
 Note: A failed query automatically saves the query JSON regardless of this parameter's setting. 
@@ -230,7 +231,7 @@ Note: A failed query automatically saves the query JSON regardless of this param
 
 **Definition**
 
-Set SaveOutput to ``true`` to save the query result to files in its raw form. 
+Set SaveOutput to ``true`` to save the query result to files in raw form. 
 This parameter and value are inherited by child stages. 
 
 Note: Cold runs do not save output. 
