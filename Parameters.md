@@ -8,7 +8,9 @@ The JSON parameters to define Pbench stages are:
 
 **Definition**
 
-Set AbortOnError to ``true`` to cancel the context associated with this stage if an error occurs. This may abort some or all other running stages, and all future stages. This parameter and value are inherited by child stages. 
+Set `abort_on_error` to `true` to cancel the context associated with this stage if an error occurs. This may abort some or all other running stages, and all future stages. 
+
+This parameter and its value are inherited by child stages. 
 
 **Example:** 
 
@@ -24,10 +26,9 @@ Set AbortOnError to ``true`` to cancel the context associated with this stage if
 
 The name of the catalog. 
 
-This parameter and value are inherited by child stages. 
+This parameter and its value are inherited by child stages. 
 
-New values for `catalog`, `schema`, and `session_params` assigned in a stage are not applied tn the Presto client until a stage
-	also sets `StartOnNewClient = true`.
+New values for `catalog`, `schema`, and `session_params` assigned in a stage are not applied to the Presto client until a stage also sets `StartOnNewClient = true`.
 
 **Example:** 
 
@@ -41,7 +42,7 @@ New values for `catalog`, `schema`, and `session_params` assigned in a stage are
 
 **Definition**
 
-The number of cold runs to run. The default is ``1``. 
+The number of cold runs to run. The default is `1`. 
 
 Cold runs do not save column metadata regardless of the setting of `save_column_metadata`.
 
@@ -57,9 +58,9 @@ Cold runs do not save column metadata regardless of the setting of `save_column_
 
 **Definition**
 
-The description parameter allows comments in the JSON files for PBench. JSON does not support comments, so comments in JSON are formatted as data pairs. For more information see [Comments Inside JSON - Commenting in a JSON File](https://www.freecodecamp.org/news/comments-in-json/).
+The `description` parameter allows comments in the JSON files for PBench. JSON does not support comments so comments in JSON are formatted as data pairs. For more information see [Comments Inside JSON - Commenting in a JSON File](https://www.freecodecamp.org/news/comments-in-json/).
 
-PBench ignores ``description``: it is not read, processed, or output in any way by PBench. 
+PBench ignores `description`: it is not read, processed, or output in any way by PBench. 
 
 **Example:** 
 
@@ -80,7 +81,7 @@ PBench ignores ``description``: it is not read, processed, or output in any way 
 
 **Definition**
 
-A map from [catalog.schema] to arrays of integers that are expected row counts for the queries that are run under different schemas. The queries in Queries are listed first, then QueryFiles. Use regexp as a key to match multiple [catalog.schema] pairs.
+A map from [catalog.schema] to arrays of integers that are expected row counts for the queries that are run under different schemas. The queries in Queries are listed first, then QueryFiles. Use regular expressions to match multiple [catalog.schema] pairs.
 
 **Example:** 
 
@@ -181,7 +182,7 @@ Expected row counts are ignored in RandomExecution mode.
 
 **Definition**
 
-Specify a duration like `"1h"`, or an integer as the number of queries to execute before exiting.
+Specify a duration like `"1h"`, or an integer as the number of queries, to execute before exiting.
 
 **Example:** 
 
@@ -197,7 +198,9 @@ Specify a duration like `"1h"`, or an integer as the number of queries to execut
 
 **Definition**
 
-Save a JSON file of the query result's column metadata in the `columns` field of Presto's query API response. This parameter and value are inherited by child stages. 
+Save a JSON file of the query result's column metadata in the `columns` field of Presto's query API response. 
+
+This parameter and its value are inherited by child stages. 
 
 Cold runs do not save column metadata. 
 
@@ -213,11 +216,11 @@ Cold runs do not save column metadata.
 
 **Definition**
 
-Set SaveJson to ``true`` to save the query's JSON to files in raw form after the query is executed.
+Set SaveJson to `true` to save the query's JSON to files in raw form after the query is executed.
 
-This parameter and value are inherited by child stages. 
+This parameter and its value are inherited by child stages. 
 
-A failed query automatically saves the query JSON regardless of this parameter's setting. 
+Note: A failed query automatically saves the query JSON regardless of this parameter's setting. 
 
 **Example:** 
 
@@ -231,8 +234,9 @@ A failed query automatically saves the query JSON regardless of this parameter's
 
 **Definition**
 
-Set SaveOutput to ``true`` to save the query result to files in raw form. 
-This parameter and value are inherited by child stages. 
+Set SaveOutput to `true` to save the query result to files in raw form. 
+
+This parameter and its value are inherited by child stages. 
 
 Cold runs do not save output. 
 
@@ -250,9 +254,9 @@ Cold runs do not save output.
 
 The name of the schema.
 
-This parameter and value are inherited by child stages. 
+This parameter and its value are inherited by child stages. 
 
-New values for `catalog`, `schema`, and `session_params` assigned in a stage are not applied tn the Presto client until a stage also sets `StartOnNewClient = true`.
+New values for `catalog`, `schema`, and `session_params` assigned in a stage are not applied to the Presto client until a stage also sets `StartOnNewClient = true`.
 
 **Example** 
 
@@ -272,9 +276,9 @@ New values for `catalog`, `schema`, and `session_params` assigned in a stage are
 
 Definition
 
-This parameter and value are inherited by child stages. 
+This parameter and its value are inherited by child stages. 
 
-New values for `catalog`, `schema`, and `session_params` assigned in a stage are not applied tn the Presto client until a stage also sets `StartOnNewClient = true`.
+New values for `catalog`, `schema`, and `session_params` assigned in a stage are not applied to the Presto client until a stage also sets `StartOnNewClient = true`.
 
 **Example:** 
 
@@ -294,7 +298,7 @@ New values for `catalog`, `schema`, and `session_params` assigned in a stage are
 
 Set StartOnNewClient to ``true`` for this stage will create a new client to execute itself. Each client has its own set of client information, tags, session properties, user credentials, and other parameters. 
 
-This parameter and value are not inherited by child stages. 
+`start_on_new_client` is not inherited by child stages. 
 
 
 **Example:** 
@@ -309,7 +313,7 @@ This parameter and value are not inherited by child stages.
 
 **Definition**
 
-The number of query runs to perform after the specified number of cold runs. The default value is ``0``. 
+The number of query runs to perform after the specified number of cold runs. The default value is `0`. 
 
 **Example:** 
 
