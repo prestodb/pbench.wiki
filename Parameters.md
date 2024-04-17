@@ -146,6 +146,8 @@ If a stage has both Queries and QueryFiles, the queries in the Queries array are
 
 Definition
 
+If a stage has both Queries and QueryFiles, the queries in the Queries array are executed first, then the QueryFiles will be read and executed.
+
 **Example:** 
 
 ```json
