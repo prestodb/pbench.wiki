@@ -86,6 +86,30 @@ A map from [catalog.schema] to arrays of integers that are expected row counts f
   ]
 ```
 
+## Next
+
+**Format**
+
+```json
+"next": [
+    "child_1.json",
+    "child_2.json"
+  ]
+```
+
+**Definition**
+
+Specifies an array of children stages. Children stages start in parallel with each other, after the parent stage finishes. 
+
+**Example:** 
+
+```json
+"next": [
+    "stage_2.json",
+    "stage_3.json"
+  ]
+```
+
 ## Queries
 
 **Format**
