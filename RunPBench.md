@@ -48,3 +48,11 @@ If the directory `pbench_results` exists and is not empty, the run fails.
 
 The Presto server address. The default is `http://127.0.0.1:8080`. 
 
+`[list of root-level benchmark stage JSON files]`
+Include one or more stage JSON files that PBench combines to run the benchmark. 
+
+Note: Because PBench combines the stage JSON files to define the benchmark, the base folder used to evaluate relative paths in all of the stage JSON files. For example, in the `benchmarks` directory, running the command 
+
+`pbench run java.oss.json tpc-ds/sf10.json tpc-ds/ds_power.json xyz.json`
+
+uses 'benchmarks` as the base directory to evaluate all relative paths in all of the stage JSON files. 
