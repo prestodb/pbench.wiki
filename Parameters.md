@@ -38,6 +38,8 @@ The name of the catalog.
 
 The number of cold runs to run. The default is ``1``. 
 
+Note: Cold runs do not save column metadata regardless of the setting of `save_column_metadata`.
+
 **Example:** 
 
 `"cold_runs": 1`
