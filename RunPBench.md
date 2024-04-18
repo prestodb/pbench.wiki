@@ -58,3 +58,23 @@ Note: Because PBench combines the stage JSON files to define the benchmark, the 
 `pbench run java.oss.json tpc-ds/sf10.json tpc-ds/ds_power.json xyz.json`
 
 uses `benchmarks` as the base directory to evaluate all relative paths in all of the stage JSON files. 
+
+### `-n, --name string`
+
+Assign a name to the benchmark run. The default name is `<main stage name>-<current time>`. The benchmark run files are saved to a directory named either `<main stage name>-<current time>` or the name assigned with `-n`, in the current directory or the directory defined by `-o`. 
+
+Examples: 
+
+* Using neither `-o` or `-n` saves the benchmark run output to `<current directory>/<main stage name>-<current time>`.
+* `-o pbench_results -n today` saves the benchmark run output to `pbench_results/today`.
+
+### `-u, --user string`
+
+Username for the Presto server. The default username is `pbench`. 
+
+### `-p, --password string` (optional)
+
+Password for the Presto server. 
+
+
+
