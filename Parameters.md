@@ -42,9 +42,11 @@ New values for `catalog`, `schema`, and `session_params` assigned in a stage are
 
 **Definition**
 
-The number of cold runs to run. The default is `1`. 
+The number of cold runs to run to populate the cache. The default is `1`. 
 
 Cold runs do not save column metadata regardless of the setting of `save_column_metadata`.
+
+This parameter and its value are inherited by child stages. 
 
 **Example:** 
 
@@ -322,7 +324,9 @@ Set StartOnNewClient to `true` for this stage will create a new client to execut
 
 **Definition**
 
-The number of query runs to perform after the specified number of cold runs. The default value is `0`. 
+The number of query runs to perform after the number of cold runs. The default value is `0`. 
+
+This parameter and its value are inherited by child stages. 
 
 **Example:** 
 
