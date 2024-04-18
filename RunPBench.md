@@ -1,8 +1,13 @@
 > **_NOTE:_**  
 This page will explain the command flags to use with PBench for `pbench run`, starting with `-s`, `-o`, and the use of directory paths to json files. 
 
-Explain everything in the command example on [QuickStart](QuickStart), then add other flags and their use instructions. Include examples and explanations of the examples - how are they different? 
-Delete this note before publishing.
+> Explain everything in the command example on [QuickStart](QuickStart), then add other flags and their use instructions. Include examples and explanations of the examples - how are they different? 
+
+> Delete this note before publishing.
+
+## pbench run Options
+
+### `-h, --help`
 
 Run `./pbench run --help` to see the online help for `pbench run`. 
 
@@ -26,15 +31,12 @@ Flags:
   -s, --server string        Presto server address (default "http://127.0.0.1:8080")
   -u, --user string          Presto user name (default "pbench")
 ```
-
 > **_NOTE:_**  
 On OS X when PBench is first run, a message may be displayed similar to the following: 
 `“pbench_arm64” can’t be opened because Apple cannot check it for malicious software.”`
 To permit PBench to run, follow the steps in [Open a Mac app from an unidentified developer](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac).
 
-## pbench run Options
-
-`-o, --output-path string`
+### `-o, --output-path string`
 
 The directory to write the benchmark output files to, relative to the current directory that the `pbench run` command is run from. If `-o` is not specified, the files are written to the current directory. To save the run output to the directory `pbench_results`: 
 
@@ -44,15 +46,15 @@ If the directory `pbench_results` does not exist, it is created.
 
 If the directory `pbench_results` exists and is not empty, the run fails. 
 
-`-s, --server string`
+### `-s, --server string`
 
 The Presto server address. The default is `http://127.0.0.1:8080`. 
 
-`[list of root-level benchmark stage JSON files]`
+### `[list of root-level benchmark stage JSON files]`
 Include one or more stage JSON files that PBench combines to run the benchmark. 
 
 Note: Because PBench combines the stage JSON files to define the benchmark, the base folder used to evaluate relative paths in all of the stage JSON files. For example, in the `benchmarks` directory, running the command 
 
 `pbench run java.oss.json tpc-ds/sf10.json tpc-ds/ds_power.json xyz.json`
 
-uses 'benchmarks` as the base directory to evaluate all relative paths in all of the stage JSON files. 
+uses `benchmarks` as the base directory to evaluate all relative paths in all of the stage JSON files. 
