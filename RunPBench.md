@@ -76,5 +76,7 @@ Username for the Presto server. The default username is `pbench`.
 
 Password for the Presto server. 
 
+### `-c, --comment string` (optional)
 
+Add a comment to this run. 
 
