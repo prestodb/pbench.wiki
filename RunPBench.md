@@ -3,11 +3,11 @@ This page will explain the command flags to use with PBench for `pbench run`, st
 
 > Explain everything in the command example on [QuickStart](QuickStart), then add other flags and their use instructions. Include examples and explanations of the examples - how are they different? 
 
+> show the -h output first as a table of contents, then present the options in the same order as in the -h output. 
+
 > Delete this note before publishing.
 
 ## pbench run Options
-
-### `-h, --help`
 
 Run `./pbench run --help` to see the online help for `pbench run`. 
 
@@ -36,6 +36,28 @@ On OS X when PBench is first run, a message may be displayed similar to the foll
 `“pbench_arm64” can’t be opened because Apple cannot check it for malicious software.”`
 To permit PBench to run, follow the steps in [Open a Mac app from an unidentified developer](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac).
 
+
+### `-c, --comment string` (optional)
+
+Add a comment to this run. 
+
+### `-h, --help`
+
+Display the help for `pbench run`. 
+
+### `--influx string`
+
+### `--mysql string`
+
+### `-n, --name string`
+
+Assign a name to the benchmark run. The default name is `<main stage name>-<current time>`. The benchmark run files are saved to a directory named either `<main stage name>-<current time>` or the name assigned with `-n`, in the current directory or the directory defined by `-o`. 
+
+Examples: 
+
+* Using neither `-o` or `-n` saves the benchmark run output to `<current directory>/<main stage name>-<current time>`.
+* `-o pbench_results -n today` saves the benchmark run output to `pbench_results/today`.
+
 ### `-o, --output-path string`
 
 The directory to write the benchmark output files to, relative to the current directory that the `pbench run` command is run from. If `-o` is not specified, the files are written to the current directory. To save the run output to the directory `pbench_results`: 
@@ -45,6 +67,16 @@ The directory to write the benchmark output files to, relative to the current di
 If the directory `pbench_results` does not exist, it is created. 
 
 If the directory `pbench_results` exists and is not empty, the run fails. 
+
+### `-p, --password string` (optional)
+
+Password for the Presto server. 
+
+### `--pulumi string`
+
+### `-k, --rand-skip int`
+
+### `-e, --seed int`
 
 ### `-s, --server string`
 
@@ -59,24 +91,9 @@ Note: Because PBench combines the stage JSON files to define the benchmark, the 
 
 uses `benchmarks` as the base directory to evaluate all relative paths in all of the stage JSON files. 
 
-### `-n, --name string`
-
-Assign a name to the benchmark run. The default name is `<main stage name>-<current time>`. The benchmark run files are saved to a directory named either `<main stage name>-<current time>` or the name assigned with `-n`, in the current directory or the directory defined by `-o`. 
-
-Examples: 
-
-* Using neither `-o` or `-n` saves the benchmark run output to `<current directory>/<main stage name>-<current time>`.
-* `-o pbench_results -n today` saves the benchmark run output to `pbench_results/today`.
-
 ### `-u, --user string`
 
 Username for the Presto server. The default username is `pbench`. 
 
-### `-p, --password string` (optional)
 
-Password for the Presto server. 
-
-### `-c, --comment string` (optional)
-
-Add a comment to this run. 
 
