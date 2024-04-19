@@ -4,4 +4,7 @@ Delete this note before publishing.
 
 Create a JSON file for each stage of a benchmark. 
 
+See [Parameters](Parameters) for the format of stage JSON files. 
+
 Always begin with a `description`. 
+
