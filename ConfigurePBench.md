@@ -6,5 +6,5 @@ Create a JSON file for each stage of a benchmark.
 
 See [Parameters](Parameters) for the format of stage JSON files. 
 
-Always begin with a `description`. 
+Always begin with a [`description`](https://github.com/prestodb/pbench/wiki/Parameters#description). 
 
