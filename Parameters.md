@@ -303,7 +303,7 @@ New values for `catalog`, `schema`, and `session_params` assigned in a stage are
 
 ```json
 "shell_scripts": [
-    "python3 test_script.py"
+    "script_interpreter path_to_script"
   ]
 ```
 
