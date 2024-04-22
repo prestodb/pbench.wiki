@@ -8,7 +8,7 @@ The JSON parameters to define Pbench stages are:
 
 **Definition**
 
-Set `abort_on_error` to `true` to cancel the context associated with this stage if an error occurs. This aborts all running and all future stages of the benchmark. 
+Set `abort_on_error` to `true` to cancel the context associated with this stage if an error occurs. This aborts all running and all future stages of the benchmark, and also `shell_scripts`. 
 
 **Example:** 
 
@@ -297,6 +297,30 @@ New values for `catalog`, `schema`, and `session_params` assigned in a stage are
   }
 ```
 
+## ShellScripts
+
+**Format**
+
+```json
+"shell_scripts": [
+    "python3 test_script.py"
+  ]
+```
+
+**Definition**
+
+Run a shell script after executing all the queries and queryfiles.
+
+**Example:** 
+
+```json
+"shell_scripts": [
+    "echo \"this is a script\"",
+    "python3 test_script.py",
+    "ls -l"
+  ]
+```
+
 ## StartOnNewClient
 
 **Format**
@@ -313,6 +337,21 @@ Set StartOnNewClient to `true` for this stage will create a new client to execut
 **Example:** 
 
 `"start_on_new_client": true`
+
+## TimeZone
+
+**Format**
+
+`"timezone": timezone_string`
+
+**Definition**
+
+The value of `timezone_string` can be any value in the Time Zone ID column of [Time Zone ID](https://docs.oracle.com/middleware/12211/wcs/tag-ref/MISC/TimeZones.html). 
+
+
+**Example:** 
+
+`"timezone": "America/Los_Angeles"`
 
 ## WarmRuns
 
