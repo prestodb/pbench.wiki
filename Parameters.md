@@ -72,46 +72,57 @@ PBench ignores `description`: it is not read, processed, or output in any way by
 
 ```json
 "expected_row_counts": {
-  "file": [
-    1,
-    1,
-    1
-  ]
+    "file1": [
+      1,
+      1
+    ],
+    "file2": [
+      1,
+      1
+    ]
+  }
 ```
 
 **Definition**
 
-A map from [catalog.schema] to arrays of integers that are expected row counts for the queries that are run under different schemas. The queries in Queries are listed first, then QueryFiles. Use regular expressions to match multiple [catalog.schema] pairs.
+A map from [catalog.schema] to arrays of integers that are expected row counts for the queries that are run under different schemas. The queries in Queries are listed first, then QueryFiles. 
 
 **Example:** 
 
 ```json
 "expected_row_counts": {
-  "tpcds_sf10000_": [
-    100,
-    2520,
-    10
-  ]
+    "tpcds_sf1000_": [
+      100,
+      100
+    ],
+    "tpcds_sf10_": [
+      100,
+      100
+    ]
+  }
 ```
+
+Use regular expressions to match multiple [catalog.schema] pairs.
 
 ```json
 "expected_row_counts": {
-  ".*\\.tpcds_sf10000": [
-    100,
-    2520,
-    10
-  ]
+    ".*\\.tpcds_sf10000": [
+      100,
+      100
+    ]
+  }
 ```
 matches `hive.tcpdssf1000` and `iceberg.tpcdssf1000`. 
+
 ## Next
 
 **Format**
 
 ```json
 "next": [
-    "child_1.json",
-    "child_2.json"
-  ]
+  "stage_2.json",
+  "stage_3.json"
+]
 ```
 
 **Definition**
@@ -122,9 +133,9 @@ Specifies one or more child stages of the current stage. Children stages start a
 
 ```json
 "next": [
-    "stage_2.json",
-    "stage_3.json"
-  ]
+  "stage_2.json",
+  "stage_3.json"
+]
 ```
 
 ## Queries
@@ -147,8 +158,8 @@ If a stage has both Queries and QueryFiles, the queries in the Queries array are
 
 ```json
 "query_files": [
-"file1",
-"file2",
+  "file1",
+  "file2",
 ]
 ```
 
@@ -162,8 +173,8 @@ If a stage has both Queries and QueryFiles, the queries in the Queries array are
 
 ```json
 "query_files": [
-"queries/query_01.sql",
-"queries/query_02.sql",
+  "queries/query_01.sql",
+  "queries/query_02.sql",
 ]
 ```
 
@@ -187,7 +198,7 @@ Expected row counts are ignored in RandomExecution mode.
 
 **Format**
 
-`  "randomly_execute_until": "TIME"`
+`"randomly_execute_until": "TIME"`
 
 **Definition**
 
@@ -195,9 +206,9 @@ Specify a duration like `"1h"`, or an integer as the number of queries, to execu
 
 **Example:** 
 
-`  "randomly_execute_until": "15m"`
+`"randomly_execute_until": "15m"`
 
-`  "randomly_execute_until": "700"` 
+`"randomly_execute_until": "700"` 
 
 ## SaveColumnMetadata
 
@@ -221,7 +232,7 @@ Cold runs do not save column metadata.
 
 **Format**
 
-``"save_json": Boolean``
+`"save_json": Boolean`
 
 **Definition**
 
@@ -277,8 +288,8 @@ New values for `catalog`, `schema`, and `session_params` assigned in a stage are
 
 ```json
 "session_params": {
-    "session-property-name": "session-property-value"
-  }
+  "session-property-name": "session-property-value"
+}
 ```
 
 **Definition**
@@ -293,8 +304,9 @@ New values for `catalog`, `schema`, and `session_params` assigned in a stage are
 
 ```json
 "session_params": {
-    "iceberg.hive_statistics_merge_strategy": "USE_NULLS_FRACTION_AND_NDV"
-  }
+  "iceberg.hive_statistics_merge_strategy": "USE_NULLS_FRACTION_AND_NDV",
+  "hive.pushdown_filter_enabled": false,
+}
 ```
 
 ## ShellScripts
@@ -303,8 +315,8 @@ New values for `catalog`, `schema`, and `session_params` assigned in a stage are
 
 ```json
 "shell_scripts": [
-    "script_interpreter path_to_script"
-  ]
+  "script_interpreter path_to_script"
+]
 ```
 
 **Definition**
@@ -315,10 +327,10 @@ Run a shell script after executing all the queries and queryfiles.
 
 ```json
 "shell_scripts": [
-    "echo \"this is a script\"",
-    "python3 test_script.py",
-    "ls -l"
-  ]
+  "echo \"this is a script\"",
+  "python3 test_script.py",
+  "ls -l"
+]
 ```
 
 ## StartOnNewClient
