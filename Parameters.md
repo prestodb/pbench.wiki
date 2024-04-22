@@ -69,18 +69,17 @@ PBench ignores `description`: it is not read, processed, or output in any way by
 ## ExpectedRowCounts
 
 **Format**
-
 ```json
 "expected_row_counts": {
-    "file1": [
-      1,
-      1
-    ],
-    "file2": [
-      1,
-      1
-    ]
-  }
+  "file1": [
+    1,
+    1
+  ],
+  "file2": [
+    1,
+    1
+  ]
+}
 ```
 
 **Definition**
@@ -91,28 +90,31 @@ A map from [catalog.schema] to arrays of integers that are expected row counts f
 
 ```json
 "expected_row_counts": {
-    "tpcds_sf1000_": [
-      100,
-      100
-    ],
-    "tpcds_sf10_": [
-      100,
-      100
-    ]
-  }
+  "tpcds_sf10000_": [
+    100,
+    100
+  ],
+  "tpcds_sf1000_": [
+    100,
+    100
+  ]
+}
 ```
 
-Use regular expressions to match multiple [catalog.schema] pairs.
+Use regular expressions to match multiple [catalog.schema] pairs. `.*\\.tpcds_sf10000` matches `hive.tcpdssf10000` and `iceberg.tpcdssf10000`.
 
 ```json
 "expected_row_counts": {
-    ".*\\.tpcds_sf10000": [
-      100,
-      100
-    ]
-  }
-```
-matches `hive.tcpdssf1000` and `iceberg.tpcdssf1000`. 
+  ".*\\.tpcds_sf10000": [
+    100,
+    100
+  ],
+  "tpcds_sf1000_": [
+    100,
+    100
+  ]
+}
+``` 
 
 ## Next
 
