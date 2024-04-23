@@ -86,6 +86,10 @@ Random seed for randomized execution. The default seed value is 1712866111317118
 
 The Presto server address. The default is `http://127.0.0.1:8080`. 
 
+### `-u, --user string`
+
+Username for the Presto server. The default username is `pbench`. 
+
 ### `[list of root-level benchmark stage JSON files]`
 Include one or more stage JSON files that PBench combines to run the benchmark. 
 
@@ -94,10 +98,3 @@ Note: Because PBench combines the stage JSON files to define the benchmark, the 
 `pbench run java.oss.json tpc-ds/sf10.json tpc-ds/ds_power.json xyz.json`
 
 uses `benchmarks` as the base directory to evaluate all relative paths in all of the stage JSON files. 
-
-### `-u, --user string`
-
-Username for the Presto server. The default username is `pbench`. 
-
-
-
