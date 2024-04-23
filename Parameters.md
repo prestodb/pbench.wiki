@@ -144,15 +144,25 @@ Specifies one or more child stages of the current stage. Children stages start a
 
 **Format**
 
-`formatexample`
+```json
+"queries": [
+  "query_string"
+]
+```
 
 **Definition**
 
-If a stage has both Queries and QueryFiles, the queries in the Queries array are executed first, then the QueryFiles will be read and executed.
+Run the SQL query in `"query_string"`. If a query is long or complex, or there are several queries, consider saving the queries in a file to be run using QueryFile. 
+
+Queries are executed first, then QueryFiles are read and executed, then ShellScripts are run.
 
 **Example:** 
 
-`example`
+```json
+"queries": [
+  "select 'query 1'"
+]
+```
 
 ## QueryFiles
 
@@ -169,7 +179,7 @@ If a stage has both Queries and QueryFiles, the queries in the Queries array are
 
 Definition
 
-If a stage has both Queries and QueryFiles, the queries in the Queries array are executed first, then the QueryFiles will be read and executed.
+Queries are executed first, then QueryFiles are read and executed, then ShellScripts are run.
 
 **Example:** 
 
@@ -323,7 +333,9 @@ New values for `catalog`, `schema`, and `session_params` assigned in a stage are
 
 **Definition**
 
-Run a shell script after executing all the queries and queryfiles.
+Run a shell script after executing all Queries and QueryFiles.
+
+Queries are executed first, then QueryFiles are read and executed, then ShellScripts are run.
 
 **Example:** 
 
