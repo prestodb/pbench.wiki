@@ -74,9 +74,13 @@ Password for the Presto server.
 
 ### `--pulumi string`
 
-### `-k, --rand-skip int`
+### `-k, --rand-skip int` (optional)
+
+Skip the first `int` random selections from the sequence.
 
 ### `-e, --seed int`
+
+Random seed for randomized execution. The default seed value is 1712866111317118.
 
 ### `-s, --server string`
 
