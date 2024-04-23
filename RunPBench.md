@@ -45,9 +45,9 @@ Add a comment to this run.
 
 Display the help for `pbench run`. 
 
-### `--influx string`
+### `--influx string` (optional)
 
-### `--mysql string`
+### `--mysql string` (optional)
 
 ### `-n, --name string`
 
@@ -72,7 +72,7 @@ If the directory `pbench_results` exists and is not empty, the run fails.
 
 Password for the Presto server. 
 
-### `--pulumi string`
+### `--pulumi string` (optional)
 
 ### `-k, --rand-skip int` (optional)
 
