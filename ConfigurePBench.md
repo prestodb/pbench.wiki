@@ -8,3 +8,5 @@ See [Parameters](Parameters) for the format of stage JSON files.
 
 Always begin with a [`description`](https://github.com/prestodb/pbench/wiki/Parameters#description). 
 
+A child stage inherits some parameters such as `catalog` and `schema` from its parent if those parameters are not explicitly set in the child file. If a child stage has multiple parents, the child stage inherits those parameters from the first of the parent stages that finishes, which starts the child stage.
+
