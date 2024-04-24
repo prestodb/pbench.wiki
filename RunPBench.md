@@ -47,7 +47,11 @@ Display the help for `pbench run`.
 
 ### `--influx string` (optional)
 
+InfluxDB connection configuration for run recorder. For example, if the configuration is in a JSON file in the local directory, this option would be `--influx influx.json`.
+
 ### `--mysql string` (optional)
+
+MySQL connection configuration for run recorder. For example, if the configuration is in a JSON file in the local directory, this option would be `--mysql mysql.json`.
 
 ### `-n, --name string`
 
@@ -73,6 +77,10 @@ If the specified directory exists and is not empty, the run fails.
 Password for the Presto server. 
 
 ### `--pulumi string` (optional)
+
+Pulumi API connection configuration for run recorder. For example, if the configuration is in a JSON file in the local directory, this option would be `--pulumi pulumi.json`.
+
+Using `--pulumi` requires a MySQL connection configuration specified with `--mysql`. 
 
 ### `-k, --rand-skip int` (optional)
 
