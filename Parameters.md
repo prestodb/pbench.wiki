@@ -252,11 +252,11 @@ Cold runs do not save column metadata.
 
 **Definition**
 
-Set SaveJson to `true` to save the query's JSON to files in raw form after the query is executed. The file name is `[query_name].json`. For example, `ds_power_query_59.json`.
+Set SaveJson to `true` to save a successful query's JSON after the query is executed. The file name is `[query_name].json`. For example, `ds_power_query_59.json`. This file is valuable when debugging a problem with a run of PBench.
+
+A failed query always saves the query's JSON. 
 
 This parameter and its value are inherited by child stages. 
-
-Note: A failed query always saves the query's JSON. 
 
 **Example:** 
 
