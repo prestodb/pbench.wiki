@@ -76,11 +76,11 @@ Password for the Presto server.
 
 ### `-k, --rand-skip int` (optional)
 
-Skip the first `int` random selections from the sequence.
+Skip the first `int` selections from the random sequence.
 
 ### `-e, --seed int`
 
-Random seed for randomized execution. The default seed value is 1712866111317118.
+Random seed for randomized execution. Specify the random source seed to reproduce the exact same random sequence. The default seed value is 1712866111317118.
 
 ### `-s, --server string`
 
