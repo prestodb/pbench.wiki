@@ -361,9 +361,6 @@ Queries are executed first, then QueryFiles are read and executed, then ShellScr
 
 Set StartOnNewClient to `true` for this stage will create a new client to execute itself. Each client has its own set of client information, tags, session properties, user credentials, and other parameters. 
 
-`start_on_new_client` is not inherited by child stages. 
-
-
 **Example:** 
 
 `"start_on_new_client": true`
