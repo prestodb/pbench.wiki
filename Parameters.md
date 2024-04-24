@@ -60,6 +60,8 @@ This parameter and its value are inherited by child stages.
 
 JSON does not support comments, so comments in PBench are formatted as data pairs. For more information see [Comments Inside JSON - Commenting in a JSON File](https://www.freecodecamp.org/news/comments-in-json/).
 
+Begin every stage JSON file with a `description`. 
+
 PBench ignores `description`: it is not read, processed, or output in any way by PBench. 
 
 **Example:** 
@@ -177,7 +179,7 @@ Queries are executed first, then QueryFiles are read and executed, then ShellScr
 
 **Definition**
 
-Definition
+One or more files containing SQL queries. 
 
 Queries are executed first, then QueryFiles are read and executed, then ShellScripts are run.
 
