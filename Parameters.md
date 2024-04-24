@@ -22,7 +22,7 @@ Set `abort_on_error` to `true` to cancel the context associated with this stage 
 
 **Definition**
 
-The name of the catalog. 
+Set the catalog for queries in `queries` and `query_files`. 
 
 This parameter and its value are inherited by child stages. 
 
@@ -86,7 +86,7 @@ PBench ignores `description`: it is not read, processed, or output in any way by
 
 **Definition**
 
-A map from [catalog.schema] to arrays of integers that are expected row counts for the queries that are run under different schemas. The queries in Queries are listed first, then QueryFiles. 
+A map from [catalog.schema] to arrays of integers that are expected row counts for the queries that are run under different schemas. List the expected row counts for `queries` first, then list the expected row counts for `query_files`. 
 
 **Example:** 
 
@@ -103,7 +103,7 @@ A map from [catalog.schema] to arrays of integers that are expected row counts f
 }
 ```
 
-Use regular expressions to match multiple [catalog.schema] pairs. `.*\\.tpcds_sf10000` matches `hive.tcpdssf10000` and `iceberg.tpcdssf10000`.
+Use regular expressions to match multiple [catalog.schema] pairs. In this example, `.*\\.tpcds_sf10000` matches `hive.tcpdssf10000` and `iceberg.tpcdssf10000`.
 
 ```json
 "expected_row_counts": {
@@ -131,7 +131,7 @@ Use regular expressions to match multiple [catalog.schema] pairs. `.*\\.tpcds_sf
 
 **Definition**
 
-Specifies one or more child stages of the current stage. Children stages start after the parent stage finishes, and in parallel with each other. 
+Specifies one or more child stages of the current stage. Child stages start after the parent stage finishes, and in parallel with each other. Child stages inherit some parameters from the parent stage if those parameters are not explicitly set in the child stage.
 
 **Example:** 
 
@@ -154,9 +154,9 @@ Specifies one or more child stages of the current stage. Children stages start a
 
 **Definition**
 
-Run the SQL query in `"query_string"`. If a query is long or complex, or there are several queries, consider saving the queries in a file to be run using QueryFile. 
+Run the SQL query in `query_string`. If a query is long or complex, or there are several queries, consider saving the queries in a SQL file to be run using `query_files`. 
 
-Queries are executed first, then QueryFiles are read and executed, then ShellScripts are run.
+SQL queries in `queries` are executed first, then SQL queries in files listed in `query_files` are read and executed, then external commands in `shell_scripts` are run.
 
 **Example:** 
 
@@ -181,7 +181,7 @@ Queries are executed first, then QueryFiles are read and executed, then ShellScr
 
 One or more files containing SQL queries. 
 
-Queries are executed first, then QueryFiles are read and executed, then ShellScripts are run.
+SQL queries in `queries` are executed first, then SQL queries in files listed in `query_files` are read and executed, then external commands in `shell_scripts` are run.
 
 **Example:** 
 
@@ -200,11 +200,11 @@ Queries are executed first, then QueryFiles are read and executed, then ShellScr
 
 **Definition**
 
-When `"random_execution"` is set to `false`, PBench runs the queries in `"queries"` and `"query_files"` sequentially. 
+When `random_execution` is set to `false`, PBench runs the queries in `queries` and `query_files` sequentially. 
 
-When `"random_execution"` is set to `true`, PBench runs the queries in `"queries"` and `"query_files"` randomly, until the number of queries or the duration set using `"randomly_execute_until"` has passed. 
+When `random_execution` is set to `true`, PBench runs the queries in `queries` and `query_files` randomly, until the number of queries or the duration set using `randomly_execute_until` has passed. 
 
-Expected row counts are ignored when `"random_execution"` is set to `true`.
+Expected row counts are ignored when `random_execution` is set to `true`.
 
 **Example:** 
 
@@ -218,7 +218,7 @@ Expected row counts are ignored when `"random_execution"` is set to `true`.
 
 **Definition**
 
-Specify a duration like `"15m"`, `"1h"`, '"5d"`, or an integer as the number of queries, to execute before exiting.
+Specify a duration like `15m`, `1h`, `5d`, or an integer as the number of queries, to randomly run SQL queries.
 
 **Example:** 
 
@@ -234,7 +234,7 @@ Specify a duration like `"15m"`, `"1h"`, '"5d"`, or an integer as the number o
 
 **Definition**
 
-Save a JSON file of the query result's column metadata in the `columns` field of Presto's query API response. The file name is `[query_name].cols.json`. For example, `ds_power_query_59.cols.json`.
+Save a JSON file of the query's column metadata in the `columns` field of Presto's query API response. The file name is `[query_name].cols.json`. For example, `ds_power_query_59.cols.json`.
 
 This parameter and its value are inherited by child stages. 
 
@@ -252,7 +252,7 @@ Cold runs do not save column metadata.
 
 **Definition**
 
-Set SaveJson to `true` to save a successful query's JSON after the query is executed. The file name is `[query_name].json`. For example, `ds_power_query_59.json`. This file is valuable when debugging a problem with a run of PBench.
+Set `save_json` to `true` to save a successful query's JSON after the query is executed. The file name is `[query_name].json`. For example, `ds_power_query_59.json`. This file is valuable when debugging a problem with a run of PBench.
 
 A failed query always saves the query's JSON in a file named `[query_name].error.json`
 
@@ -270,7 +270,7 @@ This parameter and its value are inherited by child stages.
 
 **Definition**
 
-Set SaveOutput to `true` to save the query result to files in raw form. The file name is `[query_name].output`. For example, `ds_power_query_59.output`.
+Set `save_output` to `true` to save the query result to files in raw form. The file name is `[query_name].output`. For example, `ds_power_query_59.output`.
 
 This parameter and its value are inherited by child stages. 
 
@@ -288,7 +288,7 @@ Cold runs do not save output.
 
 **Definition**
 
-The name of the schema.
+Set the catalog for queries in `queries` and `query_files`. 
 
 This parameter and its value are inherited by child stages. 
 
@@ -337,9 +337,10 @@ New values for `catalog`, `schema`, and `session_params` assigned in a stage are
 
 **Definition**
 
-Run a shell script after executing all Queries and QueryFiles.
+Run a shell script after executing all SQL queries in `queries` and `query_files`.
 
-Queries are executed first, then QueryFiles are read and executed, then ShellScripts are run.
+SQL queries in `queries` are executed first, then SQL queries in files listed in `query_files` are read and executed, then external commands in `shell_scripts` are run.
+
 
 **Example:** 
 
@@ -359,7 +360,7 @@ Queries are executed first, then QueryFiles are read and executed, then ShellScr
 
 **Definition**
 
-Set StartOnNewClient to `true` for this stage will create a new client to execute itself. Each client has its own set of client information, tags, session properties, user credentials, and other parameters. 
+Set `start_on_new_client` to `true` for this stage will create a new client to execute itself. Each client has its own set of client information, tags, session properties, user credentials, and other parameters. 
 
 **Example:** 
 
