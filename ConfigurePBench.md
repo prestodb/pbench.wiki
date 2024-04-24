@@ -2,6 +2,8 @@
 This page will contain an explanation of stages and how to define stages by creating JSON files, what directory to put them in, and how to tell PBench to use the custom stages. 
 Delete this note before publishing.
 
+## Creating a Stage File
+
 Create a JSON file for each stage of a benchmark. 
 
 See [Parameters](Parameters) for the format of stage JSON files. 
