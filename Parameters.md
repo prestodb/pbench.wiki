@@ -234,7 +234,7 @@ Specify a duration like `"15m"`, `"1h"`, '"5d"`, or an integer as the number o
 
 **Definition**
 
-Save a JSON file of the query result's column metadata in the `columns` field of Presto's query API response. 
+Save a JSON file of the query result's column metadata in the `columns` field of Presto's query API response. The file name is `[query_name].cols.json`. For example, `ds_power_query_59.cols.json`.
 
 This parameter and its value are inherited by child stages. 
 
@@ -252,7 +252,7 @@ Cold runs do not save column metadata.
 
 **Definition**
 
-Set SaveJson to `true` to save the query's JSON to files in raw form after the query is executed.
+Set SaveJson to `true` to save the query's JSON to files in raw form after the query is executed. The file name is `[query_name].json`. For example, `ds_power_query_59.json`.
 
 This parameter and its value are inherited by child stages. 
 
@@ -270,7 +270,7 @@ Note: A failed query always saves the query's JSON.
 
 **Definition**
 
-Set SaveOutput to `true` to save the query result to files in raw form. 
+Set SaveOutput to `true` to save the query result to files in raw form. The file name is `[query_name].output`. For example, `ds_power_query_59.output`.
 
 This parameter and its value are inherited by child stages. 
 
