@@ -64,9 +64,9 @@ The directory to write the benchmark output files to, relative to the current di
 
 `pbench run -o pbench_results`
 
-If the directory `pbench_results` does not exist, it is created. 
+If the specified directory does not exist, it is created. 
 
-If the directory `pbench_results` exists and is not empty, the run fails. 
+If the specified directory exists and is not empty, the run fails. 
 
 ### `-p, --password string` (optional)
 
