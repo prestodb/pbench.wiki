@@ -198,9 +198,11 @@ Queries are executed first, then QueryFiles are read and executed, then ShellScr
 
 **Definition**
 
-Randomly select queries to run until a certain number of queries or a specific duration has passed. 
+When `"random_execution"` is set to `false`, PBench runs the queries in `"queries"` and `"query_files"` sequentially. 
 
-Expected row counts are ignored in RandomExecution mode.
+When `"random_execution"` is set to `true`, PBench runs the queries in `"queries"` and `"query_files"` randomly, until the number of queries or the duration set using ``"randomly_execute_until"` has passed. 
+
+Expected row counts are ignored when `"random_execution"` is set to `true`.
 
 **Example:** 
 
@@ -214,7 +216,7 @@ Expected row counts are ignored in RandomExecution mode.
 
 **Definition**
 
-Specify a duration like `"1h"`, or an integer as the number of queries, to execute before exiting.
+Specify a duration like `"15m"`, `"1h"`, '"5d"`, or an integer as the number of queries, to execute before exiting.
 
 **Example:** 
 
