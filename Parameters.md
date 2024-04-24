@@ -202,7 +202,7 @@ Queries are executed first, then QueryFiles are read and executed, then ShellScr
 
 When `"random_execution"` is set to `false`, PBench runs the queries in `"queries"` and `"query_files"` sequentially. 
 
-When `"random_execution"` is set to `true`, PBench runs the queries in `"queries"` and `"query_files"` randomly, until the number of queries or the duration set using ``"randomly_execute_until"` has passed. 
+When `"random_execution"` is set to `true`, PBench runs the queries in `"queries"` and `"query_files"` randomly, until the number of queries or the duration set using `"randomly_execute_until"` has passed. 
 
 Expected row counts are ignored when `"random_execution"` is set to `true`.
 
