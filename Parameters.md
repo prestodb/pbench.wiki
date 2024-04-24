@@ -306,7 +306,7 @@ New values for `catalog`, `schema`, and `session_params` assigned in a stage are
 
 **Definition**
 
-Definition
+Session properties passed to Presto. 
 
 This parameter and its value are inherited by child stages. 
 
