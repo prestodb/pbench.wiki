@@ -55,22 +55,30 @@ MySQL connection configuration for run recorder. For example, if the configurati
 
 ### `-n, --name string`
 
-Assign a name to the benchmark run. The default name is `<main stage name>-<current time>`. The benchmark run files are saved to a directory named either `<main stage name>-<current time>` or the name assigned with `-n`, in the current directory or the directory defined by `-o`. 
+Assign a name to the benchmark run. 
 
-Examples: 
+The default run name is `<main stage name>_<current time>`. 
 
-* Using neither `-o` or `-n` saves the benchmark run output to `<current directory>/<main stage name>-<current time>`.
-* `-o pbench_results -n today` saves the benchmark run output to `pbench_results/today`.
+The output files are saved to a directory named either `<main stage name>_<current time>` or the name assigned with `-n`. This directory is in either the current directory or the directory defined by `-o`. 
+
+See [-o](https://github.com/prestodb/pbench/wiki/RunPBench#-o---output-path-string) for examples of `pbench run` with `-o` and `-n`. 
 
 ### `-o, --output-path string`
 
-The directory to write the benchmark output files to, relative to the current directory that the `pbench run` command is run from. If `-o` is not specified, the files are written to the current directory. To save the run output to the directory `pbench_results`: 
+The directory to write the benchmark output files to, relative to the current directory that `pbench run` is run from. 
 
-`pbench run -o pbench_results`
+The default is the current directory. 
 
 If the specified directory does not exist, it is created. 
 
 If the specified directory exists and is not empty, the run fails. 
+
+Examples:
+
+* `pbench run` saves the output to `<current directory>/<main stage name>-<current time>`, because of the defaults for `-o` and `-n`.
+* `pbench run -o pbench_results` saves the output to the directory `pbench_results/<main stage name>-<current time>`.
+* `pbench run -n today` saves the output to `<current directory>/today`.
+* `pbench run -o pbench_results -n today` saves the output to `pbench_results/today`.
 
 ### `-p, --password string` (optional)
 
@@ -88,7 +96,9 @@ Skip the first `int` selections from the random sequence.
 
 ### `-e, --seed int`
 
-Random seed for randomized execution. Specify the random source seed to reproduce the exact same random sequence. The default seed value is 1712866111317118.
+Random seed for randomized execution. Specify the source seed to reproduce the same random sequence. 
+
+The default seed value is 1712866111317118.
 
 ### `-s, --server string`
 
