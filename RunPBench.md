@@ -71,8 +71,6 @@ The default is the current directory.
 
 If the specified directory does not exist, it is created. 
 
-If the specified directory exists and is not empty, the run fails. 
-
 Examples:
 
 * `pbench run` saves the output to `<current directory>/<main stage name>-<current time>`, because of the defaults for `-o` and `-n`.
