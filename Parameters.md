@@ -183,7 +183,9 @@ SQL queries in `queries` are executed first, then SQL queries in files listed in
 
 One or more files containing SQL queries. 
 
-SQL queries in `queries` are executed first, then SQL queries in files listed in `query_files` are read and executed, then external commands in `shell_scripts` are run.
+SQL queries in `queries` are executed first, then SQL queries in files listed in `query_files` are read and executed, then external commands in `shell_scripts` are run. 
+
+A relative file path in the `query_files` array is evaluated based on the location of the stage JSON file. 
 
 **Example:** 
 
