@@ -244,7 +244,7 @@ Specify a duration like `15m`, `1h`, `5d`, or an integer as the number of quer
 
 Save a JSON file of the query's column metadata in the `columns` field of Presto's query API response. The file name is `[query_name].cols.json`. For example, `ds_power_query_59.cols.json`.
 
-Column metadata is saved once for a query, regardless of the number of `cold_runs` and `warm_runs`. 
+Column metadata is saved once for a query on its first run, regardless of the number of `cold_runs` and `warm_runs`. 
 
 This parameter and its value are inherited by child stages. Set the parameter to `null` in a stage to unset the value inherited from a parent stage.
 
