@@ -8,7 +8,7 @@ The JSON parameters to define Pbench stages are:
 
 **Definition**
 
-Set abort_on_error to `true` to abort all running and future stages of the benchmark, and also any external running processes started by `shell_scripts` when an error occurs.
+Set `abort_on_error` to `true` to abort all running and future stages of the benchmark, and also any external running processes started by `shell_scripts` when an error occurs.
 
 This parameter and its value are inherited by child stages. 
 
