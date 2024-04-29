@@ -16,9 +16,9 @@ A child stage inherits some parameters such as `catalog` and `schema` from its p
 
 A query file is an SQL query that called by the [QueryFiles](https://github.com/prestodb/pbench/wiki/Parameters#queryfiles) parameter of a stage file. For an example, see [query_01.sql](https://github.com/yzhang1991/pbench/blob/a1ad47a0fa68e41e4cb35961ad2dbc0f82d05685/benchmarks/tpc-ds/queries/query_01.sql). 
 
-## Configuring Influx, MySQL, and Pulumi Connections 
+## Configuring Influx and MySQL Connections 
 
-`pbench run` allows specifying configuration for InfluxDB, MySQL, and Pulumi. Create a file in the directory local to PBench similar to the following examples. 
+`pbench run` allows specifying configuration for InfluxDB and MySQL. Create a file in the directory local to PBench similar to the following examples. 
 
 Example InfluxDB configuration file `influx.json`:
 
