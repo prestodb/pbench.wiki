@@ -280,8 +280,6 @@ Set `save_output` to `true` to save the query result to files in raw form. The f
 
 This parameter and its value are inherited by child stages. 
 
-Cold runs do not save output. 
-
 **Example:** 
 
 `"save_output": true`
