@@ -10,7 +10,7 @@ The JSON parameters to define Pbench stages are:
 
 Set `abort_on_error` to `true` to abort all running and future stages of the benchmark, and also any external running processes started by `shell_scripts` when an error occurs.
 
-This parameter and its value are inherited by child stages. 
+This parameter and its value are inherited by child stages. Set the parameter to `null` in a stage to unset the value inherited from a parent stage.
 
 **Example:** 
 
@@ -25,6 +25,8 @@ This parameter and its value are inherited by child stages.
 **Definition**
 
 Set the catalog for queries in `queries` and `query_files`. 
+
+`catalog` and `schema` cannot be set to `null`. 
 
 This parameter and its value are inherited by child stages. 
 
@@ -44,9 +46,7 @@ New values for `catalog`, `schema`, `session_params`, and `timezone` assigned in
 
 The number of cold runs to run to populate the cache. The default is `1`. 
 
-Cold runs do not save column metadata regardless of the setting of `save_column_metadata`.
-
-This parameter and its value are inherited by child stages. 
+This parameter and its value are inherited by child stages. Set the parameter to `null` in a stage to unset the value inherited from a parent stage.
 
 **Example:** 
 
@@ -244,9 +244,9 @@ Specify a duration like `15m`, `1h`, `5d`, or an integer as the number of quer
 
 Save a JSON file of the query's column metadata in the `columns` field of Presto's query API response. The file name is `[query_name].cols.json`. For example, `ds_power_query_59.cols.json`.
 
-This parameter and its value are inherited by child stages. 
+Column metadata is saved once for a query, regardless of the number of `cold_runs` and `warm_runs`. 
 
-Cold runs do not save column metadata. 
+This parameter and its value are inherited by child stages. Set the parameter to `null` in a stage to unset the value inherited from a parent stage.
 
 **Example:** 
 
@@ -264,7 +264,7 @@ Set `save_json` to `true` to save a successful query's JSON after the query is e
 
 A failed query also saves the error information for the query in a file named `[query_name].error.json`.
 
-This parameter and its value are inherited by child stages. 
+This parameter and its value are inherited by child stages. Set the parameter to `null` in a stage to unset the value inherited from a parent stage.
 
 **Example:** 
 
@@ -280,7 +280,7 @@ This parameter and its value are inherited by child stages.
 
 Set `save_output` to `true` to save the query result to files in raw form. The file name is `[query_name].output`. For example, `ds_power_query_59.output`.
 
-This parameter and its value are inherited by child stages. 
+This parameter and its value are inherited by child stages. Set the parameter to `null` in a stage to unset the value inherited from a parent stage.
 
 **Example:** 
 
@@ -295,6 +295,8 @@ This parameter and its value are inherited by child stages.
 **Definition**
 
 Set the catalog for queries in `queries` and `query_files`. 
+
+`catalog` and `schema` cannot be set to `null`. 
 
 This parameter and its value are inherited by child stages. 
 
@@ -381,6 +383,8 @@ Set `start_on_new_client` to `true` for this stage will create a new client to e
 
 The value of `timezone_string` can be any value in the Time Zone ID column of [Time Zone ID](https://docs.oracle.com/middleware/12211/wcs/tag-ref/MISC/TimeZones.html). 
 
+The default value of `timezone` is the user's local timezone. 
+
 New values for `catalog`, `schema`, `session_params`, and `timezone` assigned in a stage are not applied to the Presto client until a stage also sets `StartOnNewClient = true`.
 
 This parameter and its value are inherited by child stages. 
@@ -399,7 +403,7 @@ This parameter and its value are inherited by child stages.
 
 The number of query runs to perform after the number of cold runs. The default value is `0`. 
 
-This parameter and its value are inherited by child stages. 
+This parameter and its value are inherited by child stages. Set the parameter to `null` in a stage to unset the value inherited from a parent stage.
 
 **Example:** 
 
