@@ -208,7 +208,16 @@ A relative file path in the `query_files` array is evaluated based on the locati
 
 When `random_execution` is set to `false`, PBench runs the queries in `queries` and `query_files` sequentially. 
 
-When `random_execution` is set to `true`, PBench runs the queries in `queries` and `query_files` randomly, until the number of queries or the duration set using `randomly_execute_until` has passed. 
+When `random_execution` is set to `true`, PBench runs the `queries` and `query_files` randomly, until the `duration` or `integer` set using `randomly_execute_until` is met. 
+
+Each query file counts as 1 regardless of the number of queries in that query file. For example, a stage has:
+
+* 3 queries in `queries` 
+* 2 query files in `query_files`, with 3 queries in each file 
+
+`random_execution` selects from 5 (3 queries + 2 query files), not 9 (3 queries + 3 queries in one file + 3 queries in the other file). 
+
+If a query file is selected, all of the queries in the file are executed and it is counted as 1 selection towards the integer specified in `RandomlyExecuteUntil`.
 
 Expected row counts are ignored when `random_execution` is set to `true`.
 
@@ -222,11 +231,17 @@ The default value of `random_execution` is `false`.
 
 **Format**
 
-`"randomly_execute_until": "TIME"`
+`"randomly_execute_until": "duration"`
+
+`"randomly_execute_until": "integer"`
 
 **Definition**
 
-Specify a duration like `15m`, `1h`, `5d`, or an integer as the number of queries, to randomly run SQL queries.
+Specify either 
+* a `duration` like `15m`, `1h`, `5d`
+* an `integer` as the number of queries
+
+to randomly run SQL queries.
 
 **Example:** 
 
