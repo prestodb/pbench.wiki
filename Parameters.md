@@ -156,6 +156,8 @@ Specifies one or more child stages of the current stage. Child stages start afte
 
 Run the SQL query in `query_string`. If a query is long or complex, or there are several queries, consider saving the queries in a SQL file to be run using `query_files`. 
 
+Do not end the SQL query in `query_string` with a semi-colon. 
+
 SQL queries in `queries` are executed first, then SQL queries in files listed in `query_files` are read and executed, then external commands in `shell_scripts` are run.
 
 **Example:** 
