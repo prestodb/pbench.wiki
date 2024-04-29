@@ -206,6 +206,8 @@ When `random_execution` is set to `true`, PBench runs the queries in `queries` a
 
 Expected row counts are ignored when `random_execution` is set to `true`.
 
+The default value of `random_execution` is `false`.
+
 **Example:** 
 
 `"random_execution": true`
@@ -331,7 +333,7 @@ New values for `catalog`, `schema`, `session_params`, and `timezone` assigned in
 
 ```json
 "shell_scripts": [
-  "script_interpreter path_to_script"
+  "shell_command"
 ]
 ```
 
@@ -340,7 +342,6 @@ New values for `catalog`, `schema`, `session_params`, and `timezone` assigned in
 Run a shell script after executing all SQL queries in `queries` and `query_files`.
 
 SQL queries in `queries` are executed first, then SQL queries in files listed in `query_files` are read and executed, then external commands in `shell_scripts` are run.
-
 
 **Example:** 
 
