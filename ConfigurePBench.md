@@ -23,7 +23,12 @@ A query file is an SQL query that called by the [QueryFiles](https://github.com/
 Example InfluxDB configuration file `influx.json`:
 
 ```json 
-
+{
+  "url": "https://example.com)",
+  "org": "myorg",
+  "bucket": "benchmark",
+  "token": "*******=="
+}
 ```
 
 Use `--influx influx.json` with `pbench run` to call this file.
@@ -31,15 +36,12 @@ Use `--influx influx.json` with `pbench run` to call this file.
 Example MySQL configuration file `mysql.json`:
 
 ```json 
-
+{
+  "username": "presto",
+  "password": "*******",
+  "server": "localhost",
+  "database": "test"
+}
 ```
 
 Use `--mysql mysql.json` with `pbench run` to call this file.
-
-Example Pulumi configuration file `pulumi.json`:
-
-```json 
-
-```
-
-Use `--pulumi pulumi.json` with `pbench run` to call this file.
