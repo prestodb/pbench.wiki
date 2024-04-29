@@ -10,6 +10,8 @@ The JSON parameters to define Pbench stages are:
 
 Set abort_on_error to `true` to abort all running and future stages of the benchmark, and also any external running processes started by `shell_scripts` when an error occurs.
 
+This parameter and its value are inherited by child stages. 
+
 **Example:** 
 
 `"abort_on_error": true`
@@ -380,6 +382,8 @@ Set `start_on_new_client` to `true` for this stage will create a new client to e
 The value of `timezone_string` can be any value in the Time Zone ID column of [Time Zone ID](https://docs.oracle.com/middleware/12211/wcs/tag-ref/MISC/TimeZones.html). 
 
 New values for `catalog`, `schema`, `session_params`, and `timezone` assigned in a stage are not applied to the Presto client until a stage also sets `StartOnNewClient = true`.
+
+This parameter and its value are inherited by child stages. 
 
 **Example:** 
 
