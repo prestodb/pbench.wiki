@@ -39,7 +39,7 @@ To permit PBench to run, follow the steps in [Open a Mac app from an unidentifie
 
 ### `-c, --comment string` (optional)
 
-Add a comment to this run. 
+Add a comment to this run that is saved to a MySQL or InfluxDB database. Must use `--influx string` or `--mysql string` with `-c`. 
 
 ### `-h, --help`
 
@@ -47,11 +47,11 @@ Display the help for `pbench run`.
 
 ### `--influx string` (optional)
 
-InfluxDB connection configuration for run recorder. For example, if the configuration is in a JSON file in the local directory, this option would be `--influx influx.json`.
+InfluxDB connection configuration for run recorder. For example, if the configuration is in a JSON file in the local directory, this option would be `--influx influx.json`. Optionally, add a comment saved to the database using `-c`. See [Configuring Influx and MySQL Connections](https://github.ibm.com/lakehouse/pbench/wiki/ConfigurePBench#configuring-influx-and-mysql-connections). 
 
 ### `--mysql string` (optional)
 
-MySQL connection configuration for run recorder. For example, if the configuration is in a JSON file in the local directory, this option would be `--mysql mysql.json`.
+MySQL connection configuration for run recorder. For example, if the configuration is in a JSON file in the local directory, this option would be `--mysql mysql.json`. Optionally, add a comment saved to the database using `-c`. See [Configuring Influx and MySQL Connections](https://github.ibm.com/lakehouse/pbench/wiki/ConfigurePBench#configuring-influx-and-mysql-connections). 
 
 ### `-n, --name string`
 
