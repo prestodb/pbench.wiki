@@ -1,6 +1,10 @@
-Prerequisite: A running Presto server. To quickly install and run Presto locally, see [Deploy Presto From a Docker Image](http://prestodb.io/docs/current/installation/deploy-docker.html). 
+## Prerequisite
 
-Follow these steps to quickly install and run PBench. 
+A running Presto server. To install and run Presto locally, see [Deploy Presto From a Docker Image](http://prestodb.io/docs/current/installation/deploy-docker.html). 
+
+## Install and Run PBench
+
+Follow these steps to install and run PBench. 
 
 1. Install PBench following the steps in [Install PBench](InstallPBench). 
 
