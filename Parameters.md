@@ -88,7 +88,17 @@ PBench ignores `description`: it is not read, processed, or output in any way by
 
 **Definition**
 
-A map from [catalog.schema] to arrays of integers that are expected row counts for the queries that are run under different schemas. List the expected row counts for `queries` first, then list the expected row counts for `query_files`. 
+A map from [catalog.schema] to arrays of integers that are expected row counts for the queries that are run under different schemas.
+
+The key of this map can be either:
+
+* [schema] - match the schema name regardless of the catalog they are under
+
+* [catalog.schema] - match both catalog and schema
+
+* [regular expression] - used to match [catalog.schema]
+
+List the expected row counts for `queries` first, then list the expected row counts for the queries in each query file listed in `query_files`. 
 
 **Example:** 
 
