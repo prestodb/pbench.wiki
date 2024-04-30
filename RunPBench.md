@@ -1,12 +1,3 @@
-> **_NOTE:_**  
-This page will explain the command flags to use with PBench for `pbench run`, starting with `-s`, `-o`, and the use of directory paths to json files. 
-
-> Explain everything in the command example on [QuickStart](QuickStart), then add other flags and their use instructions. Include examples and explanations of the examples - how are they different? 
-
-> show the -h output first as a table of contents, then present the options in the same order as in the -h output. 
-
-> Delete this note before publishing.
-
 ## pbench run Options
 
 Run `./pbench run --help` to see the online help for `pbench run`. 
