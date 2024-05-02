@@ -273,7 +273,7 @@ Column metadata is saved once for a query on its first run, regardless of the nu
 
 This parameter and its value are inherited by child stages. Set the parameter to `null` in a stage to unset the value inherited from a parent stage.
 
-The file name format for column metadata uses the same naming process as described in [Query Result File Name](https://github.com/prestodb/pbench/wiki/Parameters#query-result-file-name). 
+The file name format for column metadata uses the same naming process as described in [Query Result File Name](Parameters#query-result-file-name). 
 
 > **_NOTE:_**
 If move Query Result File Name, update this link. 
