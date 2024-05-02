@@ -23,7 +23,7 @@ These steps were written using an Apple Silicon Mac running OS X.
 
    `xattr -d com.apple.quarantine pbench`
 
-# Quick Configure PBench
+# Quickly Configuring PBench
 
 To provide many default configuration files for pbench, use git to clone the pbench repository to your local system. Run the following command: 
 
