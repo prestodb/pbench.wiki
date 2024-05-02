@@ -1,3 +1,5 @@
+This page presents the online help for all pbench commands except for `pbench run`. For help with `pbench run` see [Running PBench](Running-PBench). 
+
 ## pbench
 
 Run `./pbench --help` to see the online help for `pbench`. 
