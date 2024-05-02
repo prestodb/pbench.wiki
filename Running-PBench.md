@@ -52,7 +52,7 @@ The default run name is `<main stage name>_<current time>`.
 
 The output files are saved to a directory named either `<main stage name>_<current time>` or the name assigned with `-n`. This directory is in either the current directory or the directory defined by `-o`. 
 
-See [-o](https://github.com/prestodb/pbench/wiki/RunPBench#-o---output-path-string) for examples of `pbench run` with `-o` and `-n`. 
+See [-o](Running-PBench#-o---output-path-string) for examples of `pbench run` with `-o` and `-n`. 
 
 ### `-o, --output-path string`
 
