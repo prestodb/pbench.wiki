@@ -23,9 +23,17 @@ Flags:
   -u, --user string          Presto user name (default "pbench")
 ```
 > **_NOTE:_**  
-On OS X when PBench is first run, a message may be displayed similar to the following: 
-`“pbench_arm64” can’t be opened because Apple cannot check it for malicious software.”`
-To permit PBench to run, follow the steps in [Open a Mac app from an unidentified developer](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac).
+(OS X only) 
+> 
+> On OS X when PBench is first run, a message may be displayed similar to the following: 
+> 
+> `“pbench_arm64” can’t be opened because Apple cannot check it for malicious software.”`
+> 
+> Run the following command before extracting the tar file:
+> 
+> `xattr -d com.apple.quarantine pbench`
+> 
+> For more information, see  [Open a Mac app from an unidentified developer](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac).
 
 
 ### `-c, --comment string` (optional)
