@@ -10,10 +10,10 @@ For a detailed explanation of PBench’s design and architecture, see [Comprehen
 
 [QuickStart](QuickStart)
 
-[Installing PBench](InstallingPBench)
+[Installing PBench](Installing-PBench)
 
-[Configuring PBench](ConfiguringPBench)
+[Configuring PBench](Configuring-PBench)
 
 [Parameters](Parameters)
 
-[Running PBench](RunningPBench)
+[Running PBench](Running-PBench)
