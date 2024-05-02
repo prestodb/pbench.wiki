@@ -33,4 +33,4 @@ To provide many default configuration files for pbench, use git to clone the pbe
 Update link in git clone command before publishing. 
 Delete this note before publishing.
 
-To configure PBench for specific uses, see [Configuring PBench](https://github.com/prestodb/pbench/wiki/Configuring-PBench).
+To configure PBench for specific uses, see [Configuring PBench](Configuring-PBench).
