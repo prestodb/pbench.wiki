@@ -1,4 +1,4 @@
-# Install PBench
+# Installing PBench
 
 To install PBench, follow these steps. 
 
