@@ -16,11 +16,19 @@ A child stage inherits some parameters such as `catalog` and `schema` from its p
 
 A query file is an SQL query that called by the [QueryFiles](Parameters#queryfiles) parameter of a stage file. For an example, see [query_01.sql](https://github.com/yzhang1991/pbench/blob/a1ad47a0fa68e41e4cb35961ad2dbc0f82d05685/benchmarks/tpc-ds/queries/query_01.sql). 
 
-## Configuring Influx and MySQL Connections 
+## Configuring InfluxDB and MySQL Connections 
 
-`pbench run` allows specifying configuration for InfluxDB and MySQL. Create a file in the directory local to PBench similar to the following examples. 
+Save connection information for InfluxDB and MySQL connections in configuration files, then use those configuration files with `pbench run` with the `--influx` and `--mysql` command options.
 
-Example InfluxDB configuration file `influx.json`:
+### InfluxDB
+
+> **_NOTE:_**  
+An example configuration template for InfluxDB named `influxdb.template.json` can be found in the PBench repository.
+Copy `influxdb.template.json` to the directory local to PBench and edit it as appropriate. 
+
+Create a file named `influxdb.json` similar to the following example and edited as appropriate in the directory local to PBench. 
+
+Use `--influx influxdb.json` with `pbench run` to call the new file.
 
 ```json 
 {
@@ -31,9 +39,15 @@ Example InfluxDB configuration file `influx.json`:
 }
 ```
 
-Use `--influx influx.json` with `pbench run` to call this file.
+### MySQL
 
-Example MySQL configuration file `mysql.json`:
+> **_NOTE:_**  
+An example configuration template for MySQL named `mysql.template.json` can be found in the PBench repository.
+Copy `mysql.template.json` to the directory local to PBench and edit it as appropriate. 
+
+Create a file named `mysql.json` similar to the following example and edited as appropriate in the directory local to PBench. 
+
+Use `--mysql mysql.json` with `pbench run` to call the new file.
 
 ```json 
 {
@@ -43,5 +57,3 @@ Example MySQL configuration file `mysql.json`:
   "database": "test"
 }
 ```
-
-Use `--mysql mysql.json` with `pbench run` to call this file.
