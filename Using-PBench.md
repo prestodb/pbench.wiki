@@ -103,6 +103,23 @@ Flags:
   -h, --help   help for help
 ```
 
+For example, the two commands 
+
+* `pbench genconfig default --help`
+* `pbench help genconfig default`
+
+return the same output:
+
+```
+Print the built-in default generator parameter file.
+
+Usage:
+  pbench genconfig default
+
+Flags:
+  -h, --help   help for default
+```
+
 ## pbench loadjson
 
 Run `./pbench loadjson --help` to see the online help for `pbench loadjson`. 
