@@ -123,6 +123,7 @@ Flags:
   -p, --parallel int         Number of parallel threads to load json files (default 10)
   -r, --record-run           Record all the loaded JSON as a run
 ```
+The default for `loadjson -p` varies, as its default is the number of CPU cores on the system. 
 
 ## pbench round
 
