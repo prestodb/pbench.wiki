@@ -140,7 +140,7 @@ Flags:
   -p, --parallel int         Number of parallel threads to load json files (default 10)
   -r, --record-run           Record all the loaded JSON as a run
 ```
-The default for `loadjson -p` varies, as its default is the number of CPU cores on the system. 
+The default for `-p` varies, as its default is the number of CPU cores on the system. 
 
 ## pbench round
 
@@ -180,14 +180,18 @@ Usage:
 
 Flags:
       --catalog string        Catalog name
+  -f, --file string           CSV file to read catalog,schema,table
       --force-https           Force all API requests to use HTTPS
   -h, --help                  help for save
-  -o, --output-path string    Output directory path (default "/Users/steveburnett/Downloads/pbench")
+  -o, --output-path string    Output directory path (default "/Users/ezhang/Downloads/collect-stats")
+  -P, --parallelism int       Number of parallel threads to save table summaries. (default 10)
   -p, --password string       Presto user password (optional)
       --schema string         Schema name
   -s, --server string         Presto server address (default "http://127.0.0.1:8080")
       --session stringArray   Session property (property can be used multiple times; format is
                               key=value; use 'SHOW SESSION' in Presto CLI to see available properties)
       --trino                 Use Trino protocol
-  -u, --user string           Presto user name (default "pbench")
+  -u, --user string           Presto user name (default "pbench")```
 ```
+
+The default for `-P` varies, as its default is the number of CPU cores on the system. 
