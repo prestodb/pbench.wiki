@@ -24,8 +24,8 @@ For example, consider the four files ``stage1.json``, ``stage2.json``, ``stage3.
 
 ```json
 "next": [
-  "stage_2.json",
-  "stage_3.json"
+  "stage2.json",
+  "stage3.json"
 ]
 ```
 
@@ -33,8 +33,8 @@ For example, consider the four files ``stage1.json``, ``stage2.json``, ``stage3.
 
 ```json
 "next": [
-  "stage_2.json",
-  "stage_3.json"
+  "stage4.json",
+  "stage4.json"
 ]
 ```
 
