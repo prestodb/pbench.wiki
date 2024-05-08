@@ -22,21 +22,21 @@ For example, consider the four files ``stage1.json``, ``stage2.json``, ``stage3.
 
 * ``stage1.json`` has the following entry for ``next``: 
 
-```json
-"next": [
-  "stage2.json",
-  "stage3.json"
-]
-```
+  ```json
+  "next": [
+    "stage2.json",
+    "stage3.json"
+  ]
+  ```
 
-* ``stage2.json`` and ``stage3.json`` have the following entry: 
+* ``stage2.json`` and ``stage3.json`` have the following entry for ``next``: 
 
-```json
-"next": [
-  "stage4.json",
-  "stage4.json"
-]
-```
+  ```json
+  "next": [
+    "stage4.json",
+    "stage4.json"
+  ]
+  ```
 
 * ``stage4.json`` is the last stage of the benchmark run and has no ``next`` parameter entry. 
 
