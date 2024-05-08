@@ -137,10 +137,10 @@ Flags:
       --mysql string         MySQL connection config for event listener and run recorder (optional)
   -n, --name string          Assign a name to this run. (default: "load_<current time>") (default "load_240502-144312")
   -o, --output-path string   Output directory path (default "/Users/steveburnett/Downloads/pbench")
-  -p, --parallel int         Number of parallel threads to load json files (default 10)
+  -P, --parallel int         Number of parallel threads to load json files (default 10)
   -r, --record-run           Record all the loaded JSON as a run
 ```
-The default for `-p` varies, as its default is the number of CPU cores on the system. 
+The default for `-P` varies, as its default is the number of CPU cores on the system. 
 
 ## pbench round
 
@@ -184,7 +184,7 @@ Flags:
       --force-https           Force all API requests to use HTTPS
   -h, --help                  help for save
   -o, --output-path string    Output directory path (default "/Users/ezhang/Downloads/collect-stats")
-  -P, --parallelism int       Number of parallel threads to save table summaries. (default 10)
+  -P, --parallel int          Number of parallel threads to save table summaries. (default 10)
   -p, --password string       Presto user password (optional)
       --schema string         Schema name
   -s, --server string         Presto server address (default "http://127.0.0.1:8080")
