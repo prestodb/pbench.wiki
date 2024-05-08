@@ -108,7 +108,7 @@ Username for the Presto server. The default username is `pbench`.
 ### `[list of root-level benchmark stage JSON files]`
 Include one or more stage JSON files that PBench combines to run the benchmark. 
 
-Note: Because PBench combines the stage JSON files to define the benchmark, the base folder used to evaluate relative paths in all of the stage JSON files. For example, in the `benchmarks` directory, running the command 
+Because PBench combines the stage JSON files to define the benchmark, the base folder used to evaluate relative paths in all of the stage JSON files. For example, in the `benchmarks` directory, running the command 
 
 `pbench run java.oss.json tpc-ds/sf10.json tpc-ds/ds_power.json xyz.json`
 
