@@ -6,9 +6,9 @@ A running Presto server. To install and run Presto locally, see [Deploy Presto F
 
 Follow these steps to install and run PBench. 
 
-1. Install PBench following the steps in [Installing PBench](Installing PBench). 
+1. Install PBench following the steps in [Installing PBench](Installing-PBench#installing-pbench). 
 
-2. Quick Configure PBench following the steps in [Installing PBench](Installing PBench). 
+2. Quick Configure PBench following the steps in [Quickly Configuring PBench](Installing-PBench#quickly-configuring-pbench). 
 
 3. Run the following command: 
 
