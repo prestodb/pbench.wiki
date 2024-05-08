@@ -45,14 +45,14 @@ The parameters that a child stage inherits from a parent stage are:
 
 * [`abort_on_error`](Parameters#abort_on_error)
 * [`catalog`](Parameters#catalog)
-* [`cold_runs`](Parameters#cold_runs)
-* [`save_column_metadata`](Parameters#save_column_metadata)
-* [`save_json`](Parameters#save_json)
-* [`save_output`](Parameters#save_output)
+* [`cold_runs`](Parameters#coldruns)
+* [`save_column_metadata`](Parameters#savecolumnmetadata)
+* [`save_json`](Parameters#savejson)
+* [`save_output`](Parameters#saveoutput)
 * [`schema`](Parameters#schema)
-* [`session_params`](Parameters#session_params)
+* [`sessionparams`](Parameters#session_params)
 * [`timezone`](Parameters#timezone)
-* [`warm_runs`](Parameters#warm_runs)
+* [`warmruns`](Parameters#warm_runs)
 
 Set a parameter to ``null`` to unset the value inherited from a parent stage.
 
