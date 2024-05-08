@@ -7,6 +7,10 @@ These steps were written using an Apple Silicon Mac running OS X.
 
 1. Download the latest release of the compiled executable PBench file from [PBench Releases](https://github.com/yzhang1991/pbench/releases/tag/v0.1.4). 
 
+  > **_NOTE:_**  
+  Update link before publishing. 
+  Delete this note before publishing.
+
    For an Apple Silicon system, download `pbench_arm64`.
 
 2. Make the file executable. 
@@ -25,12 +29,8 @@ These steps were written using an Apple Silicon Mac running OS X.
 
 # Quickly Configuring PBench
 
-To provide many default configuration files for pbench, use git to clone the pbench repository to your local system. Run the following command: 
+To provide many default configuration files for pbench, use git to clone the [pbench](https://github.com/prestodb/pbench) repository to your local system. Run the following command: 
 
-`git clone https://github.com/yzhang1991/pbench.git`
+`git clone https://github.com/prestodb/pbench.git`
 
-> **_NOTE:_**  
-Update link in git clone command before publishing. 
-Delete this note before publishing.
-
-To configure PBench for specific uses, see [Configuring PBench](Configuring-PBench).
+To configure PBench, see [Configuring PBench](Configuring-PBench).
