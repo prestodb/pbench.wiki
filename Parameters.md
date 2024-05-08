@@ -1,4 +1,6 @@
-The JSON parameters to define Pbench stages are: 
+PBench uses JSON files to define each stage of a benchmark. These stage files contain JSON format parameters. 
+
+Use the JSON parameters defined here to write stage files. For more information about stage files, see [Creating a Stage File](Configuring-PBench#creating-a-stage-file). 
 
 ## AbortOnError
 
