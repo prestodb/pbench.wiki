@@ -12,6 +12,38 @@ Always begin with a [`description`](Parameters#description).
 
 A child stage inherits some parameters such as `catalog` and `schema` from its parent if those parameters are not explicitly set in the child file. If a child stage has multiple parents, the child stage inherits those parameters from the first of the parent stages that finishes, which starts the child stage.
 
+### Defining the Order of Stages
+
+Use the ``next`` parameter in a stage file to define the order of stage files in a benchmark run. 
+
+For example, consider the four files ``stage1.json``, ``stage2.json``, ``stage3.json``, and ``stage4.json``: 
+
+.. image:: stage-flow.png
+  :width: 400
+  :alt: a simple stage flow diagram
+
+* ``stage1.json`` has the following entry for ``next``: 
+
+```json
+"next": [
+  "stage_2.json",
+  "stage_3.json"
+]
+```
+
+* ``stage2.json`` and ``stage3.json`` have the following entry: 
+
+```json
+"next": [
+  "stage_2.json",
+  "stage_3.json"
+]
+```
+
+* ``stage4.json`` is the last stage of the benchmark run and has no ``next`` parameter entry. 
+
+For more information see [`next`](Parameters#next).
+
 ## Creating a Query File
 
 A query file is an SQL query that called by the [QueryFiles](Parameters#queryfiles) parameter of a stage file. For an example, see [query_01.sql](https://github.com/yzhang1991/pbench/blob/a1ad47a0fa68e41e4cb35961ad2dbc0f82d05685/benchmarks/tpc-ds/queries/query_01.sql). 
