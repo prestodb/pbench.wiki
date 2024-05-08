@@ -18,9 +18,7 @@ Use the ``next`` parameter in a stage file to define the order of stage files in
 
 For example, consider the four files ``stage1.json``, ``stage2.json``, ``stage3.json``, and ``stage4.json``: 
 
-.. image:: stage-flow.png
-  :width: 400
-  :alt: a simple stage flow diagram
+![a stage flow diagram](stage-flow.png)
 
 * ``stage1.json`` has the following entry for ``next``: 
 
