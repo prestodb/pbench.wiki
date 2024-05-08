@@ -4,7 +4,7 @@ Create a JSON file for each stage of a benchmark.
 
 Always begin the file with a [`description`](Parameters#description). 
 
-Use [`queries`](Parameters#queries) and [`query_files`](Parameters#query_files) to define the SQL queries to run in a stage. 
+Use [`queries`](Parameters#queries) and [`query_files`](Parameters#queryfiles) to define the SQL queries to run in a stage. 
 
 Use [`next`](Parameters#next) to define the order of stage files in a benchmark. 
 
