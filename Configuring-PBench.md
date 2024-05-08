@@ -43,16 +43,16 @@ A child stage inherits some parameters from its parent stage if those parameters
 
 The parameters that a child stage inherits from a parent stage are: 
 
-* ``abort_on_error``
-* ``catalog``
-* ``cold_runs``
-* ``save_column_metadata``
-* ``save_json``
-* ``save_output``
-* ``schema``
-* ``session_params``
-* ``timezone``
-* ``warm_runs``
+* [`abort_on_error`](Parameters#abort_on_error)
+* [`catalog`](Parameters#catalog)
+* [`cold_runs`](Parameters#cold_runs)
+* [`save_column_metadata`](Parameters#save_column_metadata)
+* [`save_json`](Parameters#save_json)
+* [`save_output`](Parameters#save_output)
+* [`schema`](Parameters#schema)
+* [`session_params`](Parameters#session_params)
+* [`timezone`](Parameters#timezone)
+* [`warm_runs`](Parameters#warm_runs)
 
 Set a parameter to ``null`` to unset the value inherited from a parent stage.
 
@@ -65,7 +65,7 @@ For more information, see [Parameters](Parameters).
 
 ## Creating a Query File
 
-A query file is a file containing one or more - usually several - SQL queries that are called by the [QueryFiles](Parameters#queryfiles) parameter of a stage file. For an example, see [query_01.sql](https://github.com/yzhang1991/pbench/blob/a1ad47a0fa68e41e4cb35961ad2dbc0f82d05685/benchmarks/tpc-ds/queries/query_01.sql). 
+A query file is a file containing one or more - usually several - SQL queries that are called by the [query_files](Parameters#queryfiles) parameter of a stage file. For a query file example, see [query_01.sql](https://github.com/yzhang1991/pbench/blob/a1ad47a0fa68e41e4cb35961ad2dbc0f82d05685/benchmarks/tpc-ds/queries/query_01.sql). 
 
 ## Configuring InfluxDB and MySQL Connections 
 
@@ -108,3 +108,5 @@ Use `--mysql mysql.json` with `pbench run` to call the new file.
   "database": "test"
 }
 ```
+
+For more information, see [Running PBench](Running-PBench). 
