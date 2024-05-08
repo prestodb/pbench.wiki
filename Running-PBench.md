@@ -46,11 +46,11 @@ Display the help for `pbench run`.
 
 ### `--influx string` (optional)
 
-InfluxDB connection configuration for run recorder. For example, if the configuration is in a JSON file in the local directory, this option would be `--influx influx.json`. Optionally, add a comment saved to the database using `-c`. See [Configuring Influx and MySQL Connections](Configuring-PBench#configuring-influx-and-mysql-connections). 
+InfluxDB connection configuration for run recorder. For example, if the configuration is in a JSON file in the local directory, this option would be `--influx influx.json`. Optionally, add a comment saved to the database using `-c`. See [Configuring Influx and MySQL Connections](Configuring-PBench#influxdb). 
 
 ### `--mysql string` (optional)
 
-MySQL connection configuration for run recorder. For example, if the configuration is in a JSON file in the local directory, this option would be `--mysql mysql.json`. Optionally, add a comment saved to the database using `-c`. See [Configuring Influx and MySQL Connections](Configuring-PBench#configuring-influx-and-mysql-connections). 
+MySQL connection configuration for run recorder. For example, if the configuration is in a JSON file in the local directory, this option would be `--mysql mysql.json`. Optionally, add a comment saved to the database using `-c`. See [Configuring Influx and MySQL Connections](Configuring-PBench#mysql). 
 
 ### `-n, --name string`
 
