@@ -40,7 +40,7 @@ For example, consider the four files ``stage1.json``, ``stage2.json``, ``stage3.
 
 * ``stage4.json`` is the last stage of the benchmark run and has no ``next`` parameter entry. 
 
-For more information see [`next`](Parameters#next).
+For more information see [`next`](Parameters#next) in [Parameters](Parameters).
 
 ## Creating a Query File
 
