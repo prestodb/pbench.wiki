@@ -4,15 +4,15 @@ Create a JSON file for each stage of a benchmark.
 
 Always begin the file with a [`description`](Parameters#description). 
 
-Use ``queries`` and ``query_files`` to define the SQL queries to run in a stage. 
+Use [`queries`](Parameters#queries) and [`query_files`](Parameters#query_files) to define the SQL queries to run in a stage. 
 
-Use the ``next`` parameter to define the order of stage files in a benchmark. 
+Use [`next`](Parameters#next) to define the order of stage files in a benchmark. 
 
-See [Parameters](Parameters) for the format of stage JSON files. 
+For more information, see [Parameters](Parameters). 
 
 ### Defining the Order of Stages
 
-Use the ``next`` parameter in a stage file to define the order of stage files in a benchmark. 
+Use the [`next`](Parameters#next) parameter in a stage file to define the order of stage files in a benchmark. 
 
 For example, consider the four files ``stage1.json``, ``stage2.json``, ``stage3.json``, and ``stage4.json``: 
 
@@ -37,8 +37,6 @@ For example, consider the four files ``stage1.json``, ``stage2.json``, ``stage3.
 
 * ``stage4.json`` is the last stage of the benchmark run and has no ``next`` parameter entry. 
 
-For more information see [`next`](Parameters#next) in [Parameters](Parameters).
-
 ### Inherited Parameters in Stage Files
 
 A child stage inherits some parameters from its parent stage if those parameters are not explicitly set in the child file. If a child stage has multiple parents, the child stage inherits those parameters from the first of the parent stages that finishes, which starts the child stage.
@@ -61,17 +59,17 @@ Set a parameter to ``null`` to unset the value inherited from a parent stage.
 > **_NOTE:_**  
 ``catalog`` and ``schema`` cannot be set to null.
 
-New values for ``catalog``, ``schema``, ``session_params``, and ``timezone`` assigned in a stage are not applied until a stage also sets ``StartOnNewClient = true``.
+New values for ``catalog``, ``schema``, ``session_params``, and ``timezone`` assigned in a stage are not applied unless a stage also sets ``StartOnNewClient = true``.
 
-For more information see [Parameters](Parameters).
+For more information, see [Parameters](Parameters).
 
 ## Creating a Query File
 
-A query file is an SQL query that called by the [QueryFiles](Parameters#queryfiles) parameter of a stage file. For an example, see [query_01.sql](https://github.com/yzhang1991/pbench/blob/a1ad47a0fa68e41e4cb35961ad2dbc0f82d05685/benchmarks/tpc-ds/queries/query_01.sql). 
+A query file is a file containing one or more - usually several - SQL queries that are called by the [QueryFiles](Parameters#queryfiles) parameter of a stage file. For an example, see [query_01.sql](https://github.com/yzhang1991/pbench/blob/a1ad47a0fa68e41e4cb35961ad2dbc0f82d05685/benchmarks/tpc-ds/queries/query_01.sql). 
 
 ## Configuring InfluxDB and MySQL Connections 
 
-Save connection information for InfluxDB and MySQL connections in configuration files, then use those configuration files with `pbench run` with the `--influx` and `--mysql` command options.
+Save the connection information for InfluxDB and MySQL databases in configuration files, then use those configuration files with `pbench run` with the `--influx` and `--mysql` command options.
 
 ### InfluxDB
 
