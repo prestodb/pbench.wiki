@@ -17,6 +17,8 @@ Pbench creates a set of files for each benchmark run. This page describes where 
 
 A benchmark run creates files in an output directory set using the [`pbench run -o`](Running-PBench#-o---output-path-string) option, and a subdirectory set using the [`pbench run -n`](Running-PBench#-n---name-string) option. See [`pbench run -o`](Running-PBench#-o---output-path-string) for examples of how the two options work together. 
 
+For example, pbench run -o pbench4 pbench/benchmarks/tpc-ds/ds_power.json pbench/benchmarks/tpc-ds/sf1.json
+
 ## PBench Output Files
 
 ### Log file
@@ -37,6 +39,7 @@ sf1_summary.csv
 
 ### Column Metadata File
 
+sf1_query_01.cols.json
 
 ## Query Result File Name
 
