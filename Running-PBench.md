@@ -56,19 +56,26 @@ MySQL connection configuration for run recorder. For example, if the configurati
 
 Assign a name to the benchmark run. 
 
-The default run name is `<main stage name>_<current time>`. 
+If `-n` is not used, the default run name is `<main stage name>_<current time>`. 
 
-The output files are saved to a directory named either `<main stage name>_<current time>` or the name assigned with `-n`. This directory is in either the current directory or the directory defined by `-o`. 
+PBench saves the files of a benchmark run to a run directory named one of the following: 
+
+* `<main stage name>_<current time>` (default)
+* the name assigned with `-n`
+
+This run directory is in the output directory, which is controlled by the [`-o`](Running-PBench#-o---output-path-string) option. 
 
 See [-o](Running-PBench#-o---output-path-string) for examples of `pbench run` with `-o` and `-n`. 
 
 ### `-o, --output-path string`
 
-The directory to write the benchmark output files to, relative to the current directory that `pbench run` is run from. 
+The output directory to write benchmark output files to, relative to the current directory that `pbench run` is run from. 
 
-The default is the current directory. 
+If `-o` is not used, the default is the current directory. 
 
 If the specified directory does not exist, it is created. 
+
+Each run creates a run directory in the output directory. The run directory name is controlled by the [`-n`](Running-PBench#-n---name-string) option. 
 
 Examples:
 
