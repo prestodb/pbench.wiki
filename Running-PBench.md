@@ -65,6 +65,18 @@ PBench saves the files of a benchmark run to a run directory named one of the fo
 
 This run directory is in the output directory, which is controlled by the [`-o`](Running-PBench#-o---output-path-string) option. 
 
+The `<main stage name>` is the names of the stage files separated by underscores. 
+
+Examples: 
+
+* `./pbench run -s http://localhost:8080 pbench/benchmarks/tpc-ds/sf1.json pbench/benchmarks/tpc-ds/ds_rand5.json` results in:
+  * main stage name `sf1_ds_rand5`
+  * run directory `sf1_ds_rand5_<current time>`
+
+* `./pbench/pbench -s http://localhost:8080 pbench/benchmarks/tpc-ds/ds_rand5.json pbench/benchmarks/tpc-ds/sf1.json` results in:
+  * main stage name `ds_rand5_sf1`
+  * run directory of `ds_rand5_sf1_<current time>`
+
 See [-o](Running-PBench#-o---output-path-string) for examples of `pbench run` with `-o` and `-n`. 
 
 ### `-o, --output-path string`
