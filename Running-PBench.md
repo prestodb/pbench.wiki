@@ -65,6 +65,11 @@ PBench saves the files of a benchmark run to a run directory named one of the fo
 
 This run directory is in the output directory, which is controlled by the [`-o`](Running-PBench#-o---output-path-string) option. 
 
+> **_NOTE:_**  
+> Should I move the main stage name and examples into Understanding-PBench-Results? Yes, probably. 
+> 
+> Delete this note before publishing. 
+
 The `<main stage name>` is the names of the stage files separated by underscores. 
 
 Examples: 
