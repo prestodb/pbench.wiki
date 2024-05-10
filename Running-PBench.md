@@ -58,31 +58,7 @@ Assign a name to the benchmark run.
 
 If `-n` is not used, the default run name is `<main stage name>_<current time>`. 
 
-PBench saves the files of a benchmark run to a run directory named one of the following: 
-
-* `<main stage name>_<current time>` (default)
-* the name assigned with `-n`
-
-This run directory is in the output directory, which is controlled by the [`-o`](Running-PBench#-o---output-path-string) option. 
-
-> **_NOTE:_**  
-> Should I move the main stage name and examples into Understanding-PBench-Results? Yes, probably. 
-> 
-> Delete this note before publishing. 
-
-The `<main stage name>` is the names of the stage files separated by underscores. 
-
-Examples: 
-
-* `./pbench run -s http://localhost:8080 pbench/benchmarks/tpc-ds/sf1.json pbench/benchmarks/tpc-ds/ds_rand5.json` results in:
-  * main stage name `sf1_ds_rand5`
-  * run directory `sf1_ds_rand5_<current time>`
-
-* `./pbench/pbench -s http://localhost:8080 pbench/benchmarks/tpc-ds/ds_rand5.json pbench/benchmarks/tpc-ds/sf1.json` results in:
-  * main stage name `ds_rand5_sf1`
-  * run directory of `ds_rand5_sf1_<current time>`
-
-See [-o](Running-PBench#-o---output-path-string) for examples of `pbench run` with `-o` and `-n`. 
+See [Run Directory](Understanding-PBench-Results#run-directory) for explanations and examples. 
 
 ### `-o, --output-path string`
 
@@ -90,16 +66,7 @@ The output directory to write benchmark output files to, relative to the current
 
 If `-o` is not used, the default is the current directory. 
 
-If the specified directory does not exist, it is created. 
-
-Each run creates a run directory in the output directory. The run directory name is controlled by the [`-n`](Running-PBench#-n---name-string) option. 
-
-Examples:
-
-* `pbench run` saves the output to `<current directory>/<main stage name>-<current time>`, because of the defaults for `-o` and `-n`.
-* `pbench run -o pbench_results` saves the output to the directory `pbench_results/<main stage name>-<current time>`.
-* `pbench run -n today` saves the output to `<current directory>/today`.
-* `pbench run -o pbench_results -n today` saves the output to `pbench_results/today`.
+See [Output Directory](Understanding-PBench-Results#output-directory) for explanations and examples. 
 
 ### `-p, --password string` (optional)
 
