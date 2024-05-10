@@ -8,18 +8,20 @@
 > Delete this note before publishing. 
 
 > **_NOTE:_**
-> I am not sure Understanding PBench Results is the best name for this page. Think about a better one?
+> I am not sure Understanding PBench Output is the best name for this page. Think about a better one?
 > 
 > Delete this note before publishing. 
 
-to do:
-* edit pbench/benchmarks/tpc-ds/ds_power.json pbench/benchmarks/tpc-ds/sf1.json to add "save_column_metadata": true, rerun command, find file example
-* add cold and warm run parameters to get example filenames that show [c|w] in the filename
+> **_NOTE:_**
+> to do:
+> 
+> * edit pbench/benchmarks/tpc-ds/ds_power.json pbench/benchmarks/tpc-ds/sf1.json to add "save_column_metadata": true, run command, find file example
+> 
+> * add cold and warm run parameters to get example filenames that show [c|w] in the filename
+> 
+> Delete this note before publishing. 
 
-
-
-
-Pbench creates a set of files for each benchmark run. This page describes where to find the PBench outputfiles, what kinds of files are created by PBench, and how PBench defines the file names. 
+Pbench creates a set of files for each benchmark run. This page describes where to find the PBench output files, what kinds of files are created by PBench, and how PBench defines the file names. 
 
 ## PBench Output File Location
 
@@ -27,40 +29,26 @@ A benchmark run creates files in an _output directory_ and a subdirectory called
 
 ### Output Directory
 
-Use [`pbench run -o`](Running-PBench#-o---output-path-string) to set an _output directory_
-if not, default is 
+Output files are saved to the _output directory_. Use [`pbench run -o`](Running-PBench#-o---output-path-string) to set an _output directory_. 
 
-If the specified directory does not exist, it is created. 
+If the directory specified by `-o` does not exist, it is created. 
 
-Each run creates a run directory in the output directory. The run directory name is controlled by the [`-n`](Running-PBench#-n---name-string) option. 
+If `-o` is not used, the default output directory is the current directory.
 
-Examples:
-
-* `pbench run` saves the output to `<current directory>/<main stage name>-<current time>`, because of the defaults for `-o` and `-n`.
-* `pbench run -o pbench_results` saves the output to the directory `pbench_results/<main stage name>-<current time>`.
-* `pbench run -n today` saves the output to `<current directory>/today`.
-* `pbench run -o pbench_results -n today` saves the output to `pbench_results/today`.
-
+Each benchmark run saves the files for that run in a _run directory_ in the _output directory_. 
 
 ### Run Directory
 
-Use [`pbench run -n`](Running-PBench#-n---name-string) to set a a _run directory_ name. 
+Each run creates a _run directory_ in the _output directory_. Use [`pbench run -n`](Running-PBench#-n---name-string) to set a a _run directory_ name. 
 
-PBench saves the files of a benchmark run to a run directory named one of the following: 
+The run directory name is either: 
 
 * `<main stage name>_<current time>` (default)
 * the name assigned with `-n`
 
-This run directory is in the output directory, which is controlled by the [`-o`](Running-PBench#-o---output-path-string) option. 
-
-> **_NOTE:_**  
-> Should I move the main stage name and examples into Understanding-PBench-Results? Yes, probably. 
-> 
-> Delete this note before publishing. 
-
 The `<main stage name>` is the names of the stage files separated by underscores. 
 
-Examples: 
+#### Main Stage Name Examples
 
 * `./pbench run -s http://localhost:8080 pbench/benchmarks/tpc-ds/sf1.json pbench/benchmarks/tpc-ds/ds_rand5.json` results in:
   * main stage name `sf1_ds_rand5`
@@ -70,7 +58,12 @@ Examples:
   * main stage name `ds_rand5_sf1`
   * run directory of `ds_rand5_sf1_<current time>`
 
-See [-o](Running-PBench#-o---output-path-string) for examples of `pbench run` with `-o` and `-n`. 
+### Output and Run Directory Examples
+
+* `pbench run` saves the output to `<current directory>/<main stage name>-<current time>`, because of the defaults for `-o` and `-n`.
+* `pbench run -o pbench_results` saves the output to the directory `pbench_results/<main stage name>-<current time>`.
+* `pbench run -n today` saves the output to `<current directory>/today`.
+* `pbench run -o pbench_results -n today` saves the output to `pbench_results/today`.
 
 ## PBench Output Files
 
