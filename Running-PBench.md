@@ -58,7 +58,7 @@ Assign a name to the benchmark run.
 
 If `-n` is not used, the default run name is `<main stage name>_<current time>`. 
 
-See [Run Directory](Understanding-PBench-Results#run-directory) for explanations and examples. 
+See [Run Directory](Understanding-PBench-Output#run-directory) for explanations and examples. 
 
 ### `-o, --output-path string`
 
@@ -66,7 +66,7 @@ The output directory to write benchmark output files to, relative to the current
 
 If `-o` is not used, the default is the current directory. 
 
-See [Output Directory](Understanding-PBench-Results#output-directory) for explanations and examples. 
+See [Output Directory](Understanding-PBench-Output#output-directory) for explanations and examples. 
 
 ### `-p, --password string` (optional)
 
