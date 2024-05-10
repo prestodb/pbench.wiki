@@ -23,9 +23,54 @@ Pbench creates a set of files for each benchmark run. This page describes where 
 
 ## PBench Output File Location
 
-A benchmark run creates files in an output directory set using the [`pbench run -o`](Running-PBench#-o---output-path-string) option, and a subdirectory set using the [`pbench run -n`](Running-PBench#-n---name-string) option. See [`pbench run -o`](Running-PBench#-o---output-path-string) for examples of how the two options work together. 
+A benchmark run creates files in an _output directory_ and a subdirectory called a _run directory_. 
 
-For example, pbench run -o pbench4 pbench/benchmarks/tpc-ds/ds_power.json pbench/benchmarks/tpc-ds/sf1.json
+### Output Directory
+
+Use [`pbench run -o`](Running-PBench#-o---output-path-string) to set an _output directory_
+if not, default is 
+
+If the specified directory does not exist, it is created. 
+
+Each run creates a run directory in the output directory. The run directory name is controlled by the [`-n`](Running-PBench#-n---name-string) option. 
+
+Examples:
+
+* `pbench run` saves the output to `<current directory>/<main stage name>-<current time>`, because of the defaults for `-o` and `-n`.
+* `pbench run -o pbench_results` saves the output to the directory `pbench_results/<main stage name>-<current time>`.
+* `pbench run -n today` saves the output to `<current directory>/today`.
+* `pbench run -o pbench_results -n today` saves the output to `pbench_results/today`.
+
+
+### Run Directory
+
+Use [`pbench run -n`](Running-PBench#-n---name-string) to set a a _run directory_ name. 
+
+PBench saves the files of a benchmark run to a run directory named one of the following: 
+
+* `<main stage name>_<current time>` (default)
+* the name assigned with `-n`
+
+This run directory is in the output directory, which is controlled by the [`-o`](Running-PBench#-o---output-path-string) option. 
+
+> **_NOTE:_**  
+> Should I move the main stage name and examples into Understanding-PBench-Results? Yes, probably. 
+> 
+> Delete this note before publishing. 
+
+The `<main stage name>` is the names of the stage files separated by underscores. 
+
+Examples: 
+
+* `./pbench run -s http://localhost:8080 pbench/benchmarks/tpc-ds/sf1.json pbench/benchmarks/tpc-ds/ds_rand5.json` results in:
+  * main stage name `sf1_ds_rand5`
+  * run directory `sf1_ds_rand5_<current time>`
+
+* `./pbench/pbench -s http://localhost:8080 pbench/benchmarks/tpc-ds/ds_rand5.json pbench/benchmarks/tpc-ds/sf1.json` results in:
+  * main stage name `ds_rand5_sf1`
+  * run directory of `ds_rand5_sf1_<current time>`
+
+See [-o](Running-PBench#-o---output-path-string) for examples of `pbench run` with `-o` and `-n`. 
 
 ## PBench Output Files
 
