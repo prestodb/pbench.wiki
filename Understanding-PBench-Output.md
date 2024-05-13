@@ -68,25 +68,42 @@ The `<main stage name>` is the names of the stage files separated by underscores
 ## PBench Output Files
 
 All PBench output files are saved into the _run directory_ in the _output directory_. 
+
 ### Log file
 
-ds_power_sf1_240509-130537.log
+Log files follow the [PBench Output File Name Format](Understanding-PBench-Output#pbench-output-file-name-format), followed by an underscore, the run timestamp, and the suffix `.log`.
+
+Example:
+`ds_power_sf1_240509-130537.log`
 
 ### Output JSON File
 
-sf1_query_01.json
+Output files follow the [PBench Output File Name Format](Understanding-PBench-Output#pbench-output-file-name-format), with the suffix `.json`.
+
+Example: 
+`sf1_query_01.json`
 
 ### Error JSON File
 
-sf1_query_02.error.json
+Error files follow the [PBench Output File Name Format](Understanding-PBench-Output#pbench-output-file-name-format), with the suffix `.error.json`.
 
-### Summary File
-
-sf1_summary.csv
+Example:
+`sf1_query_02.error.json`
 
 ### Column Metadata File
 
-sf1_query_01.cols.json
+Column metadata files follow the [PBench Output File Name Format](Understanding-PBench-Output#pbench-output-file-name-format), with the suffix `.cols.json`.
+
+Example:
+`sf1_query_01.cols.json`
+
+### Summary File
+
+A summary file is in CSV format. A summary file's name is formed using the `<main stage name>` with the suffix `_summary.csv`. 
+
+Example:
+`sf1_summary.csv`
+
 
 ## PBench Output File Name Format
 
