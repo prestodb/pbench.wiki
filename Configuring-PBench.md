@@ -4,6 +4,8 @@ Create a JSON file for each stage of a benchmark.
 
 Always begin the file with a [`description`](Parameters#description). 
 
+Set the catalog and schema using [`catalog`](Parameters#catalog) and [`schema`](Parameters#schema).
+
 Use [`queries`](Parameters#queries) and [`query_files`](Parameters#queryfiles) to define the SQL queries to run in a stage. 
 
 Use [`next`](Parameters#next) to define the order of stage files in a benchmark. 
@@ -27,6 +29,10 @@ For example, consider the four files ``stage1.json``, ``stage2.json``, ``stage3.
   ]
   ```
 
+  `stage2` and `stage3` are started in parallel when `stage1` completes.
+
+  `stage2` and `stage3` inherit parameters from `stage1`
+
 * ``stage2.json`` and ``stage3.json`` have the following entry for ``next``: 
 
   ```json
@@ -35,7 +41,14 @@ For example, consider the four files ``stage1.json``, ``stage2.json``, ``stage3.
   ]
   ```
 
+  The first of `stage2` or `stage3` that completes starts stage4. 
+
+  `stage4` inherits its parameters from the stage that starts it: 
+  * if `stage3` completes before `stage2`, then `stage3` passes inheritable parameters to `stage4`
+  * if `stage2` completes before `stage3`, then `stage2` passes inheritable parameters to `stage4`
+
 * ``stage4.json`` is the last stage of the benchmark run and has no ``next`` parameter entry. 
+
 
 ### Inherited Parameters in Stage Files
 
