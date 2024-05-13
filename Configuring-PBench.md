@@ -31,7 +31,7 @@ For example, consider the four files ``stage1.json``, ``stage2.json``, ``stage3.
 
   `stage2` and `stage3` are started in parallel when `stage1` completes.
 
-  `stage2` and `stage3` inherit parameters from `stage1`
+  `stage2` and `stage3` inherit parameters from `stage1`. See [Inherited Parameters in Stage Files](Configuring-PBench#inherited-parameters-in-stage-files).
 
 * ``stage2.json`` and ``stage3.json`` have the following entry for ``next``: 
 
@@ -46,6 +46,8 @@ For example, consider the four files ``stage1.json``, ``stage2.json``, ``stage3.
   `stage4` inherits its parameters from the stage that starts it: 
   * if `stage3` completes before `stage2`, then `stage3` passes inheritable parameters to `stage4`
   * if `stage2` completes before `stage3`, then `stage2` passes inheritable parameters to `stage4`
+
+  See [Inherited Parameters in Stage Files](Configuring-PBench#inherited-parameters-in-stage-files).
 
 * ``stage4.json`` is the last stage of the benchmark run and has no ``next`` parameter entry. 
 
