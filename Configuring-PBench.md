@@ -41,7 +41,7 @@ For example, consider the four files ``stage1.json``, ``stage2.json``, ``stage3.
   ]
   ```
 
-  The first of `stage2` or `stage3` that completes starts stage4. 
+  The first of `stage2` or `stage3` that completes starts `stage4`. 
 
   `stage4` inherits its parameters from the stage that starts it: 
   * if `stage3` completes before `stage2`, then `stage3` passes inheritable parameters to `stage4`
