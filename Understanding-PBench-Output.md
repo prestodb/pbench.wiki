@@ -25,7 +25,7 @@ Pbench creates a set of files for each benchmark run. This page describes where 
 
 ## PBench Output File Location
 
-A benchmark run creates files in an _output directory_ and a subdirectory called a _run directory_. 
+A benchmark run creates files in an _output directory_ and a subdirectory called a _run directory_. For the files created by a benchmark run, see [PBench Output Files](Understanding-PBench-Output#pbench-output-files).
 
 ### Output Directory
 
