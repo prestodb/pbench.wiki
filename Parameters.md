@@ -275,13 +275,7 @@ Column metadata is saved once for a query on its first run, regardless of the nu
 
 This parameter and its value are inherited by child stages. Set the parameter to `null` in a stage to unset the value inherited from a parent stage.
 
-The file name format uses the naming process as described in [Query Result File Name](Understanding-PBench-Results#query-result-file-name). 
-
-> **_NOTE:_**
-If move Query Result File Name, update this link. 
-Also, download latest pbench, run with `"save_column_metadata": true`, and find an actual file to check the filename for column metadata. 
-Delete this note before publishing. 
-
+The file name format uses the naming process as described in [PBench Output File Name Format](Understanding-PBench-Output#pbench-output-file-name-format). 
 
 **Example:** 
 
@@ -319,13 +313,7 @@ Set the parameter to `null` in a stage to unset the value inherited from a paren
 
 This parameter and its value are inherited by child stages. 
 
-The file name format uses the naming process as described in [Query Result File Name](Understanding-PBench-Results#query-result-file-name). 
-
-> **_NOTE:_**
-Consider moving this section out of Parameters, maybe into Run PBench as part of content describing the output of `pbench run`. 
-If I move this section, link to it from here and also SaveColumnMetadata.
-Download latest pbench, run, and find an actual file to check the filename. 
-Delete this note before publishing. 
+The file name format uses the naming process as described in [PBench Output File Name Format](Understanding-PBench-Output#pbench-output-file-name-format). 
 
 **Example:** 
 
