@@ -67,6 +67,7 @@ The `<main stage name>` is the names of the stage files separated by underscores
 
 ## PBench Output Files
 
+All PBench output files are saved into the _run directory_ in the _output directory_. 
 ### Log file
 
 ds_power_sf1_240509-130537.log
