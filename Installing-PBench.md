@@ -1,5 +1,3 @@
-# Installing PBench
-
 These steps were written using an Apple Silicon Mac running OS X. For other environments, download the appropriate file, and adapt the example commands shown to your environment. 
 
 To install PBench, follow these steps. 
