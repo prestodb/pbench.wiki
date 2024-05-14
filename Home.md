@@ -19,3 +19,5 @@ For a detailed explanation of PBench’s design and architecture, see [Comprehen
 [Running PBench](Running-PBench)
 
 [Using PBench](Using-PBench)
+
+[Understanding PBench Output](Understanding-PBench-Output)
