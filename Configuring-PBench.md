@@ -6,7 +6,7 @@ Always begin the file with a [`description`](Parameters#description).
 
 Set the catalog and schema using [`catalog`](Parameters#catalog) and [`schema`](Parameters#schema).
 
-Use [`queries`](Parameters#queries) and [`query_files`](Parameters#queryfiles) to define the SQL queries to run in a stage. 
+Use [`queries`](Parameters#queries) and [`query_files`](Parameters#query_files) to define the SQL queries to run in a stage. 
 
 Use [`next`](Parameters#next) to define the order of stage files in a benchmark. 
 
@@ -58,16 +58,16 @@ A child stage inherits some parameters from its parent stage if those parameters
 
 The parameters that a child stage inherits from a parent stage are: 
 
-* [`abort_on_error`](Parameters#abortonerror)
+* [`abort_on_error`](Parameters#abort_on_error)
 * [`catalog`](Parameters#catalog)
-* [`cold_runs`](Parameters#coldruns)
-* [`save_column_metadata`](Parameters#savecolumnmetadata)
-* [`save_json`](Parameters#savejson)
-* [`save_output`](Parameters#saveoutput)
+* [`cold_runs`](Parameters#cold_runs)
+* [`save_column_metadata`](Parameters#save_column_metadata)
+* [`save_json`](Parameters#save_json)
+* [`save_output`](Parameters#save_output)
 * [`schema`](Parameters#schema)
-* [`session_params`](Parameters#sessionparams)
+* [`session_params`](Parameters#session_params)
 * [`timezone`](Parameters#timezone)
-* [`warm_runs`](Parameters#warmruns)
+* [`warm_runs`](Parameters#warm_runs)
 
 New values for ``catalog``, ``schema``, ``session_params``, and ``timezone`` assigned in a stage are not applied unless a stage also sets ``start_on_new_client = true``.
 
@@ -75,7 +75,7 @@ For more information, see [Parameters](Parameters).
 
 ## Creating a Query File
 
-A query file is a file containing one or more - usually several - SQL queries that are called by the [query_files](Parameters#queryfiles) parameter of a stage file. For a query file example, see [query_01.sql](https://github.com/yzhang1991/pbench/blob/a1ad47a0fa68e41e4cb35961ad2dbc0f82d05685/benchmarks/tpc-ds/queries/query_01.sql). 
+A query file is a file containing one or more - usually several - SQL queries that are called by the [query_files](Parameters#query_files) parameter of a stage file. For a query file example, see [query_01.sql](https://github.com/yzhang1991/pbench/blob/a1ad47a0fa68e41e4cb35961ad2dbc0f82d05685/benchmarks/tpc-ds/queries/query_01.sql). 
 
 ## Configuring InfluxDB and MySQL Connections 
 
