@@ -1,26 +1,3 @@
-> **_NOTE:_**
-> incomplete draft, do not read or review
-> 
-> cd Downloads
-> 
-> ./pbench/pbench_darwin_arm64 run -s http://localhost:8080 -o pbench3 pbench/benchmarks/tpc-ds/ds_power.json pbench/benchmarks/tpc-ds/sf1.json
-> 
-> Delete this note before publishing. 
-
-> **_NOTE:_**
-> I am not sure Understanding PBench Output is the best name for this page. Think about a better one?
-> 
-> Delete this note before publishing. 
-
-> **_NOTE:_**
-> to do:
-> 
-> * edit pbench/benchmarks/tpc-ds/ds_power.json pbench/benchmarks/tpc-ds/sf1.json to add "save_column_metadata": true, run command, find file example
-> 
-> * add cold and warm run parameters to get example filenames that show [c|w] in the filename
-> 
-> Delete this note before publishing. 
-
 Pbench creates a set of files for each benchmark run. This page describes where to find the PBench output files, what kinds of files are created by PBench, and how PBench defines the file names. 
 
 ## PBench Output File Location
