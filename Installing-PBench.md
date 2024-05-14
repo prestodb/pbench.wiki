@@ -1,15 +1,10 @@
 # Installing PBench
 
+These steps were written using an Apple Silicon Mac running OS X. For other environments, download the appropriate file, and adapt the example commands shown to your environment. 
+
 To install PBench, follow these steps. 
 
-> **_NOTE:_**  
-These steps were written using an Apple Silicon Mac running OS X. 
-
-1. Download the latest release of the compiled executable PBench file from [PBench Releases](https://github.com/yzhang1991/pbench/releases/tag/v0.1.4). 
-
-  > **_NOTE:_**  
-  Update link before publishing. 
-  Delete this note before publishing.
+1. Download the latest release of the compiled executable PBench file from [PBench Releases](https://github.com/prestodb/pbench/releases). 
 
    For an Apple Silicon system, download `pbench_arm64`.
 
