@@ -10,12 +10,8 @@ To install PBench, follow these steps.
 
    `xattr -d com.apple.quarantine pbench_darwin_arm64.tar.gz`
 
-2. Extract the file from the tarball. 
+3. Extract the file from the tarball. 
 
    `tar -xf pbench_darwin_arm64.tar.gz`
-
-3. (Optional) Rename the file for convenience. 
-
-   `mv pbench_darwin_arm64 pbench`
 
 To configure PBench, see [Configuring PBench](Configuring-PBench).
