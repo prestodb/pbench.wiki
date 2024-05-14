@@ -2,7 +2,7 @@ PBench uses JSON files to define each stage of a benchmark. These stage files co
 
 Use the JSON parameters defined here to write stage files. For more information about stage files, see [Creating a Stage File](Configuring-PBench#creating-a-stage-file). 
 
-## AbortOnError
+## abort_on_error
 
 **Format**
 
@@ -18,7 +18,7 @@ This parameter and its value are inherited by child stages. Set the parameter to
 
 `"abort_on_error": true`
 
-## Catalog
+## catalog
 
 **Format**
 
@@ -32,13 +32,13 @@ Set the catalog for queries in `queries` and `query_files`.
 
 This parameter and its value are inherited by child stages. 
 
-New values for `catalog`, `schema`, `session_params`, and `timezone` assigned in a stage are not applied to the Presto client unless a stage also sets `StartOnNewClient = true`.
+New values for `catalog`, `schema`, `session_params`, and `timezone` assigned in a stage are not applied to the Presto client unless a stage also sets `start_on_new_client = true`.
 
 **Example:** 
 
 `"catalog": "iceberg"`
 
-## ColdRuns
+## cold_runs
 
 **Format**
 
@@ -54,7 +54,7 @@ This parameter and its value are inherited by child stages. Set the parameter to
 
 `"cold_runs": 1`
 
-## Description
+## description
 
 **Format**
 
@@ -72,7 +72,7 @@ PBench ignores `description`: it is not read, processed, or output in any way by
 
 `"description": "Specifies the catalog and the schema for TPC-DS Iceberg scale factor 1 TB partitioned."`
 
-## ExpectedRowCounts
+## expected_row_counts
 
 **Format**
 ```json
@@ -132,7 +132,7 @@ Use regular expressions to match multiple [catalog.schema] pairs. In this exampl
 }
 ``` 
 
-## Next
+## next
 
 **Format**
 
@@ -156,7 +156,7 @@ Specifies one or more child stages of the current stage. Child stages start afte
 ]
 ```
 
-## Queries
+## queries
 
 **Format**
 
@@ -182,7 +182,7 @@ SQL queries in `queries` are executed first, then SQL queries in files listed in
 ]
 ```
 
-## QueryFiles
+## query_files
 
 **Format**
 
@@ -210,7 +210,7 @@ A relative file path in the `query_files` array is evaluated based on the locati
 ]
 ```
 
-## RandomExecution
+## random_execution
 
 **Format**
 
@@ -239,7 +239,7 @@ The default value of `random_execution` is `false`.
 
 `"random_execution": true`
 
-## RandomlyExecuteUntil
+## randomly_execute_until
 
 **Format**
 
@@ -261,7 +261,7 @@ to randomly run SQL queries.
 
 `"randomly_execute_until": "700"` 
 
-## SaveColumnMetadata
+## save_column_metadata
 
 **Format**
 
@@ -281,7 +281,7 @@ The file name format uses the naming process as described in [PBench Output File
 
 `"save_column_metadata": true`
 
-## SaveJson
+## save_json
 
 **Format**
 
@@ -299,7 +299,7 @@ This parameter and its value are inherited by child stages. Set the parameter to
 
 `"save_json": true`
 
-## SaveOutput
+## save_output
 
 **Format**
 
@@ -319,7 +319,7 @@ The file name format uses the naming process as described in [PBench Output File
 
 `"save_output": true`
 
-## Schema
+## schema
 
 **Format**
 
@@ -333,13 +333,13 @@ Set the schema for queries in `queries` and `query_files`.
 
 This parameter and its value are inherited by child stages. 
 
-New values for `catalog`, `schema`, `session_params`, and `timezone` assigned in a stage are not applied to the Presto client unless a stage also sets `StartOnNewClient = true`.
+New values for `catalog`, `schema`, `session_params`, and `timezone` assigned in a stage are not applied to the Presto client unless a stage also sets `start_on_new_client = true`.
 
 **Example** 
 
 `"schema": "sf1"`
 
-## SessionParams
+## session_params
 
 **Format**
 
@@ -357,7 +357,7 @@ This parameter and its value are inherited by child stages.
 
 Set a session parameter to ``null`` to unset the value inherited from a parent stage.
 
-New values for `catalog`, `schema`, `session_params`, and `timezone` assigned in a stage are not applied to the Presto client unless a stage also sets `StartOnNewClient = true`.
+New values for `catalog`, `schema`, `session_params`, and `timezone` assigned in a stage are not applied to the Presto client unless a stage also sets `start_on_new_client = true`.
 
 **Example:** 
 
@@ -368,7 +368,7 @@ New values for `catalog`, `schema`, `session_params`, and `timezone` assigned in
 }
 ```
 
-## ShellScripts
+## shell_scripts
 
 **Format**
 
@@ -394,7 +394,7 @@ SQL queries in `queries` are executed first, then SQL queries in files listed in
 ]
 ```
 
-## StartOnNewClient
+## start_on_new_client
 
 **Format**
 
@@ -408,7 +408,7 @@ Set `start_on_new_client` to `true` for this stage will create a new client to e
 
 `"start_on_new_client": true`
 
-## TimeZone
+## timezone
 
 **Format**
 
@@ -420,7 +420,7 @@ The value of `timezone_string` can be any value in the Time Zone ID column of [T
 
 The default value of `timezone` is the user's local timezone. 
 
-New values for `catalog`, `schema`, `session_params`, and `timezone` assigned in a stage are not applied to the Presto client unless a stage also sets `StartOnNewClient = true`.
+New values for `catalog`, `schema`, `session_params`, and `timezone` assigned in a stage are not applied to the Presto client unless a stage also sets `start_on_new_client = true`.
 
 This parameter and its value are inherited by child stages. 
 
@@ -428,7 +428,7 @@ This parameter and its value are inherited by child stages.
 
 `"timezone": "America/Los_Angeles"`
 
-## WarmRuns
+## warm_runs
 
 **Format**
 
