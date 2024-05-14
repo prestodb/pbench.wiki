@@ -69,7 +69,7 @@ The parameters that a child stage inherits from a parent stage are:
 * [`timezone`](Parameters#timezone)
 * [`warm_runs`](Parameters#warmruns)
 
-New values for ``catalog``, ``schema``, ``session_params``, and ``timezone`` assigned in a stage are not applied unless a stage also sets ``StartOnNewClient = true``.
+New values for ``catalog``, ``schema``, ``session_params``, and ``timezone`` assigned in a stage are not applied unless a stage also sets ``start_on_new_client = true``.
 
 For more information, see [Parameters](Parameters).
 
