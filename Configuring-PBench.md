@@ -41,14 +41,14 @@ For example, consider the four files ``stage1.json``, ``stage2.json``, ``stage3.
   ]
   ```
 
-  The first of `stage2` or `stage3` that completes starts `stage4`. 
-
   `stage4` inherits its parameters from the stage that starts it: 
   * if `stage3` completes before `stage2`, then `stage3` passes inheritable parameters to `stage4`
   * if `stage2` completes before `stage3`, then `stage2` passes inheritable parameters to `stage4`
 
   See [Inherited Parameters in Stage Files](Configuring-PBench#inherited-parameters-in-stage-files).
 
+    When both `stage2` and `stage3` are finished, stage4` is started.
+ 
 * ``stage4.json`` is the last stage of the benchmark run and has no ``next`` parameter entry. 
 
 
@@ -68,11 +68,6 @@ The parameters that a child stage inherits from a parent stage are:
 * [`session_params`](Parameters#sessionparams)
 * [`timezone`](Parameters#timezone)
 * [`warm_runs`](Parameters#warmruns)
-
-Set a parameter to ``null`` to unset the value inherited from a parent stage.
-
-> **_NOTE:_**  
-``catalog`` and ``schema`` cannot be set to null.
 
 New values for ``catalog``, ``schema``, ``session_params``, and ``timezone`` assigned in a stage are not applied unless a stage also sets ``StartOnNewClient = true``.
 
