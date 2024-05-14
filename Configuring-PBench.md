@@ -75,7 +75,7 @@ For more information, see [Parameters](Parameters).
 
 ## Creating a Query File
 
-A query file is a file containing one or more - usually several - SQL queries that are called by the [`query_files`](Parameters#query_files) parameter of a stage file. For a query file example, see [query_01.sql](https://github.com/yzhang1991/pbench/blob/a1ad47a0fa68e41e4cb35961ad2dbc0f82d05685/benchmarks/tpc-ds/queries/query_01.sql). 
+A query file is a file containing one or more - usually several - SQL queries that are called by the [`query_files`](Parameters#query_files) parameter of a stage file. For a query file example, see [query_01.sql](benchmarks/tpc-ds/queries/query_01.sql). 
 
 ## Configuring InfluxDB and MySQL Connections 
 
