@@ -355,6 +355,8 @@ Session properties passed to Presto.
 
 This parameter and its value are inherited by child stages. 
 
+Set a session parameter to ``null`` to unset the value inherited from a parent stage.
+
 New values for `catalog`, `schema`, `session_params`, and `timezone` assigned in a stage are not applied to the Presto client unless a stage also sets `StartOnNewClient = true`.
 
 **Example:** 
