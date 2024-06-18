@@ -16,8 +16,10 @@ For a detailed explanation of PBench’s design and architecture, see [Comprehen
 
 [Parameters](Parameters)
 
+[Using PBench](Using-PBench)
+
 [Running PBench](Running-PBench)
 
-[Using PBench](Using-PBench)
+[Generating Benchmark Configurations](Generating-Benchmark-Configurations)
 
 [Understanding PBench Output](Understanding-PBench-Output)
