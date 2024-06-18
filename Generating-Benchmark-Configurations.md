@@ -25,3 +25,5 @@ Display the help for `pbench genconfig`.
 ### `-p, --parameter-file string`
 
 ### `-t, --template-dir string`
+
+PBench's default configuration is in the `params.json` file in the PBench repository. `pbench genconfig default` displays the contents of `params.json`. 
