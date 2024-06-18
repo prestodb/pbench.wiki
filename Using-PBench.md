@@ -67,6 +67,8 @@ Use "pbench completion [command] --help" for more information about a command.
 
 ## pbench genconfig
 
+For more information about `pbench genconfig` see  [Generating Benchmark Configurations](Generating-Benchmark-Configurations). 
+
 Run `./pbench genconfig --help` to see the online help for `pbench genconfig`. 
 
 ```
