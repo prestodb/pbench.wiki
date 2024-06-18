@@ -1,3 +1,5 @@
+## pbench genconfig Commands and Options 
+
 Run `./pbench genconfig --help` to see the online help for `pbench genconfig`. 
 
 ```
@@ -28,4 +30,6 @@ Display the help for `pbench genconfig`.
 ### `-p, --parameter-file string`
 
 ### `-t, --template-dir string`
+
+## Using pbench genconfig
 
