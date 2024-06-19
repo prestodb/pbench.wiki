@@ -31,7 +31,9 @@ Display the help for `pbench genconfig`.
 
 ### `-p, --parameter-file string`
 
-The path to the parameter file, which contains configuration information that applies globally, such as system reserved memory. `pbench genconfig` searches recursively from the directory that `pbench` is run in. A default parameters file is provided in [clusters/params.json](https://github.com/prestodb/pbench/blob/main/clusters/params.json). To specify the default parameters file, use `pbench genconfig -p clusters/params.json`. 
+The path to the parameter file that contains configuration information that applies globally, such as system reserved memory. `pbench genconfig` searches recursively from the directory that `pbench` is run in. 
+
+A default parameters file is provided in [clusters/params.json](https://github.com/prestodb/pbench/blob/main/clusters/params.json). To specify the default parameters file, use `pbench genconfig -p clusters/params.json`. 
 
 ### `-t, --template-dir string`
 
