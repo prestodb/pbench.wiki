@@ -39,6 +39,8 @@ A default parameters file is provided in [clusters/params.json](https://github.c
 
 The template directory for the benchmark configuration. The default template directory is [clusters/templates](https://github.com/prestodb/pbench/tree/main/clusters/templates). For example, `pbench genconfig -t clusters/templates`. 
 
+See the [templates README](https://github.com/prestodb/pbench/blob/main/clusters/templates/README.md) for the formulas that genconfig uses to populate the files in the output directory with values that are taken from the parameter file `params.json` and the cluster configuration file `config.json`.
+
 The template follows the grammar for Go language templates. For more information, see the [Go template package](https://pkg.go.dev/text/template). 
 
 See the [clusters/templates README](https://github.com/prestodb/pbench/tree/main/clusters/templates) for the formulas. 
@@ -79,10 +81,9 @@ Here are links to the `config.json` file and the `README` in each of the cluster
 ## Example
 To use the default parameters and the the default template, and save the resulting configuration to a directory named `clusters`:
 
-
 1. Create the `clusters` output directory. 
 
-2. Copy the `config.json` file from a cluster size directory in the [PBench](https://github.com/prestodb/pbench) repository to the `clusters` output directory. 
+2. Copy the `config.json` file from [a cluster size directory](https://github.com/prestodb/pbench/tree/main/clusters) in the [PBench](https://github.com/prestodb/pbench) repository to the `clusters` output directory. 
 
 3. Run the following command: 
 
