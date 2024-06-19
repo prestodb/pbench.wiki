@@ -39,7 +39,7 @@ The template directory for the benchmark configuration. The default template dir
 
 The template follows the grammar for Go language templates. For more information, see the [Go template package](https://pkg.go.dev/text/template). 
 
-See the [clusters/templates README](https://github.com/prestodb/pbench/tree/main/clusters/templates) for the formulas 
+See the [clusters/templates README](https://github.com/prestodb/pbench/tree/main/clusters/templates) for the formulas. 
 
 ## Using pbench genconfig
 
