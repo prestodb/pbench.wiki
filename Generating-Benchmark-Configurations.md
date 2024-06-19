@@ -79,3 +79,4 @@ To use the default parameters and the the default template, and save the resulti
 
 `./pbench genconfig -p params.json -t templates clusters`
 
+For this example to work, the `clusters` directory must exist before running the command, and it must contain a `config.json` file as described in [The Output Directory](Generating-Benchmark-Configurations#the-output-directory).
