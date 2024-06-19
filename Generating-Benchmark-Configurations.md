@@ -59,9 +59,9 @@ The output directory must exist before running `pbench genconfig`, and a `config
 
 1. Create the output directory. 
 
-2. Copy the `config.json` file from one of the cluster configuration directories in the [PBench](https://github.com/prestodb/pbench) repository. 
+2. Copy the `config.json` file from one of the cluster size directories in the [PBench](https://github.com/prestodb/pbench) repository to the output directory. 
 
-The size of the cluster nodes is determined by the `config.json` file. The cluster directories are labeled in a t-shirt size format. Select the config.json file from the cluster directory of the size desired. 
+The size of the cluster nodes is determined by the `config.json` file. The cluster size directories are labeled in a t-shirt size format, and have the same directory structure as the `templates` directory. Select the `config.json` file from the cluster size directory of the size desired. 
 
 Here are links to the `config.json` file and the `README` in each of the cluster configuration directories in the [PBench](https://github.com/prestodb/pbench) repository: 
 
@@ -77,8 +77,13 @@ Here are links to the `config.json` file and the `README` in each of the cluster
 * xsmall - [config.json](https://github.com/prestodb/pbench/blob/main/clusters/xsmall/config.json), [README](https://github.com/prestodb/pbench/blob/main/clusters/xsmall)
 
 ## Example
-To use the default parameters and the the default template, and save the resulting configuration to a directory named `clusters`, run the following command: 
+To use the default parameters and the the default template, and save the resulting configuration to a directory named `clusters`:
 
-`./pbench genconfig -p params.json -t templates clusters`
 
-For this example to work, the `clusters` directory must exist before running the command, and it must contain a `config.json` file as described in [The Output Directory](Generating-Benchmark-Configurations#the-output-directory).
+1. Create the `clusters` output directory. 
+
+2. Copy the `config.json` file from a cluster size directory in the [PBench](https://github.com/prestodb/pbench) repository to the `clusters` output directory. 
+
+3. Run the following command: 
+
+   `./pbench genconfig -p params.json -t templates clusters`
