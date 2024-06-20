@@ -11,12 +11,11 @@ Usage:
   pbench [command]
 
 Available Commands:
-  cmp         Compare two query result directories
   completion  Generate the autocompletion script for the specified shell
   genconfig   Generate benchmark cluster configurations
   help        Help about any command
   loadjson    Load query JSON files into event listener database and run recorders
-  round       Round the decimal values in the benchmark query output files for easier comparison.
+  replay      Replay workload from a CSV file
   run         Run a benchmark
   save        Save table information for recreating the schema and data
 
@@ -24,22 +23,6 @@ Flags:
   -h, --help   help for pbench
 
 Use "pbench [command] --help" for more information about a command.
-```
-
-## pbench cmp
-
-Run `./pbench cmp --help` to see the online help for `pbench cmp`. 
-
-```
-Compare two query result directories
-
-Usage:
-  pbench cmp [flags] [directory 1] [directory 2]
-
-Flags:
-  -r, --file-id-regex string   regex to extract file id from file names in two directories to find matching files to compare (default ".*(query_\\d{2}).*\\.output")
-  -h, --help                   help for cmp
-  -o, --output-path string     diff output path (default "./diff")
 ```
 
 ## pbench completion
@@ -133,36 +116,39 @@ Usage:
 
 Flags:
   -c, --comment string       Add a comment to this run (optional)
+  -x, --extract-plan         Extract the plan JSON from query JSON then save them to the output path
   -h, --help                 help for loadjson
       --influx string        InfluxDB connection config for run recorder (optional)
       --mysql string         MySQL connection config for event listener and run recorder (optional)
   -n, --name string          Assign a name to this run. (default: "load_<current time>") (default "load_240502-144312")
-  -o, --output-path string   Output directory path (default "/Users/steveburnett/Downloads/pbench")
+  -o, --output-path string   Output directory path (default "/Users/<username>/Downloads/pbench")
   -P, --parallel int         Number of parallel threads to load json files (default 10)
   -r, --record-run           Record all the loaded JSON as a run
 ```
 The default for `-P` varies, as its default is the number of CPU cores on the system. 
 
-## pbench round
+## pbench replay
 
-Run `./pbench round --help` to see the online help for `pbench round`. 
+Run `./pbench replay --help` to see the online help for `pbench replay`. 
 
 ```
-The program will try to match every column in the first row to see which column has matching decimal.
-After processing the first row, it will only look at the matched columns. So if the overly long decimal only appears from the second row, this might not work properly.
-A PR was opened to fix the native/Java decimal precision discrepancy but so far it does not work quite well:
-https://github.com/facebookincubator/velox/pull/7944
+Replay workload from a CSV file
+The fields in the CSV file are:
+"query_id","create_time","wall_time_millis","output_rows","written_output_rows","catalog","schema","session_properties","query"
+We also expect the queries in this CSV file are sorted by "create_time" in ascending order.
 
 Usage:
-  pbench round [flags] [list of files or directories to process]
+  pbench replay [flags] [workload csv file]
 
 Flags:
-  -e, --file-extension stringArray   Specifies the file extensions ton include for processing (including the dot). You can specify multiple file extensions. (default [.output])
-  -f, --format string                Specifies the format of the files. Accepted values are: "csv"" or "json" which is the output file from the "run"" command (default "json")
-  -h, --help                         help for round
-  -p, --precision int                Decimal precision to preserve. (default 12)
-  -r, --recursive                    Recursively walk a path if a directory is provided in the arguments.
-  -i, --rewrite-in-place             When turned on, we will rewrite the file in-place. Otherwise, we save the rewritten file separately.
+      --force-https          Force all API requests to use HTTPS
+  -h, --help                 help for replay
+  -n, --name string          Assign a name to this run. (default: "replay_<current time>") (default "replay_240620-105652")
+  -o, --output-path string   Output directory path (default "/Users/<username>/Downloads/pbench")
+  -p, --password string      Presto user password (optional)
+  -s, --server string        Presto server address (default "http://127.0.0.1:8080")
+      --trino                Use Trino protocol
+  -u, --user string          Presto user name (default "pbench")
 ```
 
 ## pbench run 
@@ -207,7 +193,7 @@ Flags:
   -f, --file string           CSV file to read catalog,schema,table
       --force-https           Force all API requests to use HTTPS
   -h, --help                  help for save
-  -o, --output-path string    Output directory path (default "/Users/ezhang/Downloads/collect-stats")
+  -o, --output-path string    Output directory path (default "/Users/<username>/Downloads/collect-stats")
   -P, --parallel int          Number of parallel threads to save table summaries. (default 10)
   -p, --password string       Presto user password (optional)
       --schema string         Schema name
