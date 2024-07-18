@@ -45,7 +45,7 @@ The default regex expression is `.*(query_\d{2})(?:_c0)?\.output`.
 
 The default capture group is  `(query_\d{2})`.
 
-`(?:_c0)` is a non-capturing group, and is not used to match files. The `?` makes this group optional, so it matches zero or one occurrence of `_c` when followed by a digit.
+`(?:_c0)` is a non-capturing group, and is not used to match files. The `?` makes this group optional, so it matches zero or one occurrence of `_c0`.
 
 ### Example
 
@@ -56,6 +56,6 @@ The process follows these steps:
 3. If there is a match, the two files are compared with a diff.
  
 
-For example, `ds_power_query_01_c1.output` matches the default regex expression.  
+For example, `ds_power_query_01_c0.output` matches the default regex expression.  
 
 `query_01` is extracted, and is used to look in the other directory to match files who also have `query_01` in the capture group and match the regex expression.
