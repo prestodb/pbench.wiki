@@ -16,7 +16,7 @@ Flags:
 
 ### `-r, --file-id-regex string regex to extract file id from file names in two directories to find matching files to compare (default ".*(query_\d{2})(?:_c0)?\.output")`
 
-For more information, see Using pbench cmp.
+For more information, see [`Using pbench cmp`](Comparing-Benchmarks#using-pbench-cmp).
 
 ### `-h, --help`
 
