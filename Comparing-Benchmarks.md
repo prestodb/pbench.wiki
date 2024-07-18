@@ -24,7 +24,7 @@ For more information, see [`Using pbench cmp`](Comparing-Benchmarks#using-pbench
 
 Display the help for `pbench cmp`. 
 
-### `-o, --output-path string diff output path (default "./diff")`
+### `-o, --output-path string
 
 The output directory to write to, relative to the current directory that `pbench cmp` is run from.
 
@@ -47,7 +47,7 @@ The default capture group is  `(query_\d{2})`.
 
 `(?:_c0)` is a non-capturing group, and is not used to match files. The `?` makes this group optional, so it matches zero or one occurrence of `_c` when followed by a digit.
 
-## Example
+### Example
 
 The process follows these steps: 
 
