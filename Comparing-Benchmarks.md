@@ -24,7 +24,7 @@ For more information, see [`Using pbench cmp`](Comparing-Benchmarks#using-pbench
 
 Display the help for `pbench cmp`. 
 
-### `-o, --output-path string
+### `-o, --output-path string`
 
 The output directory to write to, relative to the current directory that `pbench cmp` is run from.
 
