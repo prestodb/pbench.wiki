@@ -28,6 +28,8 @@ Use "pbench [command] --help" for more information about a command.
 ```
 ## pbench cmp
 
+For more information about `pbench cmp` see  [Comparing Benchmarks](Comparing-Benchmarks). 
+
 Note: `pbench cmp` is an experimental feature that is not included in the default builds in [Releases](https://github.com/prestodb/pbench/releases). 
 
 Run `./pbench cmp --help` to see the online help for `pbench cmp`.
