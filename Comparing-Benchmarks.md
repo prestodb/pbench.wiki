@@ -1,6 +1,6 @@
-Note: `pbench cmp` is an experimental feature that is not included in the default builds in [Releases](https://github.com/prestodb/pbench/releases). 
-
 Use `pbench cmp` to compare the files of two directories and generate unified diffs for matching files.
+
+Note: `pbench cmp` is an experimental feature that is not included in the default builds in [Releases](https://github.com/prestodb/pbench/releases). 
 
 Run `./pbench cmp --help` to see the online help for `pbench cmp`.
 
