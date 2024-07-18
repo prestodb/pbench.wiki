@@ -8,21 +8,21 @@ PBench is a benchmark runner intended as a replacement to [Benchto](https://gith
 
 For a detailed explanation of PBench’s design and architecture, see [Comprehensive Performance Benchmarking, Monitoring, and Reporting Infrastructure for Presto and Prestissimo](ComprehensivePerformanceBenchmarking.pdf). 
 
-[QuickStart](QuickStart)
 
-[Installing PBench](Installing-PBench)
+* [QuickStart](QuickStart)
 
-[Configuring PBench](Configuring-PBench)
+* [Installing PBench](Installing-PBench)
 
-[Parameters](Parameters)
+* [Configuring PBench](Configuring-PBench)
 
-[Using PBench](Using-PBench)
+  * [Parameters](Parameters)
 
-[Running PBench](Running-PBench)
+* [Using PBench](Using-PBench)
 
-[Understanding PBench Output](Understanding-PBench-Output)
+* [Running PBench](Running-PBench)
 
-[Comparing Benchmarks](Comparing-Benchmarks)
+  * [Understanding PBench Output](Understanding-PBench-Output)
 
-[Generating Benchmark Configurations](Generating-Benchmark-Configurations)
+  * [Comparing Benchmarks](Comparing-Benchmarks)
 
+* [Generating Benchmark Configurations](Generating-Benchmark-Configurations)
