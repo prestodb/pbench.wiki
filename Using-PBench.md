@@ -41,7 +41,7 @@ Usage:
   pbench cmp [flags] [directory 1] [directory 2]
 
 Flags:
-  -r, --file-id-regex string regex to extract file id from file names in two directories to find matching files to compare (default ".*(query_\\d{2}).*\\.output")
+  -r, --file-id-regex string regex to extract file id from file names in two directories to find matching files to compare (default ".*(query_\d{2})(?:_c0)?\.output")
   -h, --help help for cmp
   -o, --output-path string diff output path (default "./diff")
 ```
