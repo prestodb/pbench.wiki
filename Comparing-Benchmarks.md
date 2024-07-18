@@ -1,5 +1,7 @@
 Note: `pbench cmp` is an experimental feature that is not included in the default builds in [Releases](https://github.com/prestodb/pbench/releases). 
 
+Use `pbench cmp` to compare the files of two directories and generate unified diffs for matching files.
+
 Run `./pbench cmp --help` to see the online help for `pbench cmp`.
 
 ```
@@ -14,7 +16,7 @@ Flags:
   -o, --output-path string diff output path (default "./diff")
 ```
 
-### `-r, --file-id-regex string regex to extract file id from file names in two directories to find matching files to compare (default ".*(query_\d{2})(?:_c0)?\.output")`
+### `-r, --file-id-regex string`
 
 For more information, see [`Using pbench cmp`](Comparing-Benchmarks#using-pbench-cmp).
 
@@ -26,7 +28,7 @@ Display the help for `pbench cmp`.
 
 The output directory to write to, relative to the current directory that `pbench cmp` is run from.
 
-If -o is not used, the default is `./diff`.
+If `-o` is not used, the default output directory is `./diff`.
 
 ## Using pbench cmp
 
