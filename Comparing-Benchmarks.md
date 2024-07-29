@@ -20,7 +20,7 @@ Flags:
 
 When specifying a custom regex with `-r`, you must include one capture group that is written to match the files in the directories that you are comparing. 
 
-For more information, see [`Using pbench cmp`](Comparing-Benchmarks#using-pbench-cmp).
+For more information, visit [`Using pbench cmp`](Comparing-Benchmarks#using-pbench-cmp).
 
 ### `-h, --help`
 
