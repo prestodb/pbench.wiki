@@ -75,7 +75,7 @@ For more information, see [Parameters](Parameters).
 
 ## Creating a Query File
 
-A query file is a file containing one or more - usually several - SQL queries that are called by the [`query_files`](Parameters#query_files) parameter of a stage file. For a query file example, see [query_01.sql](benchmarks/tpc-ds/queries/query_01.sql). 
+A query file is a file containing one or more - usually several - SQL queries that are called by the [`query_files`](Parameters#query_files) parameter of a stage file. For a query file example, see [query_01.sql](https://github.com/prestodb/pbench/blob/main/benchmarks/tpc-ds/queries/query_01.sql). 
 
 ## Configuring InfluxDB and MySQL Connections 
 
