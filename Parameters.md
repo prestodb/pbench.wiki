@@ -50,7 +50,7 @@ The number of cold runs to run to populate the cache. The default is `1`.
 
 This parameter and its value are inherited by child stages. Set the parameter to `null` in a stage to unset the value inherited from a parent stage.
 
-A _cycle_ is (`cold_runs` + `warm_runs`) for each query.
+A _cycle_ is defined as the total of (`cold_runs` + `warm_runs`) for a query.
 
 **Example:** 
 
@@ -155,6 +155,54 @@ Specifies one or more child stages of the current stage. Child stages start afte
 "next": [
   "stage_2.json",
   "stage_3.json"
+]
+```
+
+## post_query_cycle_scripts
+
+**Format**
+
+```json
+"post_query_cycle_scripts": [
+  "shell_command"
+]
+```
+
+**Definition**
+
+Run a shell script after a _cycle_. A cycle is defined as the total of (`cold_runs` + `warm_runs`) for a query.
+
+**Example:** 
+
+```json
+"post_query_cycle_scripts": [
+  "echo \"this is a script\"",
+  "python3 test_script.py",
+  "ls -l"
+]
+```
+
+## post_query_scripts
+
+**Format**
+
+```json
+"post_query_scripts": [
+  "shell_command"
+]
+```
+
+**Definition**
+
+Run a shell script after each query execution.
+
+**Example:** 
+
+```json
+"post_query_scripts": [
+  "echo \"this is a script\"",
+  "python3 test_script.py",
+  "ls -l"
 ]
 ```
 
@@ -442,7 +490,7 @@ The number of query runs to perform after the number of cold runs. The default v
 
 This parameter and its value are inherited by child stages. Set the parameter to `null` in a stage to unset the value inherited from a parent stage.
 
-A _cycle_ is (`cold_runs` + `warm_runs`) for each query.
+A _cycle_ is defined as the total of (`cold_runs` + `warm_runs`) for a query.
 
 **Example:** 
 
