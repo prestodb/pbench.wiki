@@ -50,6 +50,8 @@ The number of cold runs to run to populate the cache. The default is `1`.
 
 This parameter and its value are inherited by child stages. Set the parameter to `null` in a stage to unset the value inherited from a parent stage.
 
+A _cycle_ is (`cold_runs` + `warm_runs`) for each query.
+
 **Example:** 
 
 `"cold_runs": 1`
@@ -439,6 +441,8 @@ This parameter and its value are inherited by child stages.
 The number of query runs to perform after the number of cold runs. The default value is `0`. 
 
 This parameter and its value are inherited by child stages. Set the parameter to `null` in a stage to unset the value inherited from a parent stage.
+
+A _cycle_ is (`cold_runs` + `warm_runs`) for each query.
 
 **Example:** 
 
