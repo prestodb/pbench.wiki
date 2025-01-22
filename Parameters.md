@@ -158,6 +158,54 @@ Specifies one or more child stages of the current stage. Child stages start afte
 ]
 ```
 
+## pre_query_cycle_scripts
+
+**Format**
+
+```json
+"pre_query_cycle_scripts": [
+  "shell_command"
+]
+```
+
+**Definition**
+
+Run a shell script before starting all runs of the same query in this stage.
+
+**Example:** 
+
+```json
+"pre_query_cycle_scripts": [
+  "echo \"this is a script\"",
+  "python3 test_script.py",
+  "ls -l"
+]
+```
+
+## pre_stage_scripts
+
+**Format**
+
+```json
+"pre_stage_scripts": [
+  "shell_command"
+]
+```
+
+**Definition**
+
+Run a shell script before the stage is started.
+
+**Example:** 
+
+```json
+"pre_stage_scripts": [
+  "echo \"this is a script\"",
+  "python3 test_script.py",
+  "ls -l"
+]
+```
+
 ## post_query_cycle_scripts
 
 **Format**
@@ -200,6 +248,30 @@ Run a shell script after each query execution.
 
 ```json
 "post_query_scripts": [
+  "echo \"this is a script\"",
+  "python3 test_script.py",
+  "ls -l"
+]
+```
+
+## post_stage_scripts
+
+**Format**
+
+```json
+"post_stage_scripts": [
+  "shell_command"
+]
+```
+
+**Definition**
+
+Run a shell script after the stage is complete.
+
+**Example:** 
+
+```json
+"post_stage_scripts": [
   "echo \"this is a script\"",
   "python3 test_script.py",
   "ls -l"
