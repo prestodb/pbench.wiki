@@ -42,6 +42,10 @@ Flags:
 
 Add a comment to this run that is saved to a MySQL or InfluxDB database. Must use `--influx string` or `--mysql string` with `-c`. 
 
+### `force-https`
+
+Force all API requests to use HTTPS. 
+
 ### `-h, --help`
 
 Display the help for `pbench run`. 
@@ -93,6 +97,10 @@ The default seed value is 1712866111317118.
 ### `-s, --server string`
 
 The Presto server address. The default is `http://127.0.0.1:8080`. 
+
+### `-trino`
+
+Use Trino protocol. 
 
 ### `-u, --user string`
 
