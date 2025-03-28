@@ -42,7 +42,7 @@ Flags:
 
 Add a comment to this run that is saved to a MySQL or InfluxDB database. Must use `--influx string` or `--mysql string` with `-c`. 
 
-### `force-https`
+### `--force-https`
 
 Force all API requests to use HTTPS. 
 
@@ -98,7 +98,7 @@ The default seed value is 1712866111317118.
 
 The Presto server address. The default is `http://127.0.0.1:8080`. 
 
-### `-trino`
+### `--trino`
 
 Use Trino protocol. 
 
