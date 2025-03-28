@@ -10,6 +10,7 @@ Usage:
 
 Flags:
   -c, --comment string       Add a comment to this run (optional)
+      --force-https          Force all API requests to use HTTPS
   -h, --help                 help for run
       --influx string        InfluxDB connection config for run recorder (optional)
       --mysql string         MySQL connection config for run recorder (optional)
@@ -20,6 +21,7 @@ Flags:
   -k, --rand-skip int        Skip the first N random selections from the sequence (optional)
   -e, --seed int             Random seed for randomized execution (default 1712866111317118)
   -s, --server string        Presto server address (default "http://127.0.0.1:8080")
+      --trino                Use Trino protocol
   -u, --user string          Presto user name (default "pbench")
 ```
 > **_NOTE:_**  
