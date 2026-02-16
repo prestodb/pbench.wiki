@@ -61,6 +61,8 @@ The parameters that a child stage inherits from a parent stage are:
 * [`abort_on_error`](Parameters#abort_on_error)
 * [`catalog`](Parameters#catalog)
 * [`cold_runs`](Parameters#cold_runs)
+* [`random_execution`](Parameters#random_execution)
+* [`randomly_execute_until`](Parameters#randomly_execute_until)
 * [`save_column_metadata`](Parameters#save_column_metadata)
 * [`save_json`](Parameters#save_json)
 * [`save_output`](Parameters#save_output)
@@ -69,7 +71,7 @@ The parameters that a child stage inherits from a parent stage are:
 * [`timezone`](Parameters#timezone)
 * [`warm_runs`](Parameters#warm_runs)
 
-New values for ``catalog``, ``schema``, ``session_params``, and ``timezone`` assigned in a stage are not applied unless a stage also sets ``start_on_new_client = true``.
+If a child stage sets a different ``catalog``, ``schema``, or ``timezone`` than what the inherited client has, a new client is automatically created. You can also use ``start_on_new_client = true`` to force a new client (e.g., to get fresh session params).
 
 For more information, see [Parameters](Parameters).
 

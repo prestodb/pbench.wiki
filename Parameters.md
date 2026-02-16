@@ -10,7 +10,7 @@ Use the JSON parameters defined here to write stage files. For more information 
 
 **Definition**
 
-Set `abort_on_error` to `true` to abort all running and future stages of the benchmark, and also any external running processes started by `shell_scripts` when an error occurs.
+Set `abort_on_error` to `true` to abort all running and future stages of the benchmark when an error occurs.
 
 This parameter and its value are inherited by child stages. Set the parameter to `null` in a stage to unset the value inherited from a parent stage.
 
@@ -32,9 +32,9 @@ Set the catalog for queries in `queries` and `query_files`.
 
 This parameter and its value are inherited by child stages. 
 
-New values for `catalog`, `schema`, `session_params`, and `timezone` assigned in a stage are not applied to the Presto client unless a stage also sets `start_on_new_client = true`.
+If a child stage sets a different `catalog`, `schema`, or `timezone` than what the inherited client has, a new client is automatically created. You can also use `start_on_new_client = true` to force a new client (e.g., to get fresh session params).
 
-**Example:** 
+**Example:**
 
 `"catalog": "iceberg"`
 
@@ -68,7 +68,7 @@ JSON does not support comments, so comments in PBench are formatted as data pair
 
 Begin every stage JSON file with a `description`. 
 
-PBench ignores `description`: it is not read, processed, or output in any way by PBench. 
+`description` is a recognized field on the stage struct. It is not used during execution but is preserved when the stage is parsed.
 
 **Example:** 
 
@@ -294,9 +294,9 @@ Run the SQL query in `query_string`. If a query is long or complex, or there are
 
 Do not end the SQL query in `query_string` with a semi-colon. 
 
-SQL queries in `queries` are executed first, then SQL queries in files listed in `query_files` are read and executed, then external commands in `shell_scripts` are run.
+SQL queries in `queries` are executed first, then SQL queries in files listed in `query_files` are read and executed, then external commands in `post_stage_scripts` are run.
 
-**Example:** 
+**Example:**
 
 ```json
 "queries": [
@@ -319,7 +319,7 @@ SQL queries in `queries` are executed first, then SQL queries in files listed in
 
 One or more files containing SQL queries. 
 
-SQL queries in `queries` are executed first, then SQL queries in files listed in `query_files` are read and executed, then external commands in `shell_scripts` are run. 
+SQL queries in `queries` are executed first, then SQL queries in files listed in `query_files` are read and executed, then external commands in `post_stage_scripts` are run.
 
 A relative file path in the `query_files` array is evaluated based on the location of the stage JSON file. 
 
@@ -355,9 +355,11 @@ If a query file is selected, all of the queries in the file are executed and it 
 
 Expected row counts are ignored when `random_execution` is set to `true`.
 
+This parameter and its value are inherited by child stages. Set the parameter to `null` in a stage to unset the value inherited from a parent stage.
+
 The default value of `random_execution` is `false`.
 
-**Example:** 
+**Example:**
 
 `"random_execution": true`
 
@@ -377,7 +379,9 @@ Specify either
 
 to randomly run SQL queries.
 
-**Example:** 
+This parameter and its value are inherited by child stages. Set the parameter to `null` in a stage to unset the value inherited from a parent stage.
+
+**Example:**
 
 `"randomly_execute_until": "15m"`
 
@@ -455,9 +459,9 @@ Set the schema for queries in `queries` and `query_files`.
 
 This parameter and its value are inherited by child stages. 
 
-New values for `catalog`, `schema`, `session_params`, and `timezone` assigned in a stage are not applied to the Presto client unless a stage also sets `start_on_new_client = true`.
+If a child stage sets a different `catalog`, `schema`, or `timezone` than what the inherited client has, a new client is automatically created. You can also use `start_on_new_client = true` to force a new client (e.g., to get fresh session params).
 
-**Example** 
+**Example**
 
 `"schema": "sf1"`
 
@@ -479,9 +483,9 @@ This parameter and its value are inherited by child stages.
 
 Set a session parameter to ``null`` to unset the value inherited from a parent stage.
 
-New values for `catalog`, `schema`, `session_params`, and `timezone` assigned in a stage are not applied to the Presto client unless a stage also sets `start_on_new_client = true`.
+If a child stage sets a different `catalog`, `schema`, or `timezone` than what the inherited client has, a new client is automatically created. Session params are always applied additively to the client when a new client is created. You can use `start_on_new_client = true` to force a new client with fresh session params.
 
-**Example:** 
+**Example:**
 
 ```json
 "session_params": {
@@ -490,31 +494,135 @@ New values for `catalog`, `schema`, `session_params`, and `timezone` assigned in
 }
 ```
 
-## shell_scripts
+## post_query_cycle_scripts
 
 **Format**
 
 ```json
-"shell_scripts": [
+"post_query_cycle_scripts": [
   "shell_command"
 ]
 ```
 
 **Definition**
 
-Run a shell script after executing all SQL queries in `queries` and `query_files`.
+Run shell scripts after all runs (cold + warm) of each individual query have completed.
 
-SQL queries in `queries` are executed first, then SQL queries in files listed in `query_files` are read and executed, then external commands in `shell_scripts` are run.
-
-**Example:** 
+**Example:**
 
 ```json
-"shell_scripts": [
+"post_query_cycle_scripts": [
+  "echo \"all runs of this query are done\"",
+  "python3 cleanup.py"
+]
+```
+
+## post_query_scripts
+
+**Format**
+
+```json
+"post_query_scripts": [
+  "shell_command"
+]
+```
+
+**Definition**
+
+Run shell scripts after each individual query execution completes (once per cold/warm run).
+
+**Example:**
+
+```json
+"post_query_scripts": [
+  "echo \"query finished\"",
+  "python3 record_result.py"
+]
+```
+
+## post_stage_scripts
+
+**Format**
+
+```json
+"post_stage_scripts": [
+  "shell_command"
+]
+```
+
+**Definition**
+
+Run shell scripts after executing all SQL queries in `queries` and `query_files`.
+
+SQL queries in `queries` are executed first, then SQL queries in files listed in `query_files` are read and executed, then external commands in `post_stage_scripts` are run.
+
+**Example:**
+
+```json
+"post_stage_scripts": [
   "echo \"this is a script\"",
   "python3 test_script.py",
   "ls -l"
 ]
 ```
+
+## pre_query_cycle_scripts
+
+**Format**
+
+```json
+"pre_query_cycle_scripts": [
+  "shell_command"
+]
+```
+
+**Definition**
+
+Run shell scripts before starting all runs (cold + warm) of each individual query.
+
+**Example:**
+
+```json
+"pre_query_cycle_scripts": [
+  "echo \"starting runs for next query\"",
+  "python3 prepare.py"
+]
+```
+
+## pre_stage_scripts
+
+**Format**
+
+```json
+"pre_stage_scripts": [
+  "shell_command"
+]
+```
+
+**Definition**
+
+Run shell scripts before starting the execution of queries in a stage.
+
+**Example:**
+
+```json
+"pre_stage_scripts": [
+  "echo \"stage is starting\"",
+  "python3 setup.py"
+]
+```
+
+### Script Execution Order
+
+The five script hooks execute in the following order during a stage:
+
+1. `pre_stage_scripts` — once, before any queries
+2. For each query:
+   1. `pre_query_cycle_scripts` — before starting all runs of the query
+   2. For each run (cold/warm):
+      - `post_query_scripts` — after the run completes
+   3. `post_query_cycle_scripts` — after all runs of the query
+3. `post_stage_scripts` — once, after all queries
 
 ## start_on_new_client
 
@@ -542,11 +650,11 @@ The value of `timezone_string` can be any value in the Time Zone ID column of [T
 
 The default value of `timezone` is the user's local timezone. 
 
-New values for `catalog`, `schema`, `session_params`, and `timezone` assigned in a stage are not applied to the Presto client unless a stage also sets `start_on_new_client = true`.
+If a child stage sets a different `catalog`, `schema`, or `timezone` than what the inherited client has, a new client is automatically created. You can also use `start_on_new_client = true` to force a new client (e.g., to get fresh session params).
 
-This parameter and its value are inherited by child stages. 
+This parameter and its value are inherited by child stages.
 
-**Example:** 
+**Example:**
 
 `"timezone": "America/Los_Angeles"`
 
