@@ -161,6 +161,34 @@ stage.States.NewClient = func() *presto.Client {
 stage.Run(context.Background())
 ```
 
+## Releasing
+
+### Via GitHub Actions (recommended)
+
+Go to **Actions > Release > Run workflow** on the GitHub repository page. Fill in the version number and optional release notes, then click **Run workflow**. The workflow will cross-compile, package, and create the release automatically.
+
+### Via command line
+
+Requires the [GitHub CLI](https://cli.github.com/) (`gh`) to be installed and authenticated.
+
+```bash
+make release VERSION=1.2
+```
+
+### What gets released
+
+Both methods produce the same output:
+1. Cross-compile for all platforms (darwin/linux, amd64/arm64)
+2. Package each binary with benchmarks and cluster templates into a tarball
+3. Create a GitHub release tagged `v1.2` and upload the four tarballs
+
+The release will contain:
+- `pbench_darwin_amd64.tar.gz`
+- `pbench_darwin_arm64.tar.gz`
+- `pbench_linux_amd64.tar.gz`
+- `pbench_linux_arm64.tar.gz`
+- Source code archives (added automatically by GitHub)
+
 ## Project Structure
 
 ```
