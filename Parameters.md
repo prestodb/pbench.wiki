@@ -528,6 +528,24 @@ The six script hooks execute in the following order during a stage:
    3. `post_query_cycle_scripts` — after all runs of the query
 3. `post_stage_scripts` — once, after all queries
 
+### Script Behavior on Query Failure
+
+When a query fails, whether subsequent hooks run depends on `abort_on_error`:
+
+| Hook | `abort_on_error: true` | `abort_on_error: false` |
+|---|---|---|
+| `pre_query_scripts` | Already ran before the query | Already ran before the query |
+| `post_query_scripts` | Runs (error is joined with query error) | Runs (error is joined with query error) |
+| `post_query_cycle_scripts` | Runs (teardown for `pre_query_cycle_scripts`) | Runs after all runs complete |
+| Remaining queries in stage | Skipped | Continue running |
+| `post_stage_scripts` | Runs | Runs |
+
+Notes:
+- `post_query_scripts` always executes after each query run, even on failure. If both the query and the post-query script fail, their errors are combined via `errors.Join`.
+- `post_query_cycle_scripts` always runs as the teardown counterpart to `pre_query_cycle_scripts`, even when a query fails and `abort_on_error` is set. With `abort_on_error: true`, no further queries are executed after the cycle completes.
+- `post_stage_scripts` always runs before the stage exits.
+- If a script itself fails with `abort_on_error: false`, the failure is logged but execution continues. With `abort_on_error: true`, the stage aborts.
+
 ## start_on_new_client
 
 **Format**
