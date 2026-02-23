@@ -47,7 +47,7 @@ For example, consider the four files ``stage1.json``, ``stage2.json``, ``stage3.
 
   See [Inherited Parameters in Stage Files](Configuring-PBench#inherited-parameters-in-stage-files).
 
-    When both `stage2` and `stage3` are finished, stage4` is started.
+    When both `stage2` and `stage3` are finished, `stage4` is started.
  
 * ``stage4.json`` is the last stage of the benchmark run and has no ``next`` parameter entry. 
 

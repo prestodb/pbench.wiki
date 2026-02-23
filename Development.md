@@ -218,7 +218,7 @@ This could potentially be extracted into a shared `WorkerPool` utility if more c
 | **forward** | Most complex command — polls source cluster, filters/transforms queries, forwards to N target clusters with a query cache for cancellation propagation. |
 | **loadjson** | Creates a pseudo-stage to reuse run recorder infrastructure. Uses `syncedTime` to infer run start/end from individual query timestamps. |
 | **save** | Uses panic/recover in `table_summary.go` for error flow — `handleQueryError` panics on fatal errors, caught by deferred recover in `QueryTableSummary`. This avoids deeply nested error returns across many sequential queries. |
-| **genddl** | Hardcoded to TPC-DS (`fixedWorkload = "tpcds"`). Paths are relative to working directory (`wd + "/cmd/genddl"`). |
+| **genddl** | Defaults to TPC-DS but configurable via `workload` and `workload_definition` fields in config file. Paths resolved relative to config file directory. |
 | **queryplan** | The variable `output` (string flag) is shadowed by `output` (`*os.File`) in `processFile()` — worth noting if renaming. |
 
 ### Error Handling Philosophy

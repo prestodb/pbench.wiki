@@ -46,7 +46,7 @@ If a child stage sets a different `catalog`, `schema`, or `timezone` than what t
 
 **Definition**
 
-The number of cold runs to run to populate the cache. The default is `1`. 
+The number of cold runs to run to populate the cache. If not set, defaults to `0`. However, if both `cold_runs` and `warm_runs` are `0` (neither is explicitly set), `cold_runs` is automatically set to `1` so that each query runs at least once.
 
 This parameter and its value are inherited by child stages. Set the parameter to `null` in a stage to unset the value inherited from a parent stage.
 
@@ -119,7 +119,7 @@ List the expected row counts for `queries` first, then list the expected row cou
 }
 ```
 
-Use regular expressions to match multiple [catalog.schema] pairs. In this example, `.*\\.tpcds_sf10000` matches `hive.tcpdssf10000` and `iceberg.tpcdssf10000`.
+Use regular expressions to match multiple [catalog.schema] pairs. In this example, `.*\\.tpcds_sf10000` matches `hive.tpcds_sf10000` and `iceberg.tpcds_sf10000`.
 
 ```json
 "expected_row_counts": {
@@ -191,7 +191,7 @@ SQL queries in `queries` are executed first, then SQL queries in files listed in
 ```json
 "query_files": [
   "file1",
-  "file2",
+  "file2"
 ]
 ```
 
@@ -208,7 +208,7 @@ A relative file path in the `query_files` array is evaluated based on the locati
 ```json
 "query_files": [
   "queries/query_01.sql",
-  "queries/query_02.sql",
+  "queries/query_02.sql"
 ]
 ```
 
@@ -231,7 +231,7 @@ Each query file counts as 1 regardless of the number of queries in that query fi
 
 `random_execution` selects from 5 (3 queries + 2 query files), not 9 (3 queries + 3 queries in one file + 3 queries in the other file). 
 
-If a query file is selected, all of the queries in the file are executed and it is counted as 1 selection towards the integer specified in `RandomlyExecuteUntil`.
+If a query file is selected, all of the queries in the file are executed and it is counted as 1 selection towards the integer specified in `randomly_execute_until`.
 
 Expected row counts are ignored when `random_execution` is set to `true`.
 
@@ -254,10 +254,10 @@ The default value of `random_execution` is `false`.
 **Definition**
 
 Specify either 
-* a `duration` like `15m`, `1h`, `5d`
+* a `duration` like `15m`, `1h`, `120h`
 * an `integer` as the number of queries
 
-to randomly run SQL queries.
+to randomly run SQL queries. Valid duration units are `h`, `m`, `s`, `ms`, `us`, and `ns` (Go's `time.ParseDuration` format). Note that `d` (days) is not a valid unit; use `120h` instead of `5d` for 5 days.
 
 This parameter and its value are inherited by child stages. Set the parameter to `null` in a stage to unset the value inherited from a parent stage.
 
@@ -370,7 +370,7 @@ If a child stage sets a different `catalog`, `schema`, or `timezone` than what t
 ```json
 "session_params": {
   "iceberg.hive_statistics_merge_strategy": "USE_NULLS_FRACTION_AND_NDV",
-  "hive.pushdown_filter_enabled": false,
+  "hive.pushdown_filter_enabled": false
 }
 ```
 

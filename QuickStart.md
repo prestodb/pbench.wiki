@@ -10,7 +10,7 @@ Follow these steps to install and run PBench.
 
 2. In the extracted directory, run the following command: 
 
-   `./pbench run -s http://localhost:8080/ -o pbench_results pbench/benchmarks/tpc-ds/ds_power.json pbench/benchmarks/tpc-ds/sf1.json`
+   `./pbench run -s http://localhost:8080/ -o pbench_results benchmarks/tpc-ds/ds_power.json benchmarks/tpc-ds/sf1.json`
 
    If the Presto server is at a different URI, replace `http://localhost:8080` with the URI of the Presto server. 
 
