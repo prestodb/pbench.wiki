@@ -37,8 +37,8 @@ The `<main stage name>` is the names of the stage files separated by underscores
 
 ### Output and Run Directory Examples
 
-* `pbench run` saves the output to `<current directory>/<main stage name>-<current time>`, because of the defaults for `-o` and `-n`.
-* `pbench run -o pbench_results` saves the output to the directory `pbench_results/<main stage name>-<current time>`.
+* `pbench run` saves the output to `<current directory>/<main stage name>_<current time>`, because of the defaults for `-o` and `-n`.
+* `pbench run -o pbench_results` saves the output to the directory `pbench_results/<main stage name>_<current time>`.
 * `pbench run -n today` saves the output to `<current directory>/today`.
 * `pbench run -o pbench_results -n today` saves the output to `pbench_results/today`.
 
