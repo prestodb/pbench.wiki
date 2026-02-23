@@ -397,6 +397,29 @@ Run shell scripts after all runs (cold + warm) of each individual query have com
 ]
 ```
 
+## pre_query_scripts
+
+**Format**
+
+```json
+"pre_query_scripts": [
+  "shell_command"
+]
+```
+
+**Definition**
+
+Run shell scripts before each individual query execution starts (once per cold/warm run).
+
+**Example:**
+
+```json
+"pre_query_scripts": [
+  "echo \"query starting\"",
+  "python3 prepare_query.py"
+]
+```
+
 ## post_query_scripts
 
 **Format**
@@ -494,13 +517,14 @@ Run shell scripts before starting the execution of queries in a stage.
 
 ### Script Execution Order
 
-The five script hooks execute in the following order during a stage:
+The six script hooks execute in the following order during a stage:
 
 1. `pre_stage_scripts` — once, before any queries
 2. For each query:
    1. `pre_query_cycle_scripts` — before starting all runs of the query
    2. For each run (cold/warm):
-      - `post_query_scripts` — after the run completes
+      1. `pre_query_scripts` — before the run starts
+      2. `post_query_scripts` — after the run completes
    3. `post_query_cycle_scripts` — after all runs of the query
 3. `post_stage_scripts` — once, after all queries
 
