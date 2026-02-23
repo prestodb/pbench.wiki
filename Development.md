@@ -217,9 +217,9 @@ This could potentially be extracted into a shared `WorkerPool` utility if more c
 | **run** | Delegates orchestration to `stage/` package. Cleanest separation of concerns. `prepareClient()` auto-detects catalog/schema/timezone mismatches and creates a new client when needed. |
 | **forward** | Most complex command — polls source cluster, filters/transforms queries, forwards to N target clusters with a query cache for cancellation propagation. |
 | **loadjson** | Creates a pseudo-stage to reuse run recorder infrastructure. Uses `syncedTime` to infer run start/end from individual query timestamps. |
-| **save** | Uses panic/recover in `table_summary.go` for error flow — `handleQueryError` panics on fatal errors, caught by deferred recover in `QueryTableSummary`. This avoids deeply nested error returns across many sequential queries. |
+| **save** | `handleQueryError` in `table_summary.go` returns `(retry, fatal)` — callers decide whether to retry or abort. Fatal errors from metadata queries (SHOW CREATE TABLE, SHOW STATS, DESCRIBE) stop the current table; non-fatal errors in partition loops are retried. |
 | **genddl** | Defaults to TPC-DS but configurable via `workload` and `workload_definition` fields in config file. Paths resolved relative to config file directory. |
-| **queryplan** | The variable `output` (string flag) is shadowed by `output` (`*os.File`) in `processFile()` — worth noting if renaming. |
+| **queryplan** | Parses query plan JSON from CSV files and outputs join information as JSON. Uses a string flag `output` for the file path and a separate `outputFile` variable for the `*os.File`. |
 
 ### Error Handling Philosophy
 
