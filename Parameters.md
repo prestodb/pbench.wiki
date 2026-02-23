@@ -546,6 +546,30 @@ Notes:
 - `post_stage_scripts` always runs before the stage exits.
 - If a script itself fails with `abort_on_error: false`, the failure is logged but execution continues. With `abort_on_error: true`, the stage aborts.
 
+### Script Environment Variables
+
+All shell script hooks receive `PBENCH_*` environment variables with context about the current stage and query. These are injected automatically in addition to the process's existing environment.
+
+| Variable | Available in | Description |
+|---|---|---|
+| `PBENCH_STAGE_ID` | All hooks | The ID of the current stage |
+| `PBENCH_OUTPUT_DIR` | All hooks | Path to the output directory for this run |
+| `PBENCH_QUERY_FILE` | query-cycle and query hooks | Query file path (unset for inline queries) |
+| `PBENCH_QUERY_INDEX` | query-cycle and query hooks | Zero-based index of the query within the batch |
+| `PBENCH_QUERY_SEQ` | query hooks only | Sequence number within the cycle (0, 1, 2, ...) |
+| `PBENCH_QUERY_COLD_RUN` | query hooks only | `true` if this is a cold run, `false` for warm |
+| `PBENCH_QUERY_ID` | `post_query_scripts` only | Presto query ID (e.g., `20260101_abc123`) |
+| `PBENCH_QUERY_ERROR` | `post_query_scripts` only | Error message when the query fails (unset on success) |
+
+**Example: Upload failed query JSON to S3**
+
+```json
+"save_json": true,
+"post_query_scripts": [
+  "[ -n \"$PBENCH_QUERY_ERROR\" ] && aws s3 cp ${PBENCH_OUTPUT_DIR}/${PBENCH_STAGE_ID}_*.json s3://${MY_BUCKET}/queries/${PBENCH_QUERY_ID}.json || true"
+]
+```
+
 ## start_on_new_client
 
 **Format**
