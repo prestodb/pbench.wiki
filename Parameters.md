@@ -615,6 +615,38 @@ Set `start_on_new_client` to `true` for this stage will create a new client to e
 
 `"start_on_new_client": true`
 
+## stream_count
+
+**Format**
+
+`"stream_count": integer`
+
+**Definition**
+
+Specifies how many parallel instances of this stage should run. Each stream instance executes the same queries independently, with a deterministically derived random seed (`RandSeed + i * 1000`) for reproducible randomization.
+
+Each stream gets a unique stage ID suffix (e.g., `stage_stream_1`, `stage_stream_2`) so output files don't collide.
+
+This parameter is **not** inherited by child stages. Child stages only start after all stream instances complete.
+
+The entire execution is reproducible from the single run-level `--rand-seed` value.
+
+**Example:**
+
+```json
+{
+  "random_execution": true,
+  "randomly_execute_until": "100",
+  "no_random_duplicates": true,
+  "stream_count": 3,
+  "query_files": [
+    "queries/q01.sql",
+    "queries/q02.sql",
+    "queries/q03.sql"
+  ]
+}
+```
+
 ## timezone
 
 **Format**
