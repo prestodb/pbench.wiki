@@ -95,7 +95,7 @@ Use `--influx influxdb.json` with `pbench run` to call the new file.
 
 ```json 
 {
-  "url": "https://example.com)",
+  "url": "https://example.com",
   "org": "myorg",
   "bucket": "benchmark",
   "token": "*******=="

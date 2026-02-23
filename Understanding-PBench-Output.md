@@ -31,7 +31,7 @@ The `<main stage name>` is the names of the stage files separated by underscores
   * main stage name `sf1_ds_rand5`
   * run directory `sf1_ds_rand5_<current time>`
 
-* `./pbench/pbench -s http://localhost:8080 pbench/benchmarks/tpc-ds/ds_rand5.json pbench/benchmarks/tpc-ds/sf1.json` results in:
+* `./pbench -s http://localhost:8080 pbench/benchmarks/tpc-ds/ds_rand5.json pbench/benchmarks/tpc-ds/sf1.json` results in:
   * main stage name `ds_rand5_sf1`
   * run directory of `ds_rand5_sf1_<current time>`
 
