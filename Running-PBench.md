@@ -114,3 +114,7 @@ Because PBench combines the stage JSON files to define the benchmark, the base f
 `pbench run java.oss.json tpc-ds/sf10.json tpc-ds/ds_power.json xyz.json`
 
 uses `benchmarks` as the base directory to evaluate all relative paths in all of the stage JSON files.
+
+## Examples
+
+For more examples, see [`pbench run` on the Using PBench page](Using-PBench#pbench-run).

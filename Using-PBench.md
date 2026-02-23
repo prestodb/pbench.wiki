@@ -49,6 +49,20 @@ Flags:
   -o, --output-path string     diff output path (default "./diff")
 ```
 
+### Example
+
+Compare the output of two benchmark runs:
+
+```bash
+pbench cmp results/run_baseline results/run_experiment
+```
+
+Compare with a custom regex that matches files like `q1.csv`, `q2.csv`:
+
+```bash
+pbench cmp -r ".*(q\d+)\.csv" results/baseline results/experiment -o my_diff
+```
+
 ## pbench completion
 
 Run `./pbench completion --help` to see the online help for `pbench completion`.
@@ -103,6 +117,36 @@ The `forward` command monitors query workloads on a source Presto cluster and re
 
 Use `--exclude` to filter out queries matching specific patterns. Use `--replace` to modify queries before forwarding (e.g., changing table names). Use `--schema-mapping` to remap schema names between clusters.
 
+### Examples
+
+Forward all queries from a source cluster to two target clusters:
+
+```bash
+pbench forward \
+  -s http://source-cluster:8080 \
+  -s http://target-cluster-1:8080 \
+  -s http://target-cluster-2:8080
+```
+
+Forward with schema mapping (queries referencing `prod_schema` on the source will use `test_schema` on targets):
+
+```bash
+pbench forward \
+  -s http://source:8080 \
+  -s http://target:8080 \
+  -m prod_schema,test_schema
+```
+
+Dry run to preview which queries would be forwarded, excluding `EXPLAIN` queries:
+
+```bash
+pbench forward \
+  -s http://source:8080 \
+  -s http://target:8080 \
+  -x "^EXPLAIN" \
+  --dry-run
+```
+
 ## pbench genconfig
 
 For more information about `pbench genconfig` see  [Generating Benchmark Configurations](Generating-Benchmark-Configurations).
@@ -127,6 +171,20 @@ Flags:
 Use "pbench genconfig [command] --help" for more information about a command.
 ```
 
+### Examples
+
+Print the built-in default generator parameters:
+
+```bash
+pbench genconfig default
+```
+
+Generate configurations for all clusters found in a directory:
+
+```bash
+pbench genconfig /path/to/clusters/
+```
+
 ## pbench genddl
 
 Run `./pbench genddl --help` to see the online help for `pbench genddl`.
@@ -140,6 +198,63 @@ Usage:
 Flags:
   -h, --help   help for genddl
 ```
+
+All paths (table definitions, templates, output directories) are resolved relative to the config file's directory, so you can run `pbench genddl` from any working directory.
+
+### Config File
+
+The config file specifies the workload, scale factor, file format, and compression method. An example config ([`cmd/genddl/config.json`](https://github.com/prestodb/pbench/blob/main/cmd/genddl/config.json)):
+
+```json
+{
+  "scale_factor": "10",
+  "file_format": "parquet",
+  "compression_method": "uncompressed"
+}
+```
+
+This defaults to TPC-DS. To generate DDL for a different workload (e.g., TPC-H), add the `workload` and `workload_definition` fields:
+
+```json
+{
+  "workload": "tpch",
+  "workload_definition": "tpc-h",
+  "scale_factor": "100",
+  "file_format": "parquet",
+  "compression_method": "uncompressed"
+}
+```
+
+| Field | Description | Default |
+|-------|-------------|---------|
+| `scale_factor` | Data scale factor (e.g., `"10"`, `"1k"`) | (required) |
+| `file_format` | Storage format (e.g., `"parquet"`) | (required) |
+| `compression_method` | `"uncompressed"` or `"zstd"` | (required) |
+| `workload` | Presto connector/catalog name used in INSERT statements and schema naming | `"tpcds"` |
+| `workload_definition` | Subdirectory name under `definition/` containing table JSON files | `"tpc-ds"` |
+
+The command generates CREATE TABLE and INSERT scripts for all four schema variants (Hive/Iceberg x non-partitioned/partitioned). Pre-generated examples are available in [`cmd/genddl/generated-examples/`](https://github.com/prestodb/pbench/tree/main/cmd/genddl/generated-examples).
+
+### Directory Layout
+
+The config file expects the following sibling directories:
+
+```
+<config-dir>/
+  config.json              # the config file
+  definition/<workload>/   # table definition JSON files (one per table)
+  *.tmpl                   # SQL/shell templates
+  out/                     # generated output (cleaned on each run)
+  generated-examples/      # named output for version control
+```
+
+### Example
+
+```bash
+pbench genddl cmd/genddl/config.json
+```
+
+Output is written to `<config-dir>/out/` and also to a named subdirectory under `<config-dir>/generated-examples/` (e.g., `tpcds-sf10-parquet/`).
 
 ## pbench help
 
@@ -198,6 +313,22 @@ The default for `-P` varies, as its default is the number of CPU cores on the sy
 
 Use `--extract-plan` to extract the query plan JSON from each query info file and save it as a separate `.plan.json` file in the output directory. This is useful for offline plan analysis without needing a MySQL database.
 
+The input files are Presto query info JSON files, which are the responses from the Presto `/v1/query/{queryId}` API endpoint. These are also the files saved by `pbench run` when [`save_json`](https://github.com/prestodb/pbench/blob/main/benchmarks/save_json.json) is enabled.
+
+### Examples
+
+Load query JSON files into a MySQL database and record the run:
+
+```bash
+pbench loadjson --mysql mysql.json --record-run -c "baseline run" /path/to/query_jsons/
+```
+
+Extract query plans from JSON files without a database:
+
+```bash
+pbench loadjson --extract-plan -o plans/ /path/to/query_jsons/
+```
+
 ## pbench queryplan
 
 Run `./pbench queryplan --help` to see the online help for `pbench queryplan`.
@@ -213,6 +344,14 @@ Flags:
   -H, --has-header      contain the header line or not (default true)
   -h, --help            help for queryplan
   -o, --output string   Output JSON file (default "queryplan.json")
+```
+
+### Example
+
+Parse query plans from the third column of a CSV file:
+
+```bash
+pbench queryplan -c 2 -o join_analysis.json exported_queries.csv
 ```
 
 ## pbench replay
@@ -241,6 +380,24 @@ Flags:
 
 > **_NOTE:_** The default value for `-P` (150) is suitable for most workloads. If the recorded customer workload has a higher server concurrency level, you should increase this value to match. Otherwise, the replay will artificially throttle the workload and the timing will not accurately reflect the original traffic pattern.
 
+The input CSV file is typically exported from a Presto event listener database. The CSV must be sorted by `create_time` in ascending order so that queries are replayed at the same relative timing as the original workload.
+
+### CSV Format
+
+The header fields are `query_id`, `create_time`, `wall_time_millis`, `output_rows`, `written_output_rows`, `catalog`, `schema`, `session_properties`, `query`. Newlines within SQL queries are encoded as `<<>>`.
+
+```csv
+"query_id","create_time","wall_time_millis","output_rows","written_output_rows","catalog","schema","session_properties","query"
+"20240416_000117_00004_jgufv","2024-04-16 00:01:17.466 UTC","14","1","0","hive","tpcds_sf1000","{query_max_execution_time=3h, join_distribution_type=AUTOMATIC}","SELECT count(*) FROM store_sales"
+"20240416_000130_00005_jgufv","2024-04-16 00:01:30.789 UTC","2500","100","0","hive","tpcds_sf1000","{}","SELECT * FROM customer<<>>WHERE c_customer_sk < 100"
+```
+
+### Example
+
+```bash
+pbench replay workload.csv -s http://presto-server:8080 -P 200
+```
+
 ## pbench round
 
 Run `./pbench round --help` to see the online help for `pbench round`.
@@ -268,9 +425,58 @@ Flags:
   -i, --rewrite-in-place             When turned on, we will rewrite the file in-place. Otherwise, we save the rewritten file separately.
 ```
 
+### Example
+
+Round all `.output` files in a benchmark result directory to 10 decimal places, in-place:
+
+```bash
+pbench round -p 10 -i -r results/my_run/
+```
+
+Round specific files and save the rounded copies separately:
+
+```bash
+pbench round -p 12 results/my_run/query_01.output results/my_run/query_02.output
+```
+
 ## pbench run
 
 For more information about `pbench run`, see [Running PBench](Running-PBench).
+
+### Examples
+
+Run the TPC-H power test at scale factor 1 against a local Presto server (uses the built-in `tpch` connector):
+
+```bash
+pbench run benchmarks/tpch/sf1.json benchmarks/tpch/tpch.json
+```
+
+Run TPC-DS at scale factor 10 with the Java OSS engine, save query info JSON files, and compare output for correctness:
+
+```bash
+pbench run \
+  benchmarks/java_oss.json \
+  benchmarks/tpc-ds/sf10.json \
+  benchmarks/tpc-ds/ds_power.json \
+  benchmarks/save_json.json \
+  benchmarks/save_output.json
+```
+
+Run TPC-H throughput test (40 randomized streams) with 1 cold run and 2 warm runs:
+
+```bash
+pbench run \
+  benchmarks/tpch/sf1.json \
+  benchmarks/tpch/streams/stream_01.json \
+  benchmarks/c1w2.json \
+  -s http://presto-server:8080
+```
+
+The stage JSON files are composable building blocks. See the [`benchmarks/`](https://github.com/prestodb/pbench/tree/main/benchmarks) directory for the full set of available configurations, including:
+
+* [`benchmarks/tpch/`](https://github.com/prestodb/pbench/tree/main/benchmarks/tpch) - TPC-H queries and scale factors
+* [`benchmarks/tpc-ds/`](https://github.com/prestodb/pbench/tree/main/benchmarks/tpc-ds) - TPC-DS queries, power runs, and throughput streams
+* [`benchmarks/test/`](https://github.com/prestodb/pbench/tree/main/benchmarks/test) - Simple test stages demonstrating stage structure and scripts
 
 ## pbench save
 
@@ -300,3 +506,24 @@ Flags:
 ```
 
 The default for `-P` varies, as its default is the number of CPU cores on the system.
+
+### Examples
+
+Save metadata for specific tables:
+
+```bash
+pbench save -s http://presto-server:8080 --catalog hive --schema tpcds_sf1000 \
+  customer store_sales date_dim
+```
+
+Save tables listed in a CSV file (each line: `catalog,schema,table`):
+
+```bash
+pbench save -s http://presto-server:8080 -f tables.csv -o saved_schemas/
+```
+
+Save with a Trino server, skipping additional analyze queries:
+
+```bash
+pbench save -s http://trino-server:8080 --trino --no-analyze \
+  --catalog iceberg --schema benchmark customer store_sales
