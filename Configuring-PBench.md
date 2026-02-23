@@ -121,4 +121,4 @@ Use `--mysql mysql.json` with `pbench run` to call the new file.
 }
 ```
 
-For more information, see [Running PBench](Running-PBench). 
+For more information, see [The Run Command](The-Run-Command). 

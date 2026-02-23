@@ -6,7 +6,7 @@ A benchmark run creates files in an _output directory_ and a subdirectory called
 
 ### Output Directory
 
-Output files are saved to the _output directory_. Use [`pbench run -o`](Running-PBench#-o---output-path-string) to set an _output directory_. 
+Output files are saved to the _output directory_. Use [`pbench run -o`](The-Run-Command#-o---output-path-string) to set an _output directory_. 
 
 If the directory specified by `-o` does not exist, it is created. 
 
@@ -16,7 +16,7 @@ Each benchmark run saves the files for that run in a _run directory_ in the _out
 
 ### Run Directory
 
-Each run creates a _run directory_ in the _output directory_. Use [`pbench run -n`](Running-PBench#-n---name-string) to set a a _run directory_ name. 
+Each run creates a _run directory_ in the _output directory_. Use [`pbench run -n`](The-Run-Command#-n---name-string) to set a a _run directory_ name. 
 
 The run directory name is either: 
 

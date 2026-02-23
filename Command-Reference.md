@@ -441,7 +441,7 @@ pbench round -p 12 results/my_run/query_01.output results/my_run/query_02.output
 
 ## pbench run
 
-For more information about `pbench run`, see [Running PBench](Running-PBench).
+For more information about `pbench run`, see [The Run Command](The-Run-Command).
 
 > **_NOTE:_** To set Presto session properties for `pbench run`, use the [`session_params`](Parameters#session_params) field in a stage JSON file rather than a CLI flag. This allows session properties to be inherited by child stages and scoped per stage. See [Parameters - session_params](Parameters#session_params) for details.
 

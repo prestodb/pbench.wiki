@@ -117,4 +117,4 @@ uses `benchmarks` as the base directory to evaluate all relative paths in all of
 
 ## Examples
 
-For more examples, see [`pbench run` on the Using PBench page](Using-PBench#pbench-run).
+For more examples, see [`pbench run` on the Command Reference page](Command-Reference#pbench-run).

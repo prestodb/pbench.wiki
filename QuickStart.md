@@ -16,4 +16,4 @@ Follow these steps to install and run PBench.
 
    PBench writes the output of the benchmark run to the `pbench_results` directory. 
 
-For an explanation of the command options, see [Running PBench](Running-PBench). 
+For an explanation of the command options, see [The Run Command](The-Run-Command). 

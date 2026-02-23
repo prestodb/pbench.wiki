@@ -12,22 +12,27 @@ PBench is a toolkit for Presto and Trino performance testing and operations. Ori
 For a detailed explanation of PBench's design and architecture, see [Comprehensive Performance Benchmarking, Monitoring, and Reporting Infrastructure for Presto and Prestissimo](ComprehensivePerformanceBenchmarking.pdf).
 
 
-* [QuickStart](QuickStart)
+### Getting Started
 
-* [Installing PBench](Installing-PBench)
+* [QuickStart](QuickStart) — install and run your first benchmark in minutes
+* [Installing PBench](Installing-PBench) — platform-specific download and setup
 
-* [Configuring PBench](Configuring-PBench)
+### Writing Benchmarks
 
-  * [Parameters](Parameters)
+* [Configuring PBench](Configuring-PBench) — create stage JSON files to define queries, sessions, and execution order
+  * [Parameters](Parameters) — complete reference for all stage JSON parameters
 
-* [Using PBench](Using-PBench)
+### Running Benchmarks
 
-* [Running PBench](Running-PBench)
+* [The Run Command](The-Run-Command) — flags and options for `pbench run`
+  * [Understanding PBench Output](Understanding-PBench-Output) — output directory structure and result files
+  * [Comparing Results](Comparing-Benchmarks) — use `pbench cmp` to diff query output directories
 
-  * [Understanding PBench Output](Understanding-PBench-Output)
+### All Commands
 
-  * [Comparing Benchmarks](Comparing-Benchmarks)
+* [Command Reference](Command-Reference) — online help for every `pbench` subcommand (`run`, `cmp`, `forward`, `replay`, `save`, etc.)
+* [Generating Benchmark Configurations](Generating-Benchmark-Configurations) — use `pbench genconfig` to generate cluster configs from templates
 
-* [Generating Benchmark Configurations](Generating-Benchmark-Configurations)
+### Contributing
 
-* [Development](Development)
+* [Development](Development) — building, testing, and contributing to PBench
