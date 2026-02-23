@@ -61,6 +61,7 @@ The parameters that a child stage inherits from a parent stage are:
 * [`abort_on_error`](Parameters#abort_on_error)
 * [`catalog`](Parameters#catalog)
 * [`cold_runs`](Parameters#cold_runs)
+* [`no_random_duplicates`](Parameters#no_random_duplicates)
 * [`random_execution`](Parameters#random_execution)
 * [`randomly_execute_until`](Parameters#randomly_execute_until)
 * [`save_column_metadata`](Parameters#save_column_metadata)
