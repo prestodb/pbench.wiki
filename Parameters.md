@@ -265,7 +265,38 @@ This parameter and its value are inherited by child stages. Set the parameter to
 
 `"randomly_execute_until": "15m"`
 
-`"randomly_execute_until": "700"` 
+`"randomly_execute_until": "700"`
+
+## no_random_duplicates
+
+**Format**
+
+`"no_random_duplicates": Boolean`
+
+**Definition**
+
+When `no_random_duplicates` is set to `true`, PBench shuffles all queries and executes each one once before any query is repeated. When all queries have been executed, the pool resets and shuffles again if more executions are needed (based on `randomly_execute_until`).
+
+This only takes effect when `random_execution` is `true`.
+
+This parameter and its value are inherited by child stages. Set the parameter to `null` in a stage to unset the value inherited from a parent stage.
+
+The default value is `false`.
+
+**Example:**
+
+```json
+{
+  "random_execution": true,
+  "randomly_execute_until": "20",
+  "no_random_duplicates": true,
+  "query_files": [
+    "queries/q01.sql",
+    "queries/q02.sql",
+    "queries/q03.sql"
+  ]
+}
+```
 
 ## save_column_metadata
 
