@@ -191,25 +191,39 @@ SQL queries in `queries` are executed first, then SQL queries in files listed in
 ```json
 "query_files": [
   "file1",
-  "file2"
+  "file2",
+  "directory"
 ]
 ```
 
 **Definition**
 
-One or more files containing SQL queries. 
+One or more files or directories containing SQL queries.
 
 SQL queries in `queries` are executed first, then SQL queries in files listed in `query_files` are read and executed, then external commands in `post_stage_scripts` are run.
 
-A relative file path in the `query_files` array is evaluated based on the location of the stage JSON file. 
+A relative file path in the `query_files` array is evaluated based on the location of the stage JSON file.
 
-**Example:** 
+When an entry is a directory, PBench expands it to all files in the directory (non-recursive), sorted by filename. Subdirectories within the directory are ignored. Directory expansion happens at execution time (after `pre_stage_scripts` run), so scripts can generate query files into a directory before they are executed.
+
+**Examples:**
 
 ```json
 "query_files": [
   "queries/query_01.sql",
   "queries/query_02.sql"
 ]
+```
+
+Using a directory with `pre_stage_scripts` to generate queries:
+
+```json
+{
+  "pre_stage_scripts": [
+    "dsqgen -DIRECTORY templates -SCALE 1000 -RNGSEED 12345 -OUTPUT_DIR generated/"
+  ],
+  "query_files": ["generated"]
+}
 ```
 
 ## random_execution
