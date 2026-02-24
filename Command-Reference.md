@@ -155,16 +155,16 @@ Run `./pbench genconfig --help` to see the online help for `pbench genconfig`.
 Generate benchmark cluster configurations
 
 Usage:
-  pbench genconfig [flags] [directory to search recursively for config.json]
+  pbench genconfig [flags] [directory to search recursively for genconfig.json]
   pbench genconfig [command]
 
 Available Commands:
   default     Print the built-in default generator parameter file.
 
 Flags:
-  -h, --help                    help for genconfig
-  -p, --parameter-file string   Specifies the parameter file. Use built-in defaults if not specified.
-  -t, --template-dir string     Specifies the template directory. Use built-in template if not specified.
+  -h, --help                           help for genconfig
+  -p, --parameter-file stringArray     Specifies a parameter file. Can be repeated; later files override earlier ones. Use built-in defaults if not specified.
+  -t, --template-dir string            Specifies the template directory. Use built-in template if not specified.
 
 Use "pbench genconfig [command] --help" for more information about a command.
 ```
@@ -181,6 +181,12 @@ Generate configurations for all clusters found in a directory:
 
 ```bash
 pbench genconfig /path/to/clusters/
+```
+
+Stack multiple parameter files (later overrides earlier):
+
+```bash
+pbench genconfig -p base-params.json -p overrides.json /path/to/clusters/
 ```
 
 ## pbench genddl

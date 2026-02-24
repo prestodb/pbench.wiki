@@ -246,6 +246,7 @@ This could potentially be extracted into a shared `WorkerPool` utility if more c
 | **forward** | Most complex command — polls source cluster, filters/transforms queries, forwards to N target clusters with a query cache for cancellation propagation. |
 | **loadjson** | Creates a pseudo-stage to reuse run recorder infrastructure. Uses `syncedTime` to infer run start/end from individual query timestamps. |
 | **save** | `handleQueryError` in `table_summary.go` returns `(retry, fatal)` — callers decide whether to retry or abort. Fatal errors from metadata queries (SHOW CREATE TABLE, SHOW STATS, DESCRIBE) stop the current table; non-fatal errors in partition loops are retried. |
+| **genconfig** | Uses generic `map[string]any` for parameters instead of typed structs. Computation logic lives in a `.prelude` template file using `set` to mutate the map. The `-p` flag is repeatable for stacking parameter files. Templates reference snake_case JSON keys directly. |
 | **genddl** | Defaults to TPC-DS but configurable via `workload` and `workload_definition` fields in config file. Paths resolved relative to config file directory. |
 | **queryplan** | Parses query plan JSON from CSV files and outputs join information as JSON. Uses a string flag `output` for the file path and a separate `outputFile` variable for the `*os.File`. |
 
