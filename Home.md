@@ -22,6 +22,10 @@ For a detailed explanation of PBench's design and architecture, see [Comprehensi
 * [Configuring PBench](Configuring-PBench) — create stage JSON files to define queries, sessions, and execution order
   * [Parameters](Parameters) — complete reference for all stage JSON parameters
 
+### Included Benchmarks
+
+* [Included Benchmarks](Included-Benchmarks) — TPC-H, TPC-DS, ClickBench, IMDB/JOB queries and configs shipped with PBench
+
 ### Running Benchmarks
 
 * [The Run Command](The-Run-Command) — flags and options for `pbench run`
