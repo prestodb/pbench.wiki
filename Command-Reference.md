@@ -382,9 +382,9 @@ Flags:
   -u, --user string          Presto user name (default "pbench")
 ```
 
-> **_NOTE:_** Unlike `pbench loadjson` and `pbench save` where `-P` defaults to the number of CPU cores, `pbench replay` defaults to 150 concurrent queries.
+**_NOTE:_** Unlike `pbench loadjson` and `pbench save` where `-P` defaults to the number of CPU cores, `pbench replay` defaults to 150 concurrent queries.
 
-> **_NOTE:_** The default value for `-P` (150) is suitable for most workloads. If the recorded customer workload has a higher server concurrency level, you should increase this value to match. Otherwise, the replay will artificially throttle the workload and the timing will not accurately reflect the original traffic pattern.
+**_NOTE:_** The default value for `-P` (150) is suitable for most workloads. If the recorded customer workload has a higher server concurrency level, you should increase this value to match. Otherwise, the replay will artificially throttle the workload and the timing will not accurately reflect the original traffic pattern.
 
 The input CSV file is typically exported from a Presto event listener database. The CSV must be sorted by `create_time` in ascending order so that queries are replayed at the same relative timing as the original workload.
 
@@ -449,7 +449,7 @@ pbench round -p 12 results/my_run/query_01.output results/my_run/query_02.output
 
 For more information about `pbench run`, see [The Run Command](The-Run-Command).
 
-> **_NOTE:_** To set Presto session properties for `pbench run`, use the [`session_params`](Parameters#session_params) field in a stage JSON file rather than a CLI flag. This allows session properties to be inherited by child stages and scoped per stage. See [Parameters - session_params](Parameters#session_params) for details.
+**_NOTE:_** To set Presto session properties for `pbench run`, use the [`session_params`](Parameters#session_params) field in a stage JSON file rather than a CLI flag. This allows session properties to be inherited by child stages and scoped per stage. See [Parameters - session_params](Parameters#session_params) for details.
 
 ### Examples
 
