@@ -181,9 +181,8 @@ If `java_query_max_total_mem_per_node_gb` is `43` and `number_of_workers` is `4`
 **Nested function calls:**
 
 ```
-memory.heap-headroom-per-node={{ .headroom_gb }}GB
-join-max-broadcast-table-size={{ .join_max_broadcast_table_size_mb }}MB
-system-mem-limit-gb={{ sub .container_memory_gb .memory_push_back_start_below_limit_gb }}
+system-mem-limit-gb={{ floor (mul .container_memory_gb 0.95) }}
+native-buffer-mem={{ ceil (min .native_buffer_mem_cap_gb (mul .container_memory_gb .native_buffer_mem_percent)) }}GB
 ```
 
 ### Conditional sections
