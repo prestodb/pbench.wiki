@@ -147,17 +147,11 @@ If `params.json` has `"foo": 1` and `config.json` has `"foo": 2`, the template s
 
 | Cluster | config.json | README |
 |---------|-------------|--------|
-| xsmall | [config.json](https://github.com/prestodb/pbench/blob/main/clusters/xsmall/config.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/xsmall) |
 | small | [config.json](https://github.com/prestodb/pbench/blob/main/clusters/small/config.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/small) |
-| small-ssd | [config.json](https://github.com/prestodb/pbench/blob/main/clusters/small-ssd/config.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/small-ssd) |
 | medium | [config.json](https://github.com/prestodb/pbench/blob/main/clusters/medium/config.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/medium) |
 | medium-ssd | [config.json](https://github.com/prestodb/pbench/blob/main/clusters/medium-ssd/config.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/medium-ssd) |
 | medium-spill | [config.json](https://github.com/prestodb/pbench/blob/main/clusters/medium-spill/config.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/medium-spill) |
 | large | [config.json](https://github.com/prestodb/pbench/blob/main/clusters/large/config.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/large) |
-| large-ssd | [config.json](https://github.com/prestodb/pbench/blob/main/clusters/large-ssd/config.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/large-ssd) |
-| xlarge | [config.json](https://github.com/prestodb/pbench/blob/main/clusters/xlarge/config.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/xlarge) |
-| xlarge-ssd | [config.json](https://github.com/prestodb/pbench/blob/main/clusters/xlarge-ssd/config.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/xlarge-ssd) |
-| 2xlarge | [config.json](https://github.com/prestodb/pbench/blob/main/clusters/2xlarge/config.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/2xlarge) |
 | starburst-comp | [config.json](https://github.com/prestodb/pbench/blob/main/clusters/starburst-comp/config.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/starburst-comp) |
 
 ## Writing Templates
