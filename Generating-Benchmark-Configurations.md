@@ -122,6 +122,17 @@ Example [`clusters/small/config.json`](https://github.com/prestodb/pbench/blob/m
 }
 ```
 
+### Skipping directories with `.genconfigignore`
+
+If a cluster directory contains a `.genconfigignore` file, `pbench genconfig` will skip it entirely — no files are generated or cleaned up. This is useful for directories that contain a `config.json` but are manually maintained rather than auto-generated.
+
+```bash
+# Create the marker file to opt out of generation
+touch my-manual-cluster/.genconfigignore
+```
+
+The `.genconfigignore` file can be empty; only its presence matters.
+
 ### Merge order
 
 The final map for each cluster is:
