@@ -86,7 +86,7 @@ Save the connection information for InfluxDB and MySQL databases in configuratio
 
 ### InfluxDB
 
-> **_NOTE:_**  
+**_NOTE:_**  
 An example configuration template for InfluxDB named `influxdb.template.json` can be found in the PBench repository.
 Copy `influxdb.template.json` to the directory local to PBench and edit it as appropriate. 
 
@@ -105,7 +105,7 @@ Use `--influx influxdb.json` with `pbench run` to call the new file.
 
 ### MySQL
 
-> **_NOTE:_**  
+**_NOTE:_**  
 An example configuration template for MySQL named `mysql.template.json` can be found in the PBench repository.
 Copy `mysql.template.json` to the directory local to PBench and edit it as appropriate. 
 
