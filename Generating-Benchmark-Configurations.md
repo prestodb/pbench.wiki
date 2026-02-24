@@ -198,6 +198,19 @@ async-cache-ssd-path=/opt/presto-server/async_data_cache/
 
 The `-` after `{{` and before `}}` trims whitespace, keeping the output clean. See the [Go template docs on trimming](https://pkg.go.dev/text/template#hdr-Text_and_spaces) for details.
 
+### Conditionally skipping entire files
+
+If a template's output is empty (or whitespace-only), the file is not created at all. This lets you conditionally skip entire files by wrapping the full template content in an `{{ if }}` block:
+
+```
+{{ if .spark_enabled -}}
+spark.master=yarn
+spark.driver.memory={{ .heap_size_gb }}g
+{{ end -}}
+```
+
+If `spark_enabled` is absent or `false` in the cluster's `genconfig.json`, no `spark-defaults.conf` file is generated for that cluster.
+
 ### Using the `default` function
 
 Use `default` to provide a fallback when a key might not exist in the map:
@@ -351,6 +364,7 @@ All numeric functions accept any numeric type (`int`, `float64`, etc.) and conve
 | `dec` | `dec(x) → int` | Decrement by 1 (integer) | `{{ dec .vcpu_per_worker }}` → `7` |
 | `set` | `set(map, key, value) → ""` | Set a key in the data map | `{{ set . "foo" 42 }}` |
 | `default` | `default(val, fallback) → any` | Fallback if val is nil | `{{ default .optional_key 10 }}` |
+| `hasPrefix` | `hasPrefix(s, prefix) → bool` | String starts with prefix | `{{ if hasPrefix .worker_instance_type "r6i" }}...{{ end }}` |
 | `seq` | `seq(start, end) → chan int` | Integer sequence [start, end] | `{{ range $i := seq 1 3 }}...{{ end }}` |
 
 **Notes:**
