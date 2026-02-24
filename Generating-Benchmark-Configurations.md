@@ -4,9 +4,9 @@
 
 1. **Parameter files** (`-p`) — global settings (memory percentages, thresholds) that apply to all cluster sizes
 2. **Template directory** (`-t`) — Go template files that define the output file structure
-3. **Output directory** (positional arg) — directory tree to search for `genconfig.json` files; each `genconfig.json` defines one cluster size
+3. **Output directory** (positional arg) — directory tree to search for `config.json` files; each `config.json` defines one cluster size
 
-For each `genconfig.json` found, the parameters and cluster config are merged into a single flat `map[string]any`, then each template is executed against that map to produce the output files. After generation, any files in the output directories that were not generated (and are not `genconfig.json`) are automatically removed. This ensures that deleting or renaming a template does not leave stale output files behind.
+For each `config.json` found, the parameters and cluster config are merged into a single flat `map[string]any`, then each template is executed against that map to produce the output files. After generation, any files in the output directories that were not generated (and are not `config.json`) are automatically removed. This ensures that deleting or renaming a template does not leave stale output files behind.
 
 ### Data Flow
 
@@ -14,7 +14,7 @@ For each `genconfig.json` found, the parameters and cluster config are merged in
 params.json + overrides.json   (global parameters, merged left-to-right)
         │
         ▼
-   merged params ─── + ─── genconfig.json   (per-cluster values override params)
+   merged params ─── + ─── config.json   (per-cluster values override params)
                      │
                      ▼
               map[string]any   (single flat map)
@@ -101,11 +101,11 @@ Since parameters are generic maps, you can add any key to a parameter file and r
 
 For example, add `"my_timeout_minutes": 60` to a parameter file, then use `{{ .my_timeout_minutes }}` in a template.
 
-## Cluster Config Files (`genconfig.json`)
+## Cluster Config Files (`config.json`)
 
-Each cluster size directory contains a `genconfig.json` file that defines cluster-specific values like node count, memory, and instance types. These values are merged on top of the parameter file values, so cluster-specific keys override global parameters with the same name.
+Each cluster size directory contains a `config.json` file that defines cluster-specific values like node count, memory, and instance types. These values are merged on top of the parameter file values, so cluster-specific keys override global parameters with the same name.
 
-Example [`clusters/small/genconfig.json`](https://github.com/prestodb/pbench/blob/main/clusters/small/genconfig.json):
+Example [`clusters/small/config.json`](https://github.com/prestodb/pbench/blob/main/clusters/small/config.json):
 
 ```json
 {
@@ -127,27 +127,27 @@ Example [`clusters/small/genconfig.json`](https://github.com/prestodb/pbench/blo
 The final map for each cluster is:
 
 ```
-base params (-p files merged left-to-right)  →  genconfig.json values on top
+base params (-p files merged left-to-right)  →  config.json values on top
 ```
 
-If `params.json` has `"foo": 1` and `genconfig.json` has `"foo": 2`, the template sees `"foo": 2`.
+If `params.json` has `"foo": 1` and `config.json` has `"foo": 2`, the template sees `"foo": 2`.
 
 ### Available cluster sizes
 
-| Cluster | genconfig.json | README |
-|---------|----------------|--------|
-| xsmall | [genconfig.json](https://github.com/prestodb/pbench/blob/main/clusters/xsmall/genconfig.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/xsmall) |
-| small | [genconfig.json](https://github.com/prestodb/pbench/blob/main/clusters/small/genconfig.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/small) |
-| small-ssd | [genconfig.json](https://github.com/prestodb/pbench/blob/main/clusters/small-ssd/genconfig.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/small-ssd) |
-| medium | [genconfig.json](https://github.com/prestodb/pbench/blob/main/clusters/medium/genconfig.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/medium) |
-| medium-ssd | [genconfig.json](https://github.com/prestodb/pbench/blob/main/clusters/medium-ssd/genconfig.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/medium-ssd) |
-| medium-spill | [genconfig.json](https://github.com/prestodb/pbench/blob/main/clusters/medium-spill/genconfig.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/medium-spill) |
-| large | [genconfig.json](https://github.com/prestodb/pbench/blob/main/clusters/large/genconfig.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/large) |
-| large-ssd | [genconfig.json](https://github.com/prestodb/pbench/blob/main/clusters/large-ssd/genconfig.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/large-ssd) |
-| xlarge | [genconfig.json](https://github.com/prestodb/pbench/blob/main/clusters/xlarge/genconfig.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/xlarge) |
-| xlarge-ssd | [genconfig.json](https://github.com/prestodb/pbench/blob/main/clusters/xlarge-ssd/genconfig.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/xlarge-ssd) |
-| 2xlarge | [genconfig.json](https://github.com/prestodb/pbench/blob/main/clusters/2xlarge/genconfig.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/2xlarge) |
-| starburst-comp | [genconfig.json](https://github.com/prestodb/pbench/blob/main/clusters/starburst-comp/genconfig.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/starburst-comp) |
+| Cluster | config.json | README |
+|---------|-------------|--------|
+| xsmall | [config.json](https://github.com/prestodb/pbench/blob/main/clusters/xsmall/config.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/xsmall) |
+| small | [config.json](https://github.com/prestodb/pbench/blob/main/clusters/small/config.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/small) |
+| small-ssd | [config.json](https://github.com/prestodb/pbench/blob/main/clusters/small-ssd/config.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/small-ssd) |
+| medium | [config.json](https://github.com/prestodb/pbench/blob/main/clusters/medium/config.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/medium) |
+| medium-ssd | [config.json](https://github.com/prestodb/pbench/blob/main/clusters/medium-ssd/config.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/medium-ssd) |
+| medium-spill | [config.json](https://github.com/prestodb/pbench/blob/main/clusters/medium-spill/config.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/medium-spill) |
+| large | [config.json](https://github.com/prestodb/pbench/blob/main/clusters/large/config.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/large) |
+| large-ssd | [config.json](https://github.com/prestodb/pbench/blob/main/clusters/large-ssd/config.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/large-ssd) |
+| xlarge | [config.json](https://github.com/prestodb/pbench/blob/main/clusters/xlarge/config.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/xlarge) |
+| xlarge-ssd | [config.json](https://github.com/prestodb/pbench/blob/main/clusters/xlarge-ssd/config.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/xlarge-ssd) |
+| 2xlarge | [config.json](https://github.com/prestodb/pbench/blob/main/clusters/2xlarge/config.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/2xlarge) |
+| starburst-comp | [config.json](https://github.com/prestodb/pbench/blob/main/clusters/starburst-comp/config.json) | [README](https://github.com/prestodb/pbench/blob/main/clusters/starburst-comp) |
 
 ## Writing Templates
 
@@ -209,7 +209,7 @@ spark.driver.memory={{ .heap_size_gb }}g
 {{ end -}}
 ```
 
-If `spark_enabled` is absent or `false` in the cluster's `genconfig.json`, no `spark-defaults.conf` file is generated for that cluster.
+If `spark_enabled` is absent or `false` in the cluster's `config.json`, no `spark-defaults.conf` file is generated for that cluster.
 
 ### Using the `default` function
 
@@ -345,7 +345,7 @@ Because `set` mutates the map, computed values can reference other computed valu
 
 ### Templates that don't need computed values
 
-If a template only uses raw input values (from params or genconfig.json), it does not need to include the prelude. For example, static catalog config files like `catalog/hive-native.properties` don't include `{{ template "prelude" . }}` because they don't reference any computed values.
+If a template only uses raw input values (from params or config.json), it does not need to include the prelude. For example, static catalog config files like `catalog/hive-native.properties` don't include `{{ template "prelude" . }}` because they don't reference any computed values.
 
 ## Template Functions Reference
 
@@ -467,7 +467,7 @@ pbench genconfig -p clusters/params.json -p tuning-override.json clusters
 
 ### Scenario 3: Add a per-cluster override
 
-Add the key directly to that cluster's `genconfig.json`. It will override the same key from params:
+Add the key directly to that cluster's `config.json`. It will override the same key from params:
 
 ```json
 {
@@ -493,18 +493,18 @@ Add the key directly to that cluster's `genconfig.json`. It will override the sa
 pbench genconfig -p my-params.json -t my-templates/ my-output/
 ```
 
-Your template directory can have any structure. Each template file is rendered for every `genconfig.json` found in the output directory.
+Your template directory can have any structure. Each template file is rendered for every `config.json` found in the output directory.
 
 ## Quick Start
 
-1. Create an output directory and copy a `genconfig.json` from an existing cluster size:
+1. Create an output directory and copy a `config.json` from an existing cluster size:
 
    ```bash
    mkdir my-cluster
-   cp clusters/small/genconfig.json my-cluster/
+   cp clusters/small/config.json my-cluster/
    ```
 
-2. Edit `my-cluster/genconfig.json` to match your cluster's hardware:
+2. Edit `my-cluster/config.json` to match your cluster's hardware:
 
    ```json
    {
@@ -527,7 +527,7 @@ Your template directory can have any structure. Each template file is rendered f
 
    ```
    my-cluster/
-     genconfig.json
+     config.json
      README.md
      docker-stack-native.yaml
      coordinator/config.properties

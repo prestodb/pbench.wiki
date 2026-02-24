@@ -155,7 +155,7 @@ Run `./pbench genconfig --help` to see the online help for `pbench genconfig`.
 Generate benchmark cluster configurations
 
 Usage:
-  pbench genconfig [flags] [directory to search recursively for genconfig.json]
+  pbench genconfig [flags] [directory to search recursively for config.json]
   pbench genconfig [command]
 
 Available Commands:
