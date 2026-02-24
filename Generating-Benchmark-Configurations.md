@@ -365,6 +365,8 @@ All numeric functions accept any numeric type (`int`, `float64`, etc.) and conve
 | `set` | `set(map, key, value) → ""` | Set a key in the data map | `{{ set . "foo" 42 }}` |
 | `default` | `default(val, fallback) → any` | Fallback if val is nil | `{{ default .optional_key 10 }}` |
 | `hasPrefix` | `hasPrefix(s, prefix) → bool` | String starts with prefix | `{{ if hasPrefix .worker_instance_type "r6i" }}...{{ end }}` |
+| `hasSuffix` | `hasSuffix(s, suffix) → bool` | String ends with suffix | `{{ if hasSuffix .worker_instance_type "xlarge" }}...{{ end }}` |
+| `contains` | `contains(s, substr) → bool` | String contains substring | `{{ if contains .worker_instance_type "gpu" }}...{{ end }}` |
 | `seq` | `seq(start, end) → chan int` | Integer sequence [start, end] | `{{ range $i := seq 1 3 }}...{{ end }}` |
 
 **Notes:**
