@@ -1,3 +1,7 @@
+This page presents how to create new configuration files for PBench. 
+
+See [Configuration File Examples](Configuration-File-Examples) for several examples of how to create configuration files for specific goals.
+
 ## Creating a Stage File
 
 Create a JSON file for each stage of a benchmark. 
