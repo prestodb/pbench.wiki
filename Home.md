@@ -21,6 +21,7 @@ For a detailed explanation of PBench's design and architecture, see [Comprehensi
 
 * [Configuring PBench](Configuring-PBench) — create stage JSON files to define queries, sessions, and execution order
   * [Parameters](Parameters) — complete reference for all stage JSON parameters
+* [Configuration File Examples](Configuration-File-Examples) - examples of how to create configuration files for specific goals
 
 ### Included Benchmarks
 
@@ -31,6 +32,10 @@ For a detailed explanation of PBench's design and architecture, see [Comprehensi
 * [The Run Command](The-Run-Command) — flags and options for `pbench run`
   * [Understanding PBench Output](Understanding-PBench-Output) — output directory structure and result files
   * [Comparing Results](Comparing-Benchmarks) — use `pbench cmp` to diff query output directories
+
+### Errors
+
+* [Errors and Troubleshooting](Errors-and-Troubleshooting)
 
 ### All Commands
 
