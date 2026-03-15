@@ -52,14 +52,14 @@ PBench uses GitHub Actions for CI. The workflow is defined in `.github/workflows
 
 ### Mock Presto Server
 
-PBench uses `prestotest.MockPrestoServer` from [presto-go](https://github.com/ethanyzhang/presto-go) for integration testing. This allows tests to run against a realistic Presto-like HTTP server without requiring an actual Presto cluster.
+PBench uses `prestotest.MockPrestoServer` from [presto-go-client](https://github.com/prestodb/presto-go-client) for integration testing. This allows tests to run against a realistic Presto-like HTTP server without requiring an actual Presto cluster.
 
 #### Basic usage
 
 ```go
 import (
-    presto "github.com/ethanyzhang/presto-go"
-    "github.com/ethanyzhang/presto-go/prestotest"
+    presto "github.com/prestodb/presto-go-client/v2"
+    "github.com/prestodb/presto-go-client/v2/prestotest"
 )
 
 func TestMyFeature(t *testing.T) {
