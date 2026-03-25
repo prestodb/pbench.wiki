@@ -419,6 +419,17 @@ If a child stage sets a different `catalog`, `schema`, or `timezone` than what t
 }
 ```
 
+**Alternative: `SET SESSION` in query files**
+
+You can also set session parameters using `SET SESSION` statements directly in query files. The Presto client handles the server's response header, so the parameter is applied to all subsequent queries in the same client session:
+
+```sql
+SET SESSION join_reordering_strategy = 'NONE';
+SELECT l_orderkey, l_partkey FROM lineitem;
+```
+
+This is useful when a session parameter applies to a specific query rather than an entire stage. See [Setting Session Parameters in Query Files](Configuring-PBench#setting-session-parameters-in-query-files) for details.
+
 ## post_query_cycle_scripts
 
 **Format**
