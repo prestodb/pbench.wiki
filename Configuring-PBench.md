@@ -82,9 +82,23 @@ For more information, see [Parameters](Parameters).
 
 ## Creating a Query File
 
-A query file is a file containing one or more - usually several - SQL queries that are called by the [`query_files`](Parameters#query_files) parameter of a stage file. For a query file example, see [query_01.sql](https://github.com/prestodb/pbench/blob/main/benchmarks/tpc-ds/queries/query_01.sql). 
+A query file is a file containing one or more - usually several - SQL queries that are called by the [`query_files`](Parameters#query_files) parameter of a stage file. For a query file example, see [query_01.sql](https://github.com/prestodb/pbench/blob/main/benchmarks/tpc-ds/queries/query_01.sql).
 
-## Configuring InfluxDB and MySQL Connections 
+### Setting Session Parameters in Query Files
+
+In addition to the [`session_params`](Parameters#session_params) stage parameter, you can use `SET SESSION` statements directly in query files. The Presto client handles the server's `X-Presto-Set-Session` response header, so session parameters are applied to all subsequent queries in the same client session.
+
+```sql
+SET SESSION join_reordering_strategy = 'NONE';
+SET SESSION hive.parquet_pushdown_filter_enabled = true;
+SELECT l_orderkey, l_partkey FROM lineitem WHERE l_extendedprice <= 950;
+```
+
+This is useful when you need specific session parameters for a particular query without restructuring your stage files. The `SET SESSION` statement is executed as a normal query — no special syntax is required.
+
+**Note:** Session parameters set this way persist for the duration of the client session. If a stage uses `start_on_new_client: true`, a fresh session is created and previously set parameters will not carry over.
+
+## Configuring InfluxDB and MySQL Connections
 
 Save the connection information for InfluxDB and MySQL databases in configuration files, then use those configuration files with `pbench run` with the `--influx` and `--mysql` command options.
 

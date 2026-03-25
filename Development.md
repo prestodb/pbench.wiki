@@ -250,6 +250,10 @@ This could potentially be extracted into a shared `WorkerPool` utility if more c
 | **genddl** | Defaults to TPC-DS but configurable via `workload` and `workload_definition` fields in config file. Paths resolved relative to config file directory. |
 | **queryplan** | Parses query plan JSON from CSV files and outputs join information as JSON. Uses a string flag `output` for the file path and a separate `outputFile` variable for the `*os.File`. |
 
+### SET SESSION Support
+
+As of presto-go-client v2.1.1 (pbench v1.2.3), `SET SESSION` statements work as normal queries. The client automatically processes the `X-Presto-Set-Session` response header from the Presto server, so session parameters are applied to all subsequent queries in the same client session. This eliminates the need for custom `SET SESSION` handling — users can include `SET SESSION` directly in query files alongside their SQL.
+
 ### Error Handling Philosophy
 
 Commands are generally **continue-on-error**: individual item failures (queries, files, tables) are logged but don't abort the entire operation. This is intentional — for batch operations like loading 1000 JSON files or saving 200 table summaries, a single failure shouldn't stop the whole run. The only exceptions are truly unrecoverable errors (can't connect to server, can't open input file) which use `log.Fatal()`.
